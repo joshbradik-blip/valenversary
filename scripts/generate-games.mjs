@@ -17,6 +17,41 @@ const games = JSON.parse(readFileSync(join(root, 'src/data/games.json'), 'utf8')
 const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const write = (rel, body) => { const p = join(out, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, body); };
 
+/* ---------- icons (24px line glyphs, currentColor; .bg fills use the tile colour) ---------- */
+const svg = (inner, cls = 'gi') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${inner}</svg>`;
+const pip = (x, y, r = 1.15) => `<circle cx="${x}" cy="${y}" r="${r}" class="dot"/>`;
+const card = (x, y, w = 11, h = 15, rot = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.2" class="bg"${rot ? ` transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"` : ''}/>`;
+const domino = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" class="bg"/>` + (w > h ? `<path d="M${x + w / 2} ${y + 1.5}v${h - 3}"/>` : `<path d="M${x + 1.5} ${y + h / 2}h${w - 3}"/>`);
+const ICONS = {
+  flip7: card(6.5, 3.5, 11, 17) + '<path d="M9.6 8.2h4.8l-3 8"/>',
+  yahtzee: '<rect x="9" y="3.2" width="11" height="11" rx="2.4" class="bg" transform="rotate(14 14.5 8.7)"/>' + pip(12.3, 6.3) + pip(16.6, 11.1) + '<rect x="3.5" y="9.5" width="11" height="11" rx="2.4" class="bg"/>' + pip(6.6, 12.6) + pip(9, 15) + pip(11.4, 17.4),
+  pinochle: card(3.5, 5, 10.5, 14.5, -14) + card(10, 4.5, 10.5, 14.5, 10) + '<path d="M15.3 9.2l-1.6 3.4h3.2l-1.6 3.4"/>',
+  'gin-rummy': card(3, 6, 9.5, 13.5) + card(7.3, 5, 9.5, 13.5) + card(11.5, 4, 9.5, 13.5) + '<path d="M14.5 8h3.5M14.5 11h2"/>',
+  hearts: '<path class="fill" d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.6 2.6c0 5.8-7.6 10.4-7.6 10.4z"/>',
+  spades: '<path class="fill" d="M12 3.2s-7.4 5.6-7.4 10.2a3.6 3.6 0 0 0 6.2 2.5L10 20.6h4l-.8-4.7a3.6 3.6 0 0 0 6.2-2.5C19.4 8.8 12 3.2 12 3.2z"/>',
+  phase10: card(4, 4, 16, 16) + '<path d="M8.6 9.4l1.6-1.2v7.8"/><rect x="12.4" y="8.2" width="3.6" height="7.8" rx="1.8"/>',
+  'five-crowns': '<path class="bg" d="M4.2 17.5L3 8.2l4.8 3.6L12 5l4.2 6.8L21 8.2l-1.2 9.3z"/><path d="M4.5 20.5h15"/>' + pip(12, 13.5, 1.3),
+  canasta: card(5, 7, 11, 13.5) + card(6.5, 5.2, 11, 13.5) + card(8, 3.4, 11, 13.5) + '<path d="M13.5 7.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/>',
+  'hand-and-foot': card(3, 5, 8.5, 12) + card(4.2, 7, 8.5, 12) + card(12, 5, 8.5, 12) + card(13.2, 7, 8.5, 12),
+  cribbage: '<rect x="2.5" y="7" width="19" height="10" rx="5" class="bg"/>' + [6, 9, 12, 15, 18].map((x) => pip(x, 10.3, .9) + pip(x, 13.7, .9)).join('') + '<path d="M15 13.7V4.5"/><circle cx="15" cy="4" r="1.4" class="dot"/>',
+  uno: card(5.5, 3, 13, 18, 8) + '<ellipse cx="12" cy="12" rx="3.6" ry="6.2" transform="rotate(38 12 12)"/>',
+  golf: '<path d="M8 20.5V3.5l9.5 3.8L8 11.2"/><ellipse cx="9" cy="20.5" rx="5.5" ry="1.4"/>' + pip(16.5, 18.6, 1.4),
+  'oh-hell': '<circle cx="12" cy="12" r="8.5" class="bg"/><circle cx="12" cy="12" r="5"/>' + pip(12, 12, 1.7),
+  farkle: '<rect x="4" y="4" width="16" height="16" rx="3.4" class="bg"/>' + pip(8.3, 8.3, 1.4) + pip(15.7, 8.3, 1.4) + pip(12, 12, 1.4) + pip(8.3, 15.7, 1.4) + pip(15.7, 15.7, 1.4),
+  bunco: '<rect x="2.5" y="10.5" width="9" height="9" rx="2" class="bg"/><rect x="12.5" y="10.5" width="9" height="9" rx="2" class="bg"/><rect x="7.5" y="2.5" width="9" height="9" rx="2" class="bg"/>' + pip(12, 7) + pip(5, 13) + pip(9, 17) + pip(15, 13) + pip(19, 17) + pip(17, 15),
+  'mexican-train': '<path class="bg" d="M3 16V8.5h7.5V6h5.5v10z"/><path d="M16 9.5h3.5l1.5 3.5V16H16"/><path d="M5.5 11h2.5"/><circle cx="6.5" cy="18" r="1.8" class="bg"/><circle cx="13" cy="18" r="1.8" class="bg"/><circle cx="18.5" cy="18" r="1.8" class="bg"/><path d="M7.5 6V3.5"/>',
+  'all-fives': domino(7, 2.5, 10, 19) + pip(9.6, 5.1) + pip(14.4, 5.1) + pip(12, 7.25) + pip(9.6, 9.4) + pip(14.4, 9.4) + pip(12, 16.5, 1.4),
+  'block-dominoes': domino(2.5, 4, 19, 8.5) + pip(6.2, 8.25) + pip(9.2, 6.6) + pip(16.5, 6.6) + pip(16.5, 9.9) + domino(7.5, 13.5, 14, 6.5) + pip(11, 16.75) + pip(18, 16.75),
+  'draw-dominoes': domino(3, 8, 8, 13) + pip(7, 11.2) + pip(5.4, 17.5) + pip(8.6, 17.5) + domino(13, 3, 8, 13) + pip(15.2, 5.4) + pip(18.8, 7.6) + pip(17, 12.4),
+  rummikub: '<rect x="2.5" y="4" width="6" height="9" rx="1.4" class="bg"/><rect x="9" y="4" width="6" height="9" rx="1.4" class="bg"/><rect x="15.5" y="4" width="6" height="9" rx="1.4" class="bg"/><path d="M5.5 7v3.5M11.2 7h1.6l-1.6 3.5h1.8M17.8 7h1.6l-1 1.6c1 0 1.2 1.9-.6 1.9"/><path class="bg" d="M2 15h20l-1.5 5h-17z"/>',
+  custom: '<rect x="4.5" y="4" width="15" height="17" rx="2.4" class="bg"/><path d="M9 2.8h6v2.6H9zM8 10h8M8 13.5h8M8 17h4.5"/>',
+};
+const ICON_BACK = svg('<path d="M15 5l-7 7 7 7"/>', 'ui');
+const ICON_STAR = svg('<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>', 'ui');
+const ICON_GEAR = svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', 'ui');
+const ICON_SEARCH = svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>', 'ui');
+for (const g of games) if (!ICONS[g.slug]) throw new Error('Missing icon for ' + g.slug);
+
 const CATEGORIES = [
   ['card', 'Card games'],
   ['dice', 'Dice games'],
@@ -24,18 +59,23 @@ const CATEGORIES = [
   ['any', 'Any game'],
 ];
 
-function head({ title, description, path, jsonld }) {
+// Runs before first paint on every page. Marks installed (standalone) launches with
+// html.gn-app so the app shell CSS applies, and sends installed launches of the
+// marketing index (older installs still start at /games/) to the app dashboard.
+const APP_MODE = `(function(){try{var d=document.documentElement,m=function(q){return window.matchMedia&&matchMedia(q).matches},a=m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||window.navigator.standalone===true;if(!a)return;d.classList.add('gn-app');if(d.getAttribute('data-page')==='index'){d.style.visibility='hidden';location.replace('/games/app/'+location.search)}}catch(e){}})();`;
+
+function head({ title, description, path, jsonld, robots = 'index,follow', canonical = true, page = '' }) {
   const url = SITE + path;
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${page ? ` data-page="${page}"` : ''}>
 <head>
 <meta charset="utf-8">
+<script>${APP_MODE}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
+<meta name="robots" content="${robots}">
+${canonical ? `<link rel="canonical" href="${url}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Valenversary">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -55,8 +95,7 @@ function head({ title, description, path, jsonld }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/games/style.css">
-<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
-</head>`;
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>`;
 }
 
 const topbar = (current) => `<header class="gn-top wrap">
@@ -68,6 +107,8 @@ const topbar = (current) => `<header class="gn-top wrap">
     </nav>
   </header>`;
 
+const scripts = `<script src="/games/games.js"></script>
+<script src="/games/app.js"></script>`;
 const footer = `<footer class="gn-footer">
   <div class="wrap">
     <div class="brand">Game Night <span class="accent">by Our Valen<em>versary</em></span></div>
@@ -77,8 +118,7 @@ const footer = `<footer class="gn-footer">
     <p><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
   </div>
 </footer>
-<script src="/games/games.js"></script>
-<script src="/games/app.js"></script>
+${scripts}
 </body>
 </html>
 `;
@@ -103,8 +143,8 @@ function defaultsLine(g) {
 }
 
 /* ---------- games.js ---------- */
-const runtime = games.map(({ name, slug, min, max, def, target, low, limit, fields }) => ({ name, slug, min, max, def, target, low, limit, fields }));
-write('games.js', `/* Generated from src/data/games.json by scripts/generate-games.mjs. Do not edit by hand. */\nconst G=${JSON.stringify(runtime)};\n`);
+const runtime = games.map(({ name, slug, category, min, max, def, target, low, limit, fields }) => ({ name, slug, category, min, max, def, target, low, limit, fields }));
+write('games.js', `/* Generated from src/data/games.json by scripts/generate-games.mjs. Do not edit by hand. */\nconst G=${JSON.stringify(runtime)};\nconst GI=${JSON.stringify(Object.fromEntries(games.map((g) => [g.slug, svg(ICONS[g.slug])])))};\n`);
 
 /* ---------- index ---------- */
 const tile = (g) => `<a class="gn-tile${g.slug === 'custom' ? ' feature' : ''}" href="/games/${g.slug}/"><b>${esc(g.name)}</b><small>${esc(defaultsLine(g))}</small></a>`;
@@ -114,6 +154,7 @@ write('index.html', `${head({
   title: indexTitle,
   description: indexDesc,
   path: '/games/',
+  page: 'index',
   jsonld: { '@context': 'https://schema.org', '@graph': [
     appLd({ name: BRAND, url: SITE + '/games/', description: indexDesc }),
     { '@type': 'ItemList', name: 'Game Night scorekeepers', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/games/${g.slug}/`, name: `${g.name} scorekeeper` })) },
@@ -182,6 +223,11 @@ for (const g of games) {
     ] },
   })}
 <body data-game="${g.slug}">
+<header class="gn-appbar gn-appbar-game">
+  <a class="gn-appbar-back" href="/games/app/" data-home aria-label="Back to all games">${ICON_BACK}<span>Games</span></a>
+  <p class="gn-appbar-title">${esc(isCustom ? 'Custom scoreboard' : g.name)}</p>
+  <button type="button" class="gn-icon-btn" data-fav="${g.slug}" aria-pressed="false" aria-label="Add ${esc(g.name)} to favorites">${ICON_STAR}</button>
+</header>
 <div class="gn-hero">
   ${topbar('game')}
   <div class="gn-hero-inner wrap">
@@ -198,12 +244,95 @@ for (const g of games) {
     <h2>How scoring works</h2>
     <ul>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
     <p>Defaults: ${esc(defaultsLine(g))}. Every default can be changed under Game setup to match your house rules.</p>
-    <h3>More free scorekeepers</h3>
-    <nav class="gn-more" aria-label="Other games">${others.map((x) => `<a href="/games/${x.slug}/">${esc(x.name)}</a>`).join('')}</nav>
+    <h3 class="gn-web">More free scorekeepers</h3>
+    <nav class="gn-more gn-web" aria-label="Other games">${others.map((x) => `<a href="/games/${x.slug}/">${esc(x.name)}</a>`).join('')}</nav>
   </section>
 </main>
 ${footer}`);
 }
+
+/* ---------- installed-app dashboard (/games/app/, not indexed) ---------- */
+const shortLine = (g) => g.min === g.max ? `${g.min} ${g.slug === 'spades' ? 'teams' : 'players'}` : `${g.min}–${g.max} players`;
+const CHIP_CATS = [['all', 'All'], ['card', 'Cards'], ['dice', 'Dice'], ['tile', 'Tiles']];
+const dtile = (g, i) => `<li class="gn-dtile c-${g.category}${g.slug === 'custom' ? ' is-wide' : ''}" data-slug="${g.slug}" data-cat="${g.category}" style="--i:${i}">
+      <a href="/games/${g.slug}/"><span class="gn-dicon">${svg(ICONS[g.slug])}</span><span class="gn-dtext"><b>${esc(g.slug === 'custom' ? 'Custom scoreboard' : g.name)}</b><small>${esc(g.slug === 'custom' ? 'Any game, your rules' : shortLine(g))}</small></span></a>
+      <button type="button" class="gn-star" data-fav="${g.slug}" aria-pressed="false" aria-label="Favorite ${esc(g.name)}">${ICON_STAR}</button>
+    </li>`;
+const ordered = [...games.filter((g) => g.slug !== 'custom').sort((a, b) => a.name.localeCompare(b.name)), ...games.filter((g) => g.slug === 'custom')];
+write('app/index.html', `${head({
+  title: 'Game Night | Our Valenversary',
+  description: 'Your Game Night scorekeepers: resume games, favorites and every scoreboard in one place.',
+  path: '/games/app/',
+  robots: 'noindex,follow',
+  canonical: false,
+  jsonld: null,
+})}
+<body class="gn-dash">
+<header class="gn-appbar gn-appbar-dash">
+  <div class="gn-appbar-row">
+    <a class="gn-brand" href="/games/app/" aria-label="Game Night by Our Valenversary, home">
+      <img src="/games/icon-192.png" alt="" width="34" height="34">
+      <span><b>Game Night</b><span class="accent">by Our Valenversary</span></span>
+    </a>
+    <button type="button" class="gn-icon-btn" id="open-settings" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings">${ICON_GEAR}</button>
+  </div>
+  <form class="gn-search" role="search" onsubmit="return false">
+    ${ICON_SEARCH}
+    <label class="sr" for="q">Search games</label>
+    <input id="q" type="search" placeholder="Search ${games.length} scoreboards" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </form>
+</header>
+<main class="gn-dash-main">
+  <section id="resume" class="gn-dsec" aria-label="Resume game" hidden></section>
+  <section id="recent" class="gn-dsec" aria-labelledby="recent-h" hidden>
+    <div class="gn-dhead"><h2 id="recent-h">Recently played</h2></div>
+    <ul class="gn-recent" role="list"></ul>
+  </section>
+  <section id="favs" class="gn-dsec" aria-labelledby="favs-h" hidden>
+    <div class="gn-dhead"><h2 id="favs-h">Favorites</h2></div>
+    <ul class="gn-dgrid" role="list"></ul>
+  </section>
+  <section id="all" class="gn-dsec" aria-labelledby="all-h">
+    <div class="gn-dhead"><h2 id="all-h">All games</h2><span class="gn-count" id="count" aria-live="polite"></span></div>
+    <div class="gn-chips" role="group" aria-label="Filter by type">${CHIP_CATS.map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+    <ul class="gn-dgrid" id="grid" role="list">
+    ${ordered.map(dtile).join('\n    ')}
+    </ul>
+    <div id="empty" class="gn-empty" hidden>
+      ${svg(ICONS.custom)}
+      <p><b>No game called “<span id="empty-q"></span>”</b>The custom scoreboard works for any game, with your own rules.</p>
+      <a class="gn-btn" href="/games/custom/">Open custom scoreboard</a>
+    </div>
+  </section>
+  <p class="gn-dfoot">Free · No ads · Scores stay on this device</p>
+</main>
+<div id="settings" class="gn-sheet" hidden>
+  <div class="gn-sheet-scrim" data-close></div>
+  <div class="gn-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="settings-h" tabindex="-1">
+    <div class="gn-sheet-grab" aria-hidden="true"></div>
+    <div class="gn-sheet-head"><h2 id="settings-h">Settings</h2><button type="button" class="gn-link-btn" data-close>Done</button></div>
+    <p class="gn-group-label">Your games</p>
+    <ul class="gn-list" role="list">
+      <li><span>Offline play</span><span class="gn-val" id="offline-status">Checking…</span></li>
+      <li><span>Games in progress</span><span class="gn-val" id="set-progress">0</span></li>
+      <li><button type="button" id="clear-recent">Clear recently played</button></li>
+      <li><button type="button" id="clear-favs">Clear favorites</button></li>
+    </ul>
+    <p class="gn-group-label">Our Valenversary</p>
+    <ul class="gn-list" role="list">
+      <li><a href="/shop" target="_blank" rel="noopener">Shop gifts<small>Opens in your browser</small></a></li>
+      <li><a href="/" target="_blank" rel="noopener">Visit ourvalenversary.com<small>Opens in your browser</small></a></li>
+    </ul>
+    <p class="gn-about-app">${TAGLINE} Game Night is free forever, with no ads, no accounts and no tracking. Scores are saved on this device only. Clearing your browser data removes them.</p>
+    <p class="gn-about-app"><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
+  </div>
+</div>
+<script src="/games/games.js"></script>
+<script src="/games/app.js"></script>
+<script src="/games/dashboard.js"></script>
+</body>
+</html>
+`);
 
 /* ---------- manifest ---------- */
 write('manifest.webmanifest', JSON.stringify({
@@ -211,7 +340,8 @@ write('manifest.webmanifest', JSON.stringify({
   name: BRAND,
   short_name: 'Game Night',
   description: `${TAGLINE} Free, ad-free scorekeepers that work offline.`,
-  start_url: '/games/',
+  // id stays '/games/' so existing installs keep their identity; new launches open the dashboard.
+  start_url: '/games/app/',
   scope: '/games/',
   display: 'standalone',
   orientation: 'any',
@@ -231,7 +361,7 @@ write('manifest.webmanifest', JSON.stringify({
 }, null, 2) + '\n');
 
 /* ---------- service worker ---------- */
-const assets = ['/games/', ...games.map((g) => `/games/${g.slug}/`), '/games/style.css', '/games/games.js', '/games/app.js', '/games/manifest.webmanifest',
+const assets = ['/games/', '/games/app/', ...games.map((g) => `/games/${g.slug}/`), '/games/style.css', '/games/games.js', '/games/app.js', '/games/dashboard.js', '/games/manifest.webmanifest',
   '/games/icon-192.png', '/games/icon-512.png', '/games/apple-touch-icon.png', '/games/favicon-32.png'];
 const hash = createHash('sha256');
 for (const a of assets) {

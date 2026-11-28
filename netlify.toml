@@ -17,3 +17,9 @@
   [headers.values]
     Content-Type = "application/manifest+json"
     Cache-Control = "no-cache"
+
+# Installed-app dashboard duplicates the public /games/ listing: keep it out of search results.
+[[headers]]
+  for = "/games/app/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

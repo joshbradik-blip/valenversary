@@ -3,7 +3,7 @@
   "name": "Game Night by Our Valenversary",
   "short_name": "Game Night",
   "description": "More games. Less math. More memories. Free, ad-free scorekeepers that work offline.",
-  "start_url": "/games/",
+  "start_url": "/games/app/",
   "scope": "/games/",
   "display": "standalone",
   "orientation": "any",

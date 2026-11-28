@@ -14,7 +14,10 @@
   const installButtons = () => document.querySelectorAll('[data-install]');
   const installHelp = $('install-help');
   function syncInstall() {
-    installButtons().forEach((b) => { b.hidden = isStandalone(); });
+    const app = isStandalone();
+    if (app) document.documentElement.classList.add('gn-app');
+    installButtons().forEach((b) => { b.hidden = app; });
+    if (app) { if (installHelp) installHelp.hidden = true; document.querySelectorAll('#install').forEach((e) => { e.hidden = true; }); }
   }
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
   window.addEventListener('appinstalled', () => { installEvent = null; syncInstall(); });
@@ -42,6 +45,67 @@
   }
   window.addEventListener('offline', () => setOffline('Offline: your scores still save on this device.'));
   window.addEventListener('online', () => setOffline('Back online.'));
+
+  /* ---------- app shell: favorites, recently played, back navigation ----------
+   * Shell data lives in its own key and never touches the per-game score keys. */
+  const APPKEY = 'ov-game-night-app-v1';
+  const appMode = () => document.documentElement.classList.contains('gn-app') || isStandalone();
+  function appStore() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem(APPKEY)); } catch (_) {}
+    if (!v || typeof v !== 'object') v = {};
+    if (!Array.isArray(v.favorites)) v.favorites = [];
+    if (!Array.isArray(v.recent)) v.recent = [];
+    if (!v.meta || typeof v.meta !== 'object') v.meta = {};
+    return v;
+  }
+  function appSave(v) { try { localStorage.setItem(APPKEY, JSON.stringify(v)); } catch (_) {} }
+  function syncFavs() {
+    const favs = appStore().favorites;
+    document.querySelectorAll('[data-fav]').forEach((b) => {
+      const on = favs.includes(b.dataset.fav);
+      b.setAttribute('aria-pressed', String(on));
+      const g = typeof G !== 'undefined' && G.find((x) => x.slug === b.dataset.fav);
+      if (g) b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + g.name + (on ? ' from favorites' : ' to favorites'));
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-fav]');
+    if (!b) return;
+    e.preventDefault();
+    const v = appStore(), id = b.dataset.fav;
+    v.favorites = v.favorites.includes(id) ? v.favorites.filter((x) => x !== id) : [id, ...v.favorites];
+    appSave(v); syncFavs();
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
+    document.dispatchEvent(new CustomEvent('gn:favorites'));
+  });
+  window.GN = { appStore, appSave, syncFavs, isStandalone, appMode, key: (id) => 'ov-game-night-v1:' + id };
+  syncFavs();
+
+  if (slug) {
+    const v = appStore();
+    v.recent = [{ slug, t: Date.now() }, ...v.recent.filter((r) => r && r.slug !== slug)].slice(0, 8);
+    appSave(v);
+  }
+  if (slug && appMode()) {
+    const home = new URL('/games/app/', location.href);
+    const fromHome = (() => { try { return new URL(document.referrer).pathname === home.pathname; } catch (_) { return false; } })();
+    // Back arrow: return to the dashboard already in history instead of stacking a new copy.
+    document.querySelectorAll('[data-home]').forEach((a) => a.addEventListener('click', (e) => {
+      if (fromHome && history.length > 1) { e.preventDefault(); history.back(); }
+    }));
+    // Opened straight into a game (home-screen shortcut): make the system back
+    // gesture land on the dashboard instead of closing the app. The extra entry is
+    // added on the first tap so browsers treat it as user-initiated.
+    if (!fromHome && history.length <= 1) {
+      const arm = () => {
+        removeEventListener('pointerdown', arm, true); removeEventListener('keydown', arm, true);
+        history.replaceState({ gnHome: 1 }, ''); history.pushState({ gnGame: 1 }, '');
+      };
+      addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
+      addEventListener('popstate', (e) => { if (e.state && e.state.gnHome) location.replace(home.href); });
+    }
+  }
 
   if (!slug || !$('app')) return;
 
@@ -74,9 +138,21 @@
   let editing = -1; // index of the round being edited, or -1
   let stash = null; // the new-round draft kept aside while editing
 
+  // Summary for the dashboard (resume card); only bumps the time when the game changes.
+  let lastSig = JSON.stringify([s.names, s.rounds, s.draft]);
+  function saveMeta() {
+    const sig = JSON.stringify([s.names, s.rounds, s.draft]);
+    const v = appStore(), prev = v.meta[slug] || {};
+    const st = status();
+    v.meta[slug] = { t: sig !== lastSig ? Date.now() : (prev.t || 0), rounds: s.rounds.length, end: !!st.end, names: s.names.slice(0, 8),
+      lead: s.rounds.length ? st.w.map((i) => s.names[i]).slice(0, 3) : [] };
+    lastSig = sig;
+    appSave(v);
+  }
   function save() {
     let ok = true;
     try { localStorage.setItem(key, JSON.stringify(s)); } catch (_) { ok = false; }
+    try { saveMeta(); } catch (_) {}
     if ($('saved')) $('saved').textContent = ok ? 'Saved on this device.' : 'Storage unavailable: scores may be lost when you close this page.';
   }
   function notice(msg) { const n = $('notice'); if (n) { n.textContent = msg; n.hidden = !msg; } }
