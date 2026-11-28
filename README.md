@@ -21,3 +21,13 @@ On Netlify, set the same variables under Site configuration → Environment vari
 In Stripe, add a webhook endpoint `https://ourvalenversary.com/api/webhook` for `checkout.session.completed` and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
 
 Test locally with `stripe listen --forward-to localhost:4321/api/webhook`.
+
+## Game Night (`/games/`)
+
+Game Night by Our Valenversary is a free, ad-free, offline scorekeeper app made of static files in `public/games/`. Netlify serves them directly, ahead of the Astro server. It has no backend, no accounts and no analytics. Scores are stored in the browser's localStorage, using one key per game.
+
+- `src/data/games.json` is the source of truth for every game: player limits, defaults, score fields and weights, and the page copy. The sitemap reads it, as does the home page.
+- `public/games/app.js` and `public/games/style.css` hold the scorekeeper logic and the brand styling. They are edited by hand.
+- Run `npm run games` after changing any of the above. It regenerates `games.js`, the index, the 22 game pages, `manifest.webmanifest` and `sw.js`. The service worker cache version is a content hash, so returning visitors pick up updates automatically. Do not edit generated files by hand.
+- The manifest and service worker are scoped to `/games/`, so the PWA never intercepts the store.
+- `/sitemap.xml` lists the home page, the shop, live Printful products and every Game Night page. `/robots.txt` points to it.
