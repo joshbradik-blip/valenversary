@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var d=document.documentElement,m=function(q){return window.matchMedia&&matchMedia(q).matches},a=m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||window.navigator.standalone===true;if(!a)return;d.classList.add('gn-app');if(d.getAttribute('data-page')==='index'){d.style.visibility='hidden';location.replace('/games/app/'+location.search)}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Night | Our Valenversary</title>
+<meta name="description" content="Your Game Night scorekeepers: resume games, favorites and every scoreboard in one place.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Our Valenversary">
+<meta property="og:title" content="Game Night | Our Valenversary">
+<meta property="og:description" content="Your Game Night scorekeepers: resume games, favorites and every scoreboard in one place.">
+<meta property="og:url" content="https://ourvalenversary.com/games/app/">
+<meta property="og:image" content="https://ourvalenversary.com/games/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ee4c7c">
+<meta name="application-name" content="Game Night">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Game Night">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/games/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/games/favicon-32.png">
+<link rel="apple-touch-icon" href="/games/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/games/style.css">
+</head>
+<body class="gn-dash">
+<header class="gn-appbar gn-appbar-dash">
+  <div class="gn-appbar-row">
+    <a class="gn-brand" href="/games/app/" aria-label="Game Night by Our Valenversary, home">
+      <img src="/games/icon-192.png" alt="" width="34" height="34">
+      <span><b>Game Night</b><span class="accent">by Our Valenversary</span></span>
+    </a>
+    <button type="button" class="gn-icon-btn" id="open-settings" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <form class="gn-search" role="search" onsubmit="return false">
+    <svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>
+    <label class="sr" for="q">Search games</label>
+    <input id="q" type="search" placeholder="Search 22 scoreboards" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </form>
+</header>
+<main class="gn-dash-main">
+  <section id="resume" class="gn-dsec" aria-label="Resume game" hidden></section>
+  <section id="recent" class="gn-dsec" aria-labelledby="recent-h" hidden>
+    <div class="gn-dhead"><h2 id="recent-h">Recently played</h2></div>
+    <ul class="gn-recent" role="list"></ul>
+  </section>
+  <section id="favs" class="gn-dsec" aria-labelledby="favs-h" hidden>
+    <div class="gn-dhead"><h2 id="favs-h">Favorites</h2></div>
+    <ul class="gn-dgrid" role="list"></ul>
+  </section>
+  <section id="all" class="gn-dsec" aria-labelledby="all-h">
+    <div class="gn-dhead"><h2 id="all-h">All games</h2><span class="gn-count" id="count" aria-live="polite"></span></div>
+    <div class="gn-chips" role="group" aria-label="Filter by type"><button type="button" data-cat="all" aria-pressed="true">All</button><button type="button" data-cat="card" aria-pressed="false">Cards</button><button type="button" data-cat="dice" aria-pressed="false">Dice</button><button type="button" data-cat="tile" aria-pressed="false">Tiles</button></div>
+    <ul class="gn-dgrid" id="grid" role="list">
+    <li class="gn-dtile c-tile" data-slug="all-fives" data-cat="tile" style="--i:0">
+      <a href="/games/all-fives/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2" class="bg"/><path d="M8.5 12h7"/><circle cx="9.6" cy="5.1" r="1.15" class="dot"/><circle cx="14.4" cy="5.1" r="1.15" class="dot"/><circle cx="12" cy="7.25" r="1.15" class="dot"/><circle cx="9.6" cy="9.4" r="1.15" class="dot"/><circle cx="14.4" cy="9.4" r="1.15" class="dot"/><circle cx="12" cy="16.5" r="1.4" class="dot"/></svg></span><span class="gn-dtext"><b>All Fives</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="all-fives" aria-pressed="false" aria-label="Favorite All Fives"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-tile" data-slug="block-dominoes" data-cat="tile" style="--i:1">
+      <a href="/games/block-dominoes/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="8.5" rx="2" class="bg"/><path d="M12 5.5v5.5"/><circle cx="6.2" cy="8.25" r="1.15" class="dot"/><circle cx="9.2" cy="6.6" r="1.15" class="dot"/><circle cx="16.5" cy="6.6" r="1.15" class="dot"/><circle cx="16.5" cy="9.9" r="1.15" class="dot"/><rect x="7.5" y="13.5" width="14" height="6.5" rx="2" class="bg"/><path d="M14.5 15v3.5"/><circle cx="11" cy="16.75" r="1.15" class="dot"/><circle cx="18" cy="16.75" r="1.15" class="dot"/></svg></span><span class="gn-dtext"><b>Block Dominoes</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="block-dominoes" aria-pressed="false" aria-label="Favorite Block Dominoes"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-dice" data-slug="bunco" data-cat="dice" style="--i:2">
+      <a href="/games/bunco/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="10.5" width="9" height="9" rx="2" class="bg"/><rect x="12.5" y="10.5" width="9" height="9" rx="2" class="bg"/><rect x="7.5" y="2.5" width="9" height="9" rx="2" class="bg"/><circle cx="12" cy="7" r="1.15" class="dot"/><circle cx="5" cy="13" r="1.15" class="dot"/><circle cx="9" cy="17" r="1.15" class="dot"/><circle cx="15" cy="13" r="1.15" class="dot"/><circle cx="19" cy="17" r="1.15" class="dot"/><circle cx="17" cy="15" r="1.15" class="dot"/></svg></span><span class="gn-dtext"><b>Bunco</b><small>2–24 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="bunco" aria-pressed="false" aria-label="Favorite Bunco"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="canasta" data-cat="card" style="--i:3">
+      <a href="/games/canasta/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="7" width="11" height="13.5" rx="2.2" class="bg"/><rect x="6.5" y="5.2" width="11" height="13.5" rx="2.2" class="bg"/><rect x="8" y="3.4" width="11" height="13.5" rx="2.2" class="bg"/><path d="M13.5 7.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/></svg></span><span class="gn-dtext"><b>Canasta</b><small>2–6 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="canasta" aria-pressed="false" aria-label="Favorite Canasta"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="cribbage" data-cat="card" style="--i:4">
+      <a href="/games/cribbage/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="7" width="19" height="10" rx="5" class="bg"/><circle cx="6" cy="10.3" r="0.9" class="dot"/><circle cx="6" cy="13.7" r="0.9" class="dot"/><circle cx="9" cy="10.3" r="0.9" class="dot"/><circle cx="9" cy="13.7" r="0.9" class="dot"/><circle cx="12" cy="10.3" r="0.9" class="dot"/><circle cx="12" cy="13.7" r="0.9" class="dot"/><circle cx="15" cy="10.3" r="0.9" class="dot"/><circle cx="15" cy="13.7" r="0.9" class="dot"/><circle cx="18" cy="10.3" r="0.9" class="dot"/><circle cx="18" cy="13.7" r="0.9" class="dot"/><path d="M15 13.7V4.5"/><circle cx="15" cy="4" r="1.4" class="dot"/></svg></span><span class="gn-dtext"><b>Cribbage</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="cribbage" aria-pressed="false" aria-label="Favorite Cribbage"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-tile" data-slug="draw-dominoes" data-cat="tile" style="--i:5">
+      <a href="/games/draw-dominoes/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="8" height="13" rx="2" class="bg"/><path d="M4.5 14.5h5"/><circle cx="7" cy="11.2" r="1.15" class="dot"/><circle cx="5.4" cy="17.5" r="1.15" class="dot"/><circle cx="8.6" cy="17.5" r="1.15" class="dot"/><rect x="13" y="3" width="8" height="13" rx="2" class="bg"/><path d="M14.5 9.5h5"/><circle cx="15.2" cy="5.4" r="1.15" class="dot"/><circle cx="18.8" cy="7.6" r="1.15" class="dot"/><circle cx="17" cy="12.4" r="1.15" class="dot"/></svg></span><span class="gn-dtext"><b>Draw Dominoes</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="draw-dominoes" aria-pressed="false" aria-label="Favorite Draw Dominoes"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-dice" data-slug="farkle" data-cat="dice" style="--i:6">
+      <a href="/games/farkle/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3.4" class="bg"/><circle cx="8.3" cy="8.3" r="1.4" class="dot"/><circle cx="15.7" cy="8.3" r="1.4" class="dot"/><circle cx="12" cy="12" r="1.4" class="dot"/><circle cx="8.3" cy="15.7" r="1.4" class="dot"/><circle cx="15.7" cy="15.7" r="1.4" class="dot"/></svg></span><span class="gn-dtext"><b>Farkle</b><small>2–18 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="farkle" aria-pressed="false" aria-label="Favorite Farkle"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="five-crowns" data-cat="card" style="--i:7">
+      <a href="/games/five-crowns/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bg" d="M4.2 17.5L3 8.2l4.8 3.6L12 5l4.2 6.8L21 8.2l-1.2 9.3z"/><path d="M4.5 20.5h15"/><circle cx="12" cy="13.5" r="1.3" class="dot"/></svg></span><span class="gn-dtext"><b>Five Crowns</b><small>1–7 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="five-crowns" aria-pressed="false" aria-label="Favorite Five Crowns"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="flip7" data-cat="card" style="--i:8">
+      <a href="/games/flip7/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="3.5" width="11" height="17" rx="2.2" class="bg"/><path d="M9.6 8.2h4.8l-3 8"/></svg></span><span class="gn-dtext"><b>Flip 7</b><small>2–18 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="flip7" aria-pressed="false" aria-label="Favorite Flip 7"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="gin-rummy" data-cat="card" style="--i:9">
+      <a href="/games/gin-rummy/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="9.5" height="13.5" rx="2.2" class="bg"/><rect x="7.3" y="5" width="9.5" height="13.5" rx="2.2" class="bg"/><rect x="11.5" y="4" width="9.5" height="13.5" rx="2.2" class="bg"/><path d="M14.5 8h3.5M14.5 11h2"/></svg></span><span class="gn-dtext"><b>Gin Rummy</b><small>2 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="gin-rummy" aria-pressed="false" aria-label="Favorite Gin Rummy"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="golf" data-cat="card" style="--i:10">
+      <a href="/games/golf/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 20.5V3.5l9.5 3.8L8 11.2"/><ellipse cx="9" cy="20.5" rx="5.5" ry="1.4"/><circle cx="16.5" cy="18.6" r="1.4" class="dot"/></svg></span><span class="gn-dtext"><b>Golf</b><small>2–12 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="golf" aria-pressed="false" aria-label="Favorite Golf"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="hand-and-foot" data-cat="card" style="--i:11">
+      <a href="/games/hand-and-foot/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="8.5" height="12" rx="2.2" class="bg"/><rect x="4.2" y="7" width="8.5" height="12" rx="2.2" class="bg"/><rect x="12" y="5" width="8.5" height="12" rx="2.2" class="bg"/><rect x="13.2" y="7" width="8.5" height="12" rx="2.2" class="bg"/></svg></span><span class="gn-dtext"><b>Hand and Foot</b><small>2–6 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="hand-and-foot" aria-pressed="false" aria-label="Favorite Hand and Foot"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="hearts" data-cat="card" style="--i:12">
+      <a href="/games/hearts/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fill" d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.6 2.6c0 5.8-7.6 10.4-7.6 10.4z"/></svg></span><span class="gn-dtext"><b>Hearts</b><small>4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="hearts" aria-pressed="false" aria-label="Favorite Hearts"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-tile" data-slug="mexican-train" data-cat="tile" style="--i:13">
+      <a href="/games/mexican-train/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bg" d="M3 16V8.5h7.5V6h5.5v10z"/><path d="M16 9.5h3.5l1.5 3.5V16H16"/><path d="M5.5 11h2.5"/><circle cx="6.5" cy="18" r="1.8" class="bg"/><circle cx="13" cy="18" r="1.8" class="bg"/><circle cx="18.5" cy="18" r="1.8" class="bg"/><path d="M7.5 6V3.5"/></svg></span><span class="gn-dtext"><b>Mexican Train</b><small>2–8 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="mexican-train" aria-pressed="false" aria-label="Favorite Mexican Train"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="oh-hell" data-cat="card" style="--i:14">
+      <a href="/games/oh-hell/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" class="bg"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.7" class="dot"/></svg></span><span class="gn-dtext"><b>Oh Hell</b><small>3–7 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="oh-hell" aria-pressed="false" aria-label="Favorite Oh Hell"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="phase10" data-cat="card" style="--i:15">
+      <a href="/games/phase10/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2.2" class="bg"/><path d="M8.6 9.4l1.6-1.2v7.8"/><rect x="12.4" y="8.2" width="3.6" height="7.8" rx="1.8"/></svg></span><span class="gn-dtext"><b>Phase 10</b><small>2–6 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="phase10" aria-pressed="false" aria-label="Favorite Phase 10"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="pinochle" data-cat="card" style="--i:16">
+      <a href="/games/pinochle/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2.2" class="bg" transform="rotate(-14 8.75 12.25)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2.2" class="bg" transform="rotate(10 15.25 11.75)"/><path d="M15.3 9.2l-1.6 3.4h3.2l-1.6 3.4"/></svg></span><span class="gn-dtext"><b>Pinochle</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="pinochle" aria-pressed="false" aria-label="Favorite Pinochle"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-tile" data-slug="rummikub" data-cat="tile" style="--i:17">
+      <a href="/games/rummikub/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="6" height="9" rx="1.4" class="bg"/><rect x="9" y="4" width="6" height="9" rx="1.4" class="bg"/><rect x="15.5" y="4" width="6" height="9" rx="1.4" class="bg"/><path d="M5.5 7v3.5M11.2 7h1.6l-1.6 3.5h1.8M17.8 7h1.6l-1 1.6c1 0 1.2 1.9-.6 1.9"/><path class="bg" d="M2 15h20l-1.5 5h-17z"/></svg></span><span class="gn-dtext"><b>Rummikub</b><small>2–4 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="rummikub" aria-pressed="false" aria-label="Favorite Rummikub"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="spades" data-cat="card" style="--i:18">
+      <a href="/games/spades/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fill" d="M12 3.2s-7.4 5.6-7.4 10.2a3.6 3.6 0 0 0 6.2 2.5L10 20.6h4l-.8-4.7a3.6 3.6 0 0 0 6.2-2.5C19.4 8.8 12 3.2 12 3.2z"/></svg></span><span class="gn-dtext"><b>Spades</b><small>2 teams</small></span></a>
+      <button type="button" class="gn-star" data-fav="spades" aria-pressed="false" aria-label="Favorite Spades"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-card" data-slug="uno" data-cat="card" style="--i:19">
+      <a href="/games/uno/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="3" width="13" height="18" rx="2.2" class="bg" transform="rotate(8 12 12)"/><ellipse cx="12" cy="12" rx="3.6" ry="6.2" transform="rotate(38 12 12)"/></svg></span><span class="gn-dtext"><b>UNO</b><small>2–10 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="uno" aria-pressed="false" aria-label="Favorite UNO"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-dice" data-slug="yahtzee" data-cat="dice" style="--i:20">
+      <a href="/games/yahtzee/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3.2" width="11" height="11" rx="2.4" class="bg" transform="rotate(14 14.5 8.7)"/><circle cx="12.3" cy="6.3" r="1.15" class="dot"/><circle cx="16.6" cy="11.1" r="1.15" class="dot"/><rect x="3.5" y="9.5" width="11" height="11" rx="2.4" class="bg"/><circle cx="6.6" cy="12.6" r="1.15" class="dot"/><circle cx="9" cy="15" r="1.15" class="dot"/><circle cx="11.4" cy="17.4" r="1.15" class="dot"/></svg></span><span class="gn-dtext"><b>Yahtzee</b><small>1–18 players</small></span></a>
+      <button type="button" class="gn-star" data-fav="yahtzee" aria-pressed="false" aria-label="Favorite Yahtzee"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    <li class="gn-dtile c-any is-wide" data-slug="custom" data-cat="any" style="--i:21">
+      <a href="/games/custom/"><span class="gn-dicon"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4" width="15" height="17" rx="2.4" class="bg"/><path d="M9 2.8h6v2.6H9zM8 10h8M8 13.5h8M8 17h4.5"/></svg></span><span class="gn-dtext"><b>Custom scoreboard</b><small>Any game, your rules</small></span></a>
+      <button type="button" class="gn-star" data-fav="custom" aria-pressed="false" aria-label="Favorite Custom Game"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+    </li>
+    </ul>
+    <div id="empty" class="gn-empty" hidden>
+      <svg class="gi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4" width="15" height="17" rx="2.4" class="bg"/><path d="M9 2.8h6v2.6H9zM8 10h8M8 13.5h8M8 17h4.5"/></svg>
+      <p><b>No game called “<span id="empty-q"></span>”</b>The custom scoreboard works for any game, with your own rules.</p>
+      <a class="gn-btn" href="/games/custom/">Open custom scoreboard</a>
+    </div>
+  </section>
+  <p class="gn-dfoot">Free · No ads · Scores stay on this device</p>
+</main>
+<div id="settings" class="gn-sheet" hidden>
+  <div class="gn-sheet-scrim" data-close></div>
+  <div class="gn-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="settings-h" tabindex="-1">
+    <div class="gn-sheet-grab" aria-hidden="true"></div>
+    <div class="gn-sheet-head"><h2 id="settings-h">Settings</h2><button type="button" class="gn-link-btn" data-close>Done</button></div>
+    <p class="gn-group-label">Your games</p>
+    <ul class="gn-list" role="list">
+      <li><span>Offline play</span><span class="gn-val" id="offline-status">Checking…</span></li>
+      <li><span>Games in progress</span><span class="gn-val" id="set-progress">0</span></li>
+      <li><button type="button" id="clear-recent">Clear recently played</button></li>
+      <li><button type="button" id="clear-favs">Clear favorites</button></li>
+    </ul>
+    <p class="gn-group-label">Our Valenversary</p>
+    <ul class="gn-list" role="list">
+      <li><a href="/shop" target="_blank" rel="noopener">Shop gifts<small>Opens in your browser</small></a></li>
+      <li><a href="/" target="_blank" rel="noopener">Visit ourvalenversary.com<small>Opens in your browser</small></a></li>
+    </ul>
+    <p class="gn-about-app">More games. Less math. More memories. Game Night is free forever, with no ads, no accounts and no tracking. Scores are saved on this device only. Clearing your browser data removes them.</p>
+    <p class="gn-about-app"><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
+  </div>
+</div>
+<script src="/games/games.js"></script>
+<script src="/games/app.js"></script>
+<script src="/games/dashboard.js"></script>
+</body>
+</html>
