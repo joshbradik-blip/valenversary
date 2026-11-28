@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import MomentsUpload from '../components/MomentsUpload.astro';
 import { listProducts, type ProductSummary } from '../lib/printful';
+import games from '../data/games.json';
 import { listApprovedMoments, momentsEnabled, type PublicMoment } from '../lib/moments';
 
 let products: ProductSummary[] = [];
@@ -46,6 +47,7 @@ function countdown(now = new Date()) {
         <p class="hero-lede">Where Valentine's Day meets Anniversary — a day twice as sacred, twice as tender, boundlessly ours.</p>
         <div class="hero-ctas">
           <a class="btn white" href="#products">Shop the Collection <span class="dot">↗</span></a>
+          <a class="btn outline-white" href="/games/">Free Game Night App <span class="dot">↗</span></a>
         </div>
       </div>
       <div class="hero-art">
@@ -72,6 +74,25 @@ function countdown(now = new Date()) {
         ? <div class="grid">{products.map((p) => <ProductCard product={p} />)}</div>
         : <div class="notice">New keepsakes are on the way. Check back soon.</div>}
       <a class="btn center-cta" href="/shop">View All Products <span class="dot">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section game-night" id="game-night">
+    <div class="wrap">
+      <div class="game-night-card">
+        <div class="game-night-copy">
+          <p class="eyebrow">Free · Ad-free · Works offline</p>
+          <h2>Game Night <span class="accent">by Our Valenversary</span></h2>
+          <p class="game-night-tagline">More games. Less math. More memories.</p>
+          <p class="lede">Our free scorekeeper app for {games.length - 1} card, dice and domino games, plus a custom scoreboard. Install it on your phone, play offline and keep every score on your device. No account, no ads.</p>
+          <div class="hero-ctas">
+            <a class="btn white" href="/games/">Open the Free Game Night App <span class="dot">↗</span></a>
+          </div>
+        </div>
+        <nav class="game-night-games" aria-label="Popular scorekeepers">
+          {games.map((g) => <a href={`/games/${g.slug}/`}>{g.name}</a>)}
+        </nav>
+      </div>
     </div>
   </section>
 

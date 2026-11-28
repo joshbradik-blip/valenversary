@@ -1,0 +1,314 @@
+[
+  {
+    "name": "Flip 7", "slug": "flip7", "category": "card",
+    "min": 2, "max": 18, "def": 2, "target": 200, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Card points", "kind": "points", "weight": 1 },
+      { "label": "Flip 7 bonus (0 or 1)", "kind": "flag", "weight": 15 }
+    ],
+    "intro": "Keep score for the press-your-luck card game without adding up number cards in your head. Enter each player's points for the round, tap Bust when someone flips a duplicate, and let the scoreboard race everyone to 200.",
+    "how": [
+      "Enter the total of each player's number cards plus any modifier cards as Card points.",
+      "Enter 1 in Flip 7 bonus when a player collects seven unique number cards; it adds 15 points.",
+      "The Bust button sets that player's round to zero.",
+      "The game ends when a player reaches 200. If the lead is tied, play continues until there is a single leader."
+    ]
+  },
+  {
+    "name": "Yahtzee", "slug": "yahtzee", "category": "dice",
+    "min": 1, "max": 18, "def": 2, "target": 0, "low": false, "limit": 13,
+    "fields": [],
+    "intro": "A digital dice scorecard for all 13 categories. The upper-section bonus and the 100-point bonus for each extra Yahtzee are added up for you, so all you do is roll.",
+    "how": [
+      "Categories are entered in scorecard order: Ones to Sixes, then Three of a kind, Four of a kind, Full house, Small straight, Large straight, Yahtzee and Chance.",
+      "Each value is checked: upper boxes must be a multiple of the die face, Full house is 0 or 25, Small straight 0 or 30, Large straight 0 or 40, Yahtzee 0 or 50.",
+      "The 35-point upper bonus is added automatically when Ones to Sixes total 63 or more.",
+      "Enter the number of extra Yahtzees rolled; each one adds 100 points. Enter joker points in the category you used."
+    ]
+  },
+  {
+    "name": "Pinochle", "slug": "pinochle", "category": "card",
+    "min": 2, "max": 4, "def": 2, "target": 150, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Meld", "kind": "points", "weight": 1 },
+      { "label": "Trick points", "kind": "points", "weight": 1 },
+      { "label": "Penalty (e.g. going set)", "kind": "points", "weight": -1 }
+    ],
+    "intro": "Track meld and trick points for each hand of Pinochle, for two players or two partnerships. Penalties for going set come off the total automatically.",
+    "how": [
+      "Enter meld and trick (counter) points for each player or team every hand.",
+      "Enter a penalty, such as the bid amount when a bidder goes set; it is subtracted.",
+      "The winning threshold defaults to 150 and can be changed to match your house rules."
+    ]
+  },
+  {
+    "name": "Gin Rummy", "slug": "gin-rummy", "category": "card",
+    "min": 2, "max": 2, "def": 2, "target": 100, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Deadwood difference", "kind": "points", "weight": 1 },
+      { "label": "Gin bonus", "kind": "points", "weight": 1 },
+      { "label": "Undercut bonus", "kind": "points", "weight": 1 }
+    ],
+    "intro": "A two-player Gin Rummy scorepad. Record the deadwood difference and any gin or undercut bonus for whoever won the hand, and the running totals update as you go.",
+    "how": [
+      "Only the player who wins the hand scores; enter 0 for the other player.",
+      "Enter the gin and undercut bonuses your table uses (25 is common).",
+      "The first player to reach 100 wins by default."
+    ]
+  },
+  {
+    "name": "Hearts", "slug": "hearts", "category": "card",
+    "min": 4, "max": 4, "def": 4, "target": 100, "low": true, "limit": 0,
+    "fields": [
+      { "label": "Hearts taken", "kind": "count", "max": 13, "weight": 1 },
+      { "label": "Queen of spades (0 or 1)", "kind": "flag", "weight": 13 }
+    ],
+    "intro": "Score four-player Hearts in seconds. Enter how many hearts each player took and who got the Queen of Spades. Shooting the moon is detected automatically.",
+    "how": [
+      "Each heart is 1 point and the Queen of Spades is 13. Every hand must add up to 13 hearts and one queen.",
+      "If one player takes every heart and the queen, they shoot the moon. Choose whether to subtract 26 from the shooter or add 26 to everyone else.",
+      "The game ends when anyone reaches 100, and the lowest score wins."
+    ]
+  },
+  {
+    "name": "Spades", "slug": "spades", "category": "card",
+    "min": 2, "max": 2, "def": 2, "target": 500, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Team bid", "kind": "count", "max": 13 },
+      { "label": "Tricks taken", "kind": "count", "max": 13 },
+      { "label": "Nil bonus / penalty", "kind": "signed" }
+    ],
+    "intro": "A partnership Spades scorekeeper that tracks bids, tricks and bags for you. Making your bid, getting set and the 10-bag penalty are all scored automatically.",
+    "how": [
+      "Enter each team's combined bid and tricks; both teams' tricks must total 13.",
+      "Making the bid scores 10 points per trick bid, plus 1 point per overtrick (bag). Missing the bid loses 10 points per trick bid.",
+      "Every 10 accumulated bags costs 100 points.",
+      "Enter nil results as a signed number, for example 100 or -100."
+    ]
+  },
+  {
+    "name": "Phase 10", "slug": "phase10", "category": "card",
+    "min": 2, "max": 6, "def": 2, "target": 0, "low": true, "limit": 0,
+    "fields": [
+      { "label": "Penalty points", "kind": "points", "weight": 1 },
+      { "label": "Phase completed (0 or 1)", "kind": "flag", "weight": 0 }
+    ],
+    "intro": "Follow every player's phase and penalty points in Phase 10. The scoreboard shows which phase each player is on and finds the winner once someone completes phase 10.",
+    "how": [
+      "Enter the penalty points left in each player's hand and 1 if they completed their phase this hand.",
+      "Each player's current phase is shown under their score.",
+      "Once a player completes phase 10, the player with the lowest score among those who finished all ten phases wins."
+    ]
+  },
+  {
+    "name": "Five Crowns", "slug": "five-crowns", "category": "card",
+    "min": 1, "max": 7, "def": 2, "target": 0, "low": true, "limit": 11,
+    "fields": [
+      { "label": "Penalty points", "kind": "points", "weight": 1 }
+    ],
+    "intro": "Five Crowns has 11 rounds and a different wild card every round. This scorekeeper shows which cards are wild, adds up penalty points and announces the lowest score at the end.",
+    "how": [
+      "Round 1 deals 3 cards with threes wild. Each round adds one card, up to 13 cards with kings wild in round 11.",
+      "Enter the points left in each player's hand; the player who went out enters 0.",
+      "After 11 rounds, the lowest total wins."
+    ]
+  },
+  {
+    "name": "Canasta", "slug": "canasta", "category": "card",
+    "min": 2, "max": 6, "def": 2, "target": 5000, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Card points (net)", "kind": "signed", "weight": 1 },
+      { "label": "Natural canastas", "kind": "count", "weight": 500 },
+      { "label": "Mixed canastas", "kind": "count", "weight": 300 },
+      { "label": "Other bonuses / penalties", "kind": "signed", "weight": 1 }
+    ],
+    "intro": "Big Canasta scores without scratch paper. Enter net card points and the number of canastas, and the 500 and 300 point canasta bonuses are added for you.",
+    "how": [
+      "Enter melded card points minus cards left in hand as Card points (net).",
+      "Each natural canasta adds 500 and each mixed canasta adds 300.",
+      "Use Other bonuses / penalties for going out, red threes or anything else your table scores.",
+      "The first side to reach 5,000 wins by default."
+    ]
+  },
+  {
+    "name": "Hand and Foot", "slug": "hand-and-foot", "category": "card",
+    "min": 2, "max": 6, "def": 2, "target": 0, "low": false, "limit": 4,
+    "fields": [
+      { "label": "Card points (net)", "kind": "signed", "weight": 1 },
+      { "label": "Clean books", "kind": "count", "weight": 500 },
+      { "label": "Dirty books", "kind": "count", "weight": 300 },
+      { "label": "Other bonuses / penalties", "kind": "signed", "weight": 1 }
+    ],
+    "intro": "Score Hand and Foot across four rounds for players or teams. Book bonuses are calculated automatically, so the end-of-round count goes much faster.",
+    "how": [
+      "Enter card points from your books minus the cards left in your hand and foot.",
+      "Each clean (natural) book adds 500 and each dirty book adds 300.",
+      "Add going-out bonuses or red three adjustments under Other.",
+      "After four rounds, the highest total wins. Change the round limit for longer games."
+    ]
+  },
+  {
+    "name": "Cribbage", "slug": "cribbage", "category": "card",
+    "min": 2, "max": 4, "def": 2, "target": 121, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Pegging", "kind": "points", "weight": 1 },
+      { "label": "Hand", "kind": "points", "weight": 1 },
+      { "label": "Crib", "kind": "points", "weight": 1 }
+    ],
+    "intro": "A round-by-round Cribbage tally for when the board is missing or you want a written record. Enter pegging, hand and crib points and race to 121.",
+    "how": [
+      "Enter pegging points, hand points and (for the dealer) crib points each deal.",
+      "This is a round-based tally, not a pegging board. It totals scores after each deal.",
+      "The first player to reach 121 wins by default."
+    ]
+  },
+  {
+    "name": "UNO", "slug": "uno", "category": "card",
+    "min": 2, "max": 10, "def": 2, "target": 500, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Number card points", "kind": "points", "weight": 1 },
+      { "label": "Action cards (count)", "kind": "count", "weight": 20 },
+      { "label": "Wild cards (count)", "kind": "count", "weight": 50 }
+    ],
+    "intro": "When someone goes out, count what everyone else is holding and enter it here. Action cards and wilds are multiplied for you, and the first to 500 wins.",
+    "how": [
+      "Only the player who went out scores. Enter the face value of opponents' number cards.",
+      "Enter how many Skip, Reverse and Draw Two cards opponents held; each is worth 20.",
+      "Enter how many Wild and Wild Draw Four cards opponents held; each is worth 50.",
+      "The first player to reach 500 wins by default."
+    ]
+  },
+  {
+    "name": "Golf", "slug": "golf", "category": "card",
+    "min": 2, "max": 12, "def": 2, "target": 0, "low": true, "limit": 9,
+    "fields": [
+      { "label": "Round points", "kind": "signed", "weight": 1 }
+    ],
+    "intro": "A scorecard for the Golf card game, played over nine holes. Negative scores are welcome and the lowest total wins.",
+    "how": [
+      "Each round is a hole. Enter each player's total for their face-up cards.",
+      "Use negative numbers for cards your house rules score below zero.",
+      "After nine holes the lowest score wins. Set the round limit to 18 for a full course."
+    ]
+  },
+  {
+    "name": "Oh Hell", "slug": "oh-hell", "category": "card",
+    "min": 3, "max": 7, "def": 4, "target": 0, "low": false, "limit": 10,
+    "fields": [
+      { "label": "Bid", "kind": "count" },
+      { "label": "Tricks taken", "kind": "count" }
+    ],
+    "intro": "Bids and tricks for Oh Hell (also called Oh Pshaw or Up and Down the River). Exact bids are rewarded automatically.",
+    "how": [
+      "Enter each player's bid and the number of tricks they took.",
+      "Every trick scores 1 point. Making your bid exactly adds a 10-point bonus.",
+      "The game lasts 10 rounds by default; change the round limit to suit your deal."
+    ]
+  },
+  {
+    "name": "Farkle", "slug": "farkle", "category": "dice",
+    "min": 2, "max": 18, "def": 2, "target": 10000, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Banked points", "kind": "points", "weight": 1 }
+    ],
+    "intro": "Keep track of every banked turn in Farkle. Enter each player's points per round and see who reaches 10,000 first.",
+    "how": [
+      "Enter the points each player banked on their turn; a Farkle is 0.",
+      "Score dice combinations using your house rules and enter the total.",
+      "The game ends when a player reaches 10,000 by default."
+    ]
+  },
+  {
+    "name": "Bunco", "slug": "bunco", "category": "dice",
+    "min": 2, "max": 24, "def": 12, "target": 0, "low": false, "limit": 18,
+    "fields": [
+      { "label": "Round win (0 or 1)", "kind": "flag", "weight": 1 },
+      { "label": "Buncos", "kind": "count", "weight": 0 }
+    ],
+    "intro": "Run Bunco night for up to 24 players. Record round wins and Buncos for everyone and the scoreboard keeps the standings.",
+    "how": [
+      "Enter 1 for each player who won the round and 0 for everyone else.",
+      "Record Buncos rolled for reference. They are not added to the win count.",
+      "A night is 18 rounds (three sets of six) by default; the most round wins takes it."
+    ]
+  },
+  {
+    "name": "Mexican Train", "slug": "mexican-train", "category": "tile",
+    "min": 2, "max": 8, "def": 4, "target": 0, "low": true, "limit": 13,
+    "fields": [
+      { "label": "Remaining pips", "kind": "points", "weight": 1 }
+    ],
+    "intro": "A Mexican Train dominoes scorecard for a full double-12 game. It shows the starting double for each round and totals the pips left in every hand.",
+    "how": [
+      "Round 1 starts with the double 12, round 2 with the double 11, and so on down to the double blank.",
+      "Enter the pips left in each player's hand; the player who went out enters 0.",
+      "After 13 rounds the lowest total wins."
+    ]
+  },
+  {
+    "name": "All Fives", "slug": "all-fives", "category": "tile",
+    "min": 2, "max": 4, "def": 2, "target": 150, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Play points", "kind": "points", "weight": 1 },
+      { "label": "End-of-hand points", "kind": "points", "weight": 1 }
+    ],
+    "intro": "Score All Fives (Muggins) dominoes. Record the points made when the ends add up to a multiple of five, plus end-of-hand points.",
+    "how": [
+      "Enter the points scored during play when the open ends total a multiple of five.",
+      "Enter points awarded at the end of the hand from opponents' remaining tiles.",
+      "The winning threshold defaults to 150; many tables play to 61 or 250."
+    ]
+  },
+  {
+    "name": "Block Dominoes", "slug": "block-dominoes", "category": "tile",
+    "min": 2, "max": 4, "def": 2, "target": 100, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Awarded points", "kind": "points", "weight": 1 }
+    ],
+    "intro": "A simple scorepad for Block Dominoes. Add the pips you win each hand and play to 100.",
+    "how": [
+      "The player who dominoes, or has the lowest hand when play is blocked, enters the pips from opponents' hands.",
+      "Everyone else enters 0 for the hand.",
+      "The first player to 100 wins by default."
+    ]
+  },
+  {
+    "name": "Draw Dominoes", "slug": "draw-dominoes", "category": "tile",
+    "min": 2, "max": 4, "def": 2, "target": 100, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Awarded points", "kind": "points", "weight": 1 }
+    ],
+    "intro": "Keep score for Draw Dominoes, the classic boneyard game. Enter points won each hand and see who reaches 100 first.",
+    "how": [
+      "The player who goes out enters the pips left in opponents' hands.",
+      "Everyone else enters 0 for the hand.",
+      "The first player to 100 wins by default."
+    ]
+  },
+  {
+    "name": "Rummikub", "slug": "rummikub", "category": "tile",
+    "min": 2, "max": 4, "def": 4, "target": 0, "low": false, "limit": 5,
+    "fields": [
+      { "label": "Net tile points", "kind": "signed", "weight": 1 }
+    ],
+    "intro": "Rummikub scoring for every round. Losing players enter their remaining tiles as negatives and the winner collects the total.",
+    "how": [
+      "Players with tiles left enter the value of their rack as a negative number (jokers usually count 30).",
+      "The round winner enters the positive total of everyone else's tiles.",
+      "After five rounds by default, the highest total wins."
+    ]
+  },
+  {
+    "name": "Custom Game", "slug": "custom", "category": "any",
+    "min": 1, "max": 24, "def": 2, "target": 100, "low": false, "limit": 0,
+    "fields": [
+      { "label": "Round points", "kind": "signed", "weight": 1 }
+    ],
+    "intro": "A blank, flexible scoreboard for any game: board games, trivia, backyard games or something you made up. Set your own target, round limit and win condition.",
+    "how": [
+      "Enter any whole number for each player or team each round, including negatives.",
+      "Choose whether the highest or the lowest score wins.",
+      "Set a winning threshold, a round limit or both (0 turns either off)."
+    ]
+  }
+]
