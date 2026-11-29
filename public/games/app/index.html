@@ -9,11 +9,18 @@
 <meta name="robots" content="noindex,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Valenversary">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Game Night | Our Valenversary">
 <meta property="og:description" content="Your Game Night scorekeepers: resume games, favorites and every scoreboard in one place.">
 <meta property="og:url" content="https://ourvalenversary.com/games/app/">
-<meta property="og:image" content="https://ourvalenversary.com/games/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ourvalenversary.com/games/og-game-night.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Game Night by Our Valenversary: free scorekeepers for card, dice and domino games">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game Night | Our Valenversary">
+<meta name="twitter:description" content="Your Game Night scorekeepers: resume games, favorites and every scoreboard in one place.">
+<meta name="twitter:image" content="https://ourvalenversary.com/games/og-game-night.png">
 <meta name="theme-color" content="#ee4c7c">
 <meta name="application-name" content="Game Night">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,10 +30,12 @@
 <link rel="manifest" href="/games/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/games/favicon-32.png">
 <link rel="apple-touch-icon" href="/games/apple-touch-icon.png">
+<link rel="stylesheet" href="/games/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/games/style.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=optional"></noscript>
 </head>
 <body class="gn-dash">
 <header class="gn-appbar gn-appbar-dash">
@@ -171,12 +180,12 @@
       <li><a href="/shop" target="_blank" rel="noopener">Shop gifts<small>Opens in your browser</small></a></li>
       <li><a href="/" target="_blank" rel="noopener">Visit ourvalenversary.com<small>Opens in your browser</small></a></li>
     </ul>
-    <p class="gn-about-app">More games. Less math. More memories. Game Night is free forever, with no ads, no accounts and no tracking. Scores are saved on this device only. Clearing your browser data removes them.</p>
+    <p class="gn-about-app">More games. Less math. More memories. Game Night is free forever, with no ads and no accounts. Scores are saved on this device only and are never sent to us. Clearing your browser data removes them.</p>
     <p class="gn-about-app"><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
   </div>
 </div>
-<script src="/games/games.js"></script>
-<script src="/games/app.js"></script>
-<script src="/games/dashboard.js"></script>
+<script src="/games/games.js" defer></script>
+<script src="/games/app.js" defer></script>
+<script src="/games/dashboard.js" defer></script>
 </body>
 </html>

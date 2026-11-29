@@ -24,9 +24,13 @@ Test locally with `stripe listen --forward-to localhost:4321/api/webhook`.
 
 ## Game Night (`/games/`)
 
-Game Night by Our Valenversary is a free, ad-free, offline scorekeeper app made of static files in `public/games/`. Netlify serves them directly, ahead of the Astro server. It has no backend, no accounts and no analytics. Scores are stored in the browser's localStorage, using one key per game.
+Game Night by Our Valenversary is a free, ad-free, offline scorekeeper app made of static files in `public/games/`. Netlify serves them directly, ahead of the Astro server. It has no backend and no accounts. Scores are stored in the browser's localStorage, using one key per game.
 
 - `src/data/games.json` is the source of truth for every game: player limits, defaults, score fields and weights, and the page copy. The sitemap reads it, as does the home page.
+- `src/data/game-pages.mjs` holds the public landing-page copy for each game (title, meta description, H1, about text, FAQs, related games) and the printable score sheet layout and scoring reference.
+- `scripts/generate-scorecards.mjs` builds the US Letter PDF score sheets in `public/games/scorecards/<slug>-score-sheet.pdf` (pdf-lib + uqr for the QR code, dev dependencies only). `npm run games` runs it first.
+- **Analytics.** `app.js` has a `track()` helper that sends `game_opened`, `game_started`, `game_completed`, `install_button_clicked`, `app_installed`, `scorecard_downloaded`, `shop_link_clicked` and `results_shared` only if a GA4 `gtag` is already on the page; otherwise it does nothing. Events carry a `game_id` and never include names, scores or saved games. The site does not load GA4 today.
+- Common alternate game URLs (for example `/games/phase-10/`) 301 to the canonical page; see `netlify.toml`.
 - `public/games/app.js` and `public/games/style.css` hold the scorekeeper logic and the brand styling. They are edited by hand.
 - Run `npm run games` after changing any of the above. It regenerates `games.js`, the index, the 22 game pages, `manifest.webmanifest` and `sw.js`. The service worker cache version is a content hash, so returning visitors pick up updates automatically. Do not edit generated files by hand.
 - The manifest and service worker are scoped to `/games/`, so the PWA never intercepts the store.

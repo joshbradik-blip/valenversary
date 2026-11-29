@@ -40,11 +40,17 @@ h3 { font-size: 1.1rem; margin-top: 1.25rem; }
 .gn-hero .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.8rem); margin: 0; }
 .gn-hero .gn-actions { margin-top: 6px; }
 .gn-crumbs { font-size: .85rem; }
+.gn-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.gn-crumbs li + li::before { content: '/'; margin-right: 4px; opacity: .7; }
 .gn-crumbs a { color: #fff; }
+.gn-crumbs [aria-current] { opacity: .9; }
+.gn-hero-game { padding-bottom: clamp(64px, 8vw, 88px); }
+.gn-hero-game h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+.gn-hero-game .lede { font-size: clamp(1rem, 1.6vw, 1.15rem); }
 
 /* buttons */
-.gn-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: 600 .95rem var(--sans); padding: .8rem 1.4rem; border-radius: 999px; border: 0; background: var(--pink-hot); color: #fff; cursor: pointer; text-decoration: none; min-height: 44px; transition: background .2s; }
-.gn-btn:hover { background: var(--pink-deep); }
+.gn-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: 600 .95rem var(--sans); padding: .8rem 1.4rem; border-radius: 999px; border: 0; background: var(--pink-deep); color: #fff; cursor: pointer; text-decoration: none; min-height: 44px; transition: background .2s; }
+.gn-btn:hover { background: var(--berry); }
 .gn-btn.ghost { background: #fff; color: var(--berry); box-shadow: inset 0 0 0 1.5px var(--blush-line); }
 .gn-btn.ghost:hover { background: var(--blush-soft); }
 .gn-btn.white { background: #fff; color: var(--berry); }
@@ -104,6 +110,33 @@ tr.is-editing td { background: var(--blush-soft); }
 .gn-about ul { padding-left: 1.2rem; margin: 10px 0 0; }
 .gn-about li { margin: 6px 0; }
 .gn-about p { color: var(--muted); }
+.gn-app-slot { min-height: 420px; }
+.gn-app-slot:has(.gn-round) { min-height: 0; }
+.gn-columns { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.gn-about h3 { font-size: 1.05rem; letter-spacing: -.01em; line-height: 1.25; margin-top: 1.1rem; }
+.gn-about h3 + p { margin: .35rem 0 0; }
+.gn-steps { padding-left: 1.3rem; margin: 10px 0 0; }
+.gn-steps li { margin: 8px 0; }
+.gn-print-cta { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: var(--blush-soft); }
+.gn-print-cta > div { flex: 1 1 420px; }
+.gn-print-cta p { margin-bottom: 0; }
+.gn-related { margin: 8px 0 24px; }
+.gn-related > h2 { margin-bottom: 14px; }
+.gn-tile-icon { --ib: #fff; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff; color: var(--pink-deep); margin-bottom: 6px; }
+.gn-tile.feature .gn-tile-icon { --ib: transparent; background: rgba(255,255,255,.14); color: #fff; }
+.gn-invite { background: var(--wine); color: #fff; border-color: var(--wine); }
+.gn-invite h2 { color: #fff; }
+.gn-invite p { color: var(--blush-text); }
+.gn-invite .gn-btn { background: #fff; color: var(--berry); }
+.gn-invite .gn-btn:hover { background: var(--blush); }
+.gn-invite .gn-btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.gn-help-dark { background: rgba(255,255,255,.12); color: #fff; }
+.gn-disclaimer { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
+.gn-sheet-list { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.gn-sheet-list li { margin: 0 !important; }
+.gn-sheet-list a { display: flex; justify-content: space-between; gap: 8px; align-items: center; background: var(--blush-soft); border-radius: 12px; padding: .6rem .9rem; text-decoration: none; font-weight: 500; min-height: 44px; }
+.gn-sheet-list a:hover { background: var(--blush); }
+.gn-sheet-list small { font-size: .7rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
 .gn-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .gn-more a { background: var(--blush-soft); border-radius: 999px; padding: .4rem .9rem; text-decoration: none; font-size: .9rem; font-weight: 500; }
 .gn-more a:hover { background: var(--blush); }
