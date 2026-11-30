@@ -87,10 +87,11 @@ function countdown(now = new Date()) {
           <p class="lede">Our free scorekeeper app for {games.length - 1} card, dice and domino games, plus a custom scoreboard. Install it on your phone, play offline and keep every score on your device. No account, no ads.</p>
           <div class="hero-ctas">
             <a class="btn white" href="/games/">Open the Free Game Night App <span class="dot">↗</span></a>
+            <a class="btn outline-white" href="/games/#score-sheets">Printable Score Sheets</a>
           </div>
         </div>
         <nav class="game-night-games" aria-label="Popular scorekeepers">
-          {games.map((g) => <a href={`/games/${g.slug}/`}>{g.name}</a>)}
+          {games.map((g) => <a href={`/games/${g.slug}/`}>{g.slug === 'custom' ? 'Custom scoreboard' : `${g.name} scorekeeper`}</a>)}
         </nav>
       </div>
     </div>

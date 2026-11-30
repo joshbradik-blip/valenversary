@@ -23,3 +23,92 @@
   for = "/games/app/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Printable score sheets: cache for a day at the browser, a week at the CDN.
+[[headers]]
+  for = "/games/scorecards/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, s-maxage=604800"
+
+# Common alternate spellings of Game Night URLs point to the canonical pages.
+[[redirects]]
+  from = "/games/flip-7/*"
+  to = "/games/flip7/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/flip-seven/*"
+  to = "/games/flip7/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/phase-10/*"
+  to = "/games/phase10/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/phase-ten/*"
+  to = "/games/phase10/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/hand-foot/*"
+  to = "/games/hand-and-foot/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/handandfoot/*"
+  to = "/games/hand-and-foot/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/golf-card-game/*"
+  to = "/games/golf/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/mexican-train-dominoes/*"
+  to = "/games/mexican-train/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/oh-heck/*"
+  to = "/games/oh-hell/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/custom-scoreboard/*"
+  to = "/games/custom/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/gin/*"
+  to = "/games/gin-rummy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/games/scoreboard/*"
+  to = "/games/custom/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/game-night/*"
+  to = "/games/"
+  status = 301
+
+[[redirects]]
+  from = "/score-sheets/*"
+  to = "/games/#score-sheets"
+  status = 301

@@ -7,6 +7,14 @@
   const base = new URL('.', document.currentScript.src);
   const slug = document.body.dataset.game;
 
+  /* ---------- analytics ----------
+   * Sends anonymous events only when the site already loads Google Analytics 4
+   * (window.gtag); otherwise every call is a no-op. Consent mode set by that tag
+   * applies. Never send player names, scores or saved-game contents. */
+  function track(event, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', event, Object.assign({ game_id: slug || 'directory' }, params || {})); } catch (_) {}
+  }
+
   /* ---------- install + offline ---------- */
   const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -20,10 +28,19 @@
     if (app) { if (installHelp) installHelp.hidden = true; document.querySelectorAll('#install').forEach((e) => { e.hidden = true; }); }
   }
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
-  window.addEventListener('appinstalled', () => { installEvent = null; syncInstall(); });
+  window.addEventListener('appinstalled', () => { installEvent = null; syncInstall(); track('app_installed'); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.dataset.scorecard) return track('scorecard_downloaded', { game_id: a.dataset.scorecard });
+    let u = null;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (u.origin === location.origin && /^\/(shop|product)(\/|$)/.test(u.pathname)) track('shop_link_clicked', { link_url: u.pathname });
+  });
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest && e.target.closest('[data-install]');
     if (!btn) return;
+    track('install_button_clicked', { install_method: installEvent ? 'browser_prompt' : 'instructions' });
     if (installEvent) {
       installEvent.prompt();
       try { await installEvent.userChoice; } catch (_) {}
@@ -79,7 +96,7 @@
     if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {}
     document.dispatchEvent(new CustomEvent('gn:favorites'));
   });
-  window.GN = { appStore, appSave, syncFavs, isStandalone, appMode, key: (id) => 'ov-game-night-v1:' + id };
+  window.GN = { appStore, appSave, syncFavs, isStandalone, appMode, track, key: (id) => 'ov-game-night-v1:' + id };
   syncFavs();
 
   if (slug) {
@@ -113,6 +130,7 @@
   const g = G.find((x) => x.slug === slug);
   if (!g) return;
   const { name, min, max } = g;
+  track('game_opened', { display_mode: appMode() ? 'installed' : 'browser' });
   const key = 'ov-game-night-v1:' + slug;
   const CATS = ['Ones', 'Twos', 'Threes', 'Fours', 'Fives', 'Sixes', 'Three of a kind', 'Four of a kind', 'Full house', 'Small straight', 'Large straight', 'Yahtzee', 'Chance'];
   const WILDS = ['Threes', 'Fours', 'Fives', 'Sixes', 'Sevens', 'Eights', 'Nines', 'Tens', 'Jacks', 'Queens', 'Kings'];
@@ -352,7 +370,8 @@
       const err = validate(r, formRound);
       if (err) { $('form-error').textContent = err; return; }
       if (isEdit) { s.rounds[editing] = r; editing = -1; s.draft = stash || {}; stash = null; }
-      else { s.rounds.push(r); s.draft = {}; }
+      else { s.rounds.push(r); s.draft = {}; if (s.rounds.length === 1) track('game_started', { player_count: s.names.length }); }
+      if (!end && status().end) track('game_completed', { player_count: s.names.length, rounds_played: s.rounds.length });
       render();
     };
     if ($('undo')) $('undo').onclick = () => {
@@ -394,8 +413,8 @@
     $('share').onclick = async () => {
       const text = name + ' · Game Night by Our Valenversary\n' + s.names.map((n, i) => n + ': ' + t[i]).join('\n') + (end ? '\nWinner: ' + w.map((i) => s.names[i]).join(' & ') : '') + '\n' + location.origin + location.pathname;
       try {
-        if (navigator.share) await navigator.share({ text });
-        else { await navigator.clipboard.writeText(text); notice('Results copied to your clipboard.'); }
+        if (navigator.share) { await navigator.share({ text }); track('results_shared', { method: 'share_sheet' }); }
+        else { await navigator.clipboard.writeText(text); notice('Results copied to your clipboard.'); track('results_shared', { method: 'clipboard' }); }
       } catch (_) {}
     };
     save();

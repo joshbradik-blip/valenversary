@@ -13,6 +13,12 @@ const BRAND = 'Game Night by Our Valenversary';
 const TAGLINE = 'More games. Less math. More memories.';
 const THEME = '#ee4c7c';
 const games = JSON.parse(readFileSync(join(root, 'src/data/games.json'), 'utf8'));
+const { default: PAGES } = await import('../src/data/game-pages.mjs');
+for (const g of games) if (!PAGES[g.slug]) throw new Error('Missing landing page copy for ' + g.slug);
+const OG_IMAGE = { url: SITE + '/games/og-game-night.png', width: 1200, height: 630, alt: 'Game Night by Our Valenversary: free scorekeepers for card, dice and domino games' };
+const FONTS_CSS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=optional';
+const sheetUrl = (slug) => `/games/scorecards/${slug}-score-sheet.pdf`;
+const displayName = (g) => (g.slug === 'custom' ? 'Custom Scoreboard' : g.slug === 'golf' ? 'Golf (card game)' : g.name);
 
 const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const write = (rel, body) => { const p = join(out, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, body); };
@@ -64,7 +70,7 @@ const CATEGORIES = [
 // marketing index (older installs still start at /games/) to the app dashboard.
 const APP_MODE = `(function(){try{var d=document.documentElement,m=function(q){return window.matchMedia&&matchMedia(q).matches},a=m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||window.navigator.standalone===true;if(!a)return;d.classList.add('gn-app');if(d.getAttribute('data-page')==='index'){d.style.visibility='hidden';location.replace('/games/app/'+location.search)}}catch(e){}})();`;
 
-function head({ title, description, path, jsonld, robots = 'index,follow', canonical = true, page = '' }) {
+function head({ title, description, path, jsonld, robots = 'index,follow,max-image-preview:large', canonical = true, page = '' }) {
   const url = SITE + path;
   return `<!doctype html>
 <html lang="en"${page ? ` data-page="${page}"` : ''}>
@@ -77,11 +83,18 @@ function head({ title, description, path, jsonld, robots = 'index,follow', canon
 <meta name="robots" content="${robots}">
 ${canonical ? `<link rel="canonical" href="${url}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Our Valenversary">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/games/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${OG_IMAGE.url}">
+<meta property="og:image:width" content="${OG_IMAGE.width}">
+<meta property="og:image:height" content="${OG_IMAGE.height}">
+<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${OG_IMAGE.url}">
 <meta name="theme-color" content="${THEME}">
 <meta name="application-name" content="Game Night">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,12 +104,18 @@ ${canonical ? `<link rel="canonical" href="${url}">\n` : ''}<meta property="og:t
 <link rel="manifest" href="/games/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/games/favicon-32.png">
 <link rel="apple-touch-icon" href="/games/apple-touch-icon.png">
+<link rel="stylesheet" href="/games/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/games/style.css">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ''}</head>`;
+<link rel="preload" as="style" href="${FONTS_CSS}">
+<link rel="stylesheet" href="${FONTS_CSS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${FONTS_CSS}"></noscript>
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
 }
+
+const crumbs = (items) => `<nav class="gn-crumbs" aria-label="Breadcrumb"><ol>${items.map(([name, href], i) =>
+  i === items.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`).join('')}</ol></nav>`;
+const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + href })) });
 
 const topbar = (current) => `<header class="gn-top wrap">
     <a class="gn-logo" href="/">Valen<em>versary</em></a>
@@ -107,15 +126,15 @@ const topbar = (current) => `<header class="gn-top wrap">
     </nav>
   </header>`;
 
-const scripts = `<script src="/games/games.js"></script>
-<script src="/games/app.js"></script>`;
+const scripts = `<script src="/games/games.js" defer></script>
+<script src="/games/app.js" defer></script>`;
 const footer = `<footer class="gn-footer">
   <div class="wrap">
     <div class="brand">Game Night <span class="accent">by Our Valen<em>versary</em></span></div>
-    <p>${TAGLINE} Free forever, with no ads, no accounts and no tracking. Scores are saved on this device only.</p>
+    <p>${TAGLINE} Free forever, with no ads and no accounts. Scores are saved on this device only and are never sent to us.</p>
     <p id="offline-status" role="status"></p>
-    <nav aria-label="Footer"><a href="/games/">All scorekeepers</a><a href="/">Our Valenversary</a><a href="/shop">Shop</a></nav>
-    <p><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
+    <nav aria-label="Footer"><a href="/games/">All scorekeepers</a><a href="/games/#score-sheets">Printable score sheets</a><a href="/">Our Valenversary</a><a href="/shop">Shop gifts</a></nav>
+    <p><small>Independent, unofficial scoring companions. Not affiliated with, endorsed by or sponsored by any game publisher. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
   </div>
 </footer>
 ${scripts}
@@ -147,27 +166,30 @@ const runtime = games.map(({ name, slug, category, min, max, def, target, low, l
 write('games.js', `/* Generated from src/data/games.json by scripts/generate-games.mjs. Do not edit by hand. */\nconst G=${JSON.stringify(runtime)};\nconst GI=${JSON.stringify(Object.fromEntries(games.map((g) => [g.slug, svg(ICONS[g.slug])])))};\n`);
 
 /* ---------- index ---------- */
-const tile = (g) => `<a class="gn-tile${g.slug === 'custom' ? ' feature' : ''}" href="/games/${g.slug}/"><b>${esc(g.name)}</b><small>${esc(defaultsLine(g))}</small></a>`;
-const indexTitle = `${BRAND} | Free Scorekeeper App for Card, Dice & Domino Games`;
-const indexDesc = `Free, ad-free scorekeepers for ${games.length - 1} card, dice and domino games plus a custom scoreboard. Works offline, saves on your device, no account needed.`;
+const tile = (g) => `<a class="gn-tile${g.slug === 'custom' ? ' feature' : ''}" href="/games/${g.slug}/"><span class="gn-tile-icon">${svg(ICONS[g.slug])}</span><b>${esc(PAGES[g.slug].crumb)}</b><small>${esc(defaultsLine(g))}</small></a>`;
+const indexTitle = 'Game Night: Free Scorekeepers & Score Sheets | Our Valenversary';
+const indexDesc = `Free, ad-free digital scorekeepers and printable score sheets for ${games.length - 1} card, dice and domino games plus a custom scoreboard. Works offline, no sign-up.`;
+const indexCrumbs = [['Home', '/'], ['Game Night', '/games/']];
 write('index.html', `${head({
   title: indexTitle,
   description: indexDesc,
   path: '/games/',
   page: 'index',
   jsonld: { '@context': 'https://schema.org', '@graph': [
-    appLd({ name: BRAND, url: SITE + '/games/', description: indexDesc }),
-    { '@type': 'ItemList', name: 'Game Night scorekeepers', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/games/${g.slug}/`, name: `${g.name} scorekeeper` })) },
+    appLd({ '@id': SITE + '/games/#app', name: BRAND, url: SITE + '/games/', description: indexDesc }),
+    crumbLd(indexCrumbs),
+    { '@type': 'ItemList', name: 'Game Night scorekeepers', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/games/${g.slug}/`, name: PAGES[g.slug].crumb })) },
   ] },
 })}
 <body>
 <div class="gn-hero">
   ${topbar('index')}
   <div class="gn-hero-inner wrap">
+    ${crumbs(indexCrumbs)}
     <p class="eyebrow">Free · Ad-free · Works offline</p>
     <h1>Game Night <span class="accent">by Our Valenversary</span></h1>
     <p class="tagline">${TAGLINE}</p>
-    <p class="lede">Simple scorekeepers for ${games.length - 1} favorite card, dice and domino games, plus a custom scoreboard for everything else. No sign-up, no ads, just play.</p>
+    <p class="lede">Free digital scorekeepers and printable score sheets for ${games.length - 1} favorite card, dice and domino games, plus a custom scoreboard for everything else. No sign-up, no ads, just play.</p>
     <div class="gn-actions">
       <a class="gn-btn white" href="#choose">Choose a game</a>
       <button type="button" class="gn-btn ghost" data-install>Install the free app</button>
@@ -185,9 +207,14 @@ write('index.html', `${head({
   <div id="choose">
   ${CATEGORIES.map(([cat, label]) => {
     const list = games.filter((g) => g.category === cat);
-    return list.length ? `<section class="gn-section"><h2>${label}</h2><div class="gn-grid">${list.map(tile).join('')}</div></section>` : '';
+    return list.length ? `<section class="gn-section"><h2>${cat === 'any' ? 'Custom scoreboard' : label + ' scorekeepers'}</h2><div class="gn-grid">${list.map(tile).join('')}</div></section>` : '';
   }).join('\n  ')}
   </div>
+  <section class="gn-card gn-about gn-sheets" id="score-sheets">
+    <h2>Printable score sheets</h2>
+    <p>Prefer pen and paper? Every scorekeeper has a free, ink-friendly score sheet sized for US Letter paper, with player name boxes, the right scoring columns and a quick scoring reference. Each sheet has a QR code that opens the matching digital scorekeeper.</p>
+    <ul class="gn-sheet-list">${games.map((g) => `<li><a href="${sheetUrl(g.slug)}" download data-scorecard="${g.slug}">${esc(displayName(g))} score sheet <small>PDF</small></a></li>`).join('')}</ul>
+  </section>
   <section class="gn-card gn-about" id="install">
     <h2>Install Game Night on your phone</h2>
     <ul>
@@ -201,25 +228,58 @@ write('index.html', `${head({
 ${footer}`);
 
 /* ---------- game pages ---------- */
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const listJoin = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+function unitOf(g) {
+  const c = PAGES[g.slug].sheet;
+  if (g.slug === 'yahtzee') return 'turn';
+  return (c.rowLabel || 'round').toLowerCase();
+}
+function useSteps(g) {
+  const c = PAGES[g.slug], unit = unitOf(g), who = c.sheet.playerLabel === 'Team' ? 'team' : 'player';
+  const range = g.min === g.max ? '' : `${g.min} to ${g.max} ${g.slug === 'pinochle' || g.slug === 'hand-and-foot' || g.slug === 'canasta' ? 'players or teams' : 'players'}`;
+  const steps = [];
+  steps.push(range
+    ? `Pick the number of ${who === 'team' ? 'players or teams' : 'players'} (${range}) under <b>Game setup</b>, then tap each name at the top of the scoreboard to rename it.`
+    : `Tap each name at the top of the scoreboard to rename the ${plural(g.min, who)}.`);
+  if (g.slug === 'yahtzee') steps.push('After each turn, enter the score for the category shown in the heading (Ones first, Chance last) and any extra Yahtzees, then tap <b>Save round</b>.');
+  else {
+    const labels = g.fields.map((f) => `<i>${esc(f.label.replace(/\s*\(.*?\)\s*/g, ' ').trim())}</i>`);
+    steps.push(`At the end of each ${unit}, enter ${listJoin(labels)} for every ${who}, then tap <b>Save round</b>. Blank boxes count as zero.`);
+  }
+  if (g.slug === 'flip7') steps.push('Tap <b>Bust</b> under a player\'s name if they flipped a duplicate number; their round is set to zero.');
+  steps.push('Totals update as soon as you save, and the leader is highlighted. Use <b>Edit</b> in the score history to fix an earlier entry, or <b>Undo last round</b> to reopen the latest one.');
+  const end = g.slug === 'phase10' ? 'When someone completes phase 10'
+    : g.target && g.limit ? `When someone reaches ${g.target.toLocaleString('en-US')} or after ${plural(g.limit, unit)}`
+    : g.target ? `When someone reaches ${g.target.toLocaleString('en-US')}`
+    : g.limit ? `After ${plural(g.limit, g.slug === 'yahtzee' ? 'category' : unit).replace('categorys', 'categories')}` : 'When the game ends';
+  steps.push(`${end}, the winner is announced. Tap <b>New game / rematch</b> to play again; the finished game is kept under <i>Saved games</i>.`);
+  steps.push('Scores are saved on this device as you go, so you can close the page and pick up later, even offline. <b>Share results</b> sends the final standings to the group.');
+  return steps;
+}
+
 for (const g of games) {
+  const c = PAGES[g.slug];
   const isCustom = g.slug === 'custom';
-  const title = isCustom ? `Free Custom Scoreboard for Any Game | ${BRAND}` : `Free ${g.name} Scorekeeper App | ${BRAND}`;
-  const description = isCustom
-    ? 'Free custom scoreboard for any game. Track rounds, set a target or round limit, and save scores offline on your device. No ads or account.'
-    : `Free ${g.name} score sheet and scorekeeper. Track every round, total scores automatically and play offline. No ads or account. ${defaultsLine(g)}.`.slice(0, 300);
-  const heading = isCustom ? 'Custom <span class="accent">scoreboard</span>' : `${esc(g.name)} <span class="accent">scorekeeper</span>`;
-  const others = games.filter((x) => x.slug !== g.slug);
+  const path = `/games/${g.slug}/`;
+  const name = displayName(g);
+  const trail = [['Home', '/'], ['Game Night', '/games/'], [c.crumb, path]];
+  const related = c.related.map((s) => games.find((x) => x.slug === s));
+  if (related.some((x) => !x)) throw new Error('Bad related slug in ' + g.slug);
+  const faq = [...c.faq,
+    isCustom
+      ? ['Is the custom scoreboard really free?', 'Yes. Every Game Night scorekeeper is free, with no ads, subscriptions or registration. Scores stay on your device.']
+      : [`Is this an official ${g.name} app?`, `No. This is an independent, unofficial scoring companion made by Our Valenversary. It is not affiliated with, endorsed by or sponsored by the publisher of ${g.name}. You need your own copy of the game to play.`],
+  ];
   write(`${g.slug}/index.html`, `${head({
-    title,
-    description,
-    path: `/games/${g.slug}/`,
+    title: c.title,
+    description: c.description,
+    path,
     jsonld: { '@context': 'https://schema.org', '@graph': [
-      appLd({ name: isCustom ? 'Custom Scoreboard' : `${g.name} Scorekeeper`, url: `${SITE}/games/${g.slug}/`, description, isPartOf: { '@type': 'WebApplication', name: BRAND, url: SITE + '/games/' } }),
-      { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Our Valenversary', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Game Night', item: SITE + '/games/' },
-        { '@type': 'ListItem', position: 3, name: isCustom ? 'Custom Scoreboard' : `${g.name} Scorekeeper`, item: `${SITE}/games/${g.slug}/` },
-      ] },
+      appLd({ name: c.crumb, url: SITE + path, description: c.description, image: OG_IMAGE.url, inLanguage: 'en-US',
+        featureList: ['Automatic running totals', 'Saves games on your device', 'Works offline after the first visit', 'Edit and undo rounds', 'Printable PDF score sheet'],
+        isPartOf: { '@id': SITE + '/games/#app' } }),
+      crumbLd(trail),
     ] },
   })}
 <body data-game="${g.slug}">
@@ -228,25 +288,56 @@ for (const g of games) {
   <p class="gn-appbar-title">${esc(isCustom ? 'Custom scoreboard' : g.name)}</p>
   <button type="button" class="gn-icon-btn" data-fav="${g.slug}" aria-pressed="false" aria-label="Add ${esc(g.name)} to favorites">${ICON_STAR}</button>
 </header>
-<div class="gn-hero">
+<div class="gn-hero gn-hero-game">
   ${topbar('game')}
   <div class="gn-hero-inner wrap">
-    <p class="gn-crumbs"><a href="/games/">Game Night</a> / ${esc(g.name)}</p>
-    <h1>${heading}</h1>
+    ${crumbs(trail)}
+    <h1>${esc(c.h1[0])} <span class="accent">${esc(c.h1[1])}</span></h1>
     <p class="lede">${esc(g.intro)}</p>
-    <p class="gn-actions"><button type="button" class="gn-btn ghost" data-install>Install Game Night</button></p>
-    <p id="install-help" class="gn-help" role="status" hidden></p>
+    <p class="gn-actions"><a class="gn-btn white" href="#app">Start keeping score</a><a class="gn-btn ghost" href="${sheetUrl(g.slug)}" download data-scorecard="${g.slug}">Printable score sheet (PDF)</a></p>
   </div>
 </div>
 <main class="wrap">
-  <div id="app"><section class="gn-card gn-play"><noscript>This scorekeeper needs JavaScript turned on.</noscript><p class="gn-muted">Loading scorekeeper…</p></section></div>
-  <section class="gn-card gn-about">
-    <h2>How scoring works</h2>
+  <div id="app" class="gn-app-slot"><section class="gn-card gn-play"><noscript><p>This scorekeeper needs JavaScript. You can still <a href="${sheetUrl(g.slug)}">download the printable ${esc(name)} score sheet</a>.</p></noscript><p class="gn-muted">Loading scorekeeper…</p></section></div>
+  <div class="gn-columns">
+  <section class="gn-card gn-about gn-web" aria-labelledby="about-h">
+    <h2 id="about-h">${isCustom ? 'A score sheet for any game' : `Keeping score in ${esc(name)}`}</h2>
+    ${c.about.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+  </section>
+  <section class="gn-card gn-about gn-web" aria-labelledby="use-h">
+    <h2 id="use-h">How to use the ${esc(isCustom ? 'custom scoreboard' : name + ' scorekeeper')}</h2>
+    <ol class="gn-steps">${useSteps(g).map((x) => `<li>${x}</li>`).join('')}</ol>
+    ${c.useNote ? `<p>${esc(c.useNote)}</p>` : ''}
+  </section>
+  </div>
+  <section class="gn-card gn-about" aria-labelledby="how-h">
+    <h2 id="how-h">${isCustom ? 'How the custom scoreboard works' : `How ${esc(name)} scoring works`}</h2>
     <ul>${g.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
     <p>Defaults: ${esc(defaultsLine(g))}. Every default can be changed under Game setup to match your house rules.</p>
-    <h3 class="gn-web">More free scorekeepers</h3>
-    <nav class="gn-more gn-web" aria-label="Other games">${others.map((x) => `<a href="/games/${x.slug}/">${esc(x.name)}</a>`).join('')}</nav>
   </section>
+  <section class="gn-card gn-about gn-web gn-print-cta" aria-labelledby="print-h">
+    <div>
+      <h2 id="print-h">Printable ${esc(name)} score sheet</h2>
+      <p>Playing somewhere without your phone? Download a free, ink-friendly ${esc(name)} score sheet for US Letter paper, with player name boxes, ${esc(c.sheet.layout === 'yahtzee' ? 'every scoring category' : 'columns for each ' + unitOf(g))} and a short scoring reference. Its QR code brings you back to this scorekeeper.</p>
+    </div>
+    <a class="gn-btn" href="${sheetUrl(g.slug)}" download data-scorecard="${g.slug}">Download the PDF</a>
+  </section>
+  <section class="gn-card gn-about gn-web gn-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Frequently asked questions</h2>
+    ${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n    <p>${esc(a)}</p>`).join('\n    ')}
+  </section>
+  <section class="gn-about gn-web gn-related" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related scorekeepers</h2>
+    <div class="gn-grid">${related.map(tile).join('')}</div>
+    <p><a href="/games/#choose">See all ${games.length} free scorekeepers</a></p>
+  </section>
+  <section class="gn-card gn-web gn-invite" aria-labelledby="inv-h">
+    <h2 id="inv-h">Take Game Night with you</h2>
+    <p>Install the free Game Night app to keep all ${games.length} scorekeepers one tap away. It opens like a regular app, works offline and keeps your saved games on your phone. No ads, no subscriptions and no sign-up.</p>
+    <p class="gn-actions"><button type="button" class="gn-btn" data-install>Install the free app</button><a class="gn-btn ghost" href="/shop">Browse Our Valenversary gifts</a></p>
+    <p id="install-help" class="gn-help gn-help-dark" role="status" hidden></p>
+  </section>
+  <p class="gn-disclaimer gn-web">${isCustom ? 'Game Night scorekeepers are independent, unofficial scoring companions.' : `This ${esc(name)} scorekeeper is an independent, unofficial scoring companion. It is not affiliated with, endorsed by or sponsored by the game's publisher; ${esc(g.name)} is a trademark of its respective owner.`}</p>
 </main>
 ${footer}`);
 }
@@ -323,13 +414,13 @@ write('app/index.html', `${head({
       <li><a href="/shop" target="_blank" rel="noopener">Shop gifts<small>Opens in your browser</small></a></li>
       <li><a href="/" target="_blank" rel="noopener">Visit ourvalenversary.com<small>Opens in your browser</small></a></li>
     </ul>
-    <p class="gn-about-app">${TAGLINE} Game Night is free forever, with no ads, no accounts and no tracking. Scores are saved on this device only. Clearing your browser data removes them.</p>
+    <p class="gn-about-app">${TAGLINE} Game Night is free forever, with no ads and no accounts. Scores are saved on this device only and are never sent to us. Clearing your browser data removes them.</p>
     <p class="gn-about-app"><small>Independent, unofficial scoring companions. Game names are used only to describe compatibility and belong to their respective owners.</small></p>
   </div>
 </div>
-<script src="/games/games.js"></script>
-<script src="/games/app.js"></script>
-<script src="/games/dashboard.js"></script>
+<script src="/games/games.js" defer></script>
+<script src="/games/app.js" defer></script>
+<script src="/games/dashboard.js" defer></script>
 </body>
 </html>
 `);
