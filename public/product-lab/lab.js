@@ -14,11 +14,18 @@
   const toneFilter = document.getElementById("tone");
   const reviewFilter = document.getElementById("review-filter");
   const statusOf = item => item.ownerReview?.status || "unreviewed";
-  const rank = {keep:0,priority:1,explore:2,unreviewed:3,defer:4};
-  const reviewLabels = {keep:"Keep concept",priority:"Priority",explore:"Explore",defer:"Lower priority"};
+  const rank = {approved:0,"style-review":1,keep:2,priority:3,explore:4,unreviewed:5,defer:6};
+  const reviewLabels = {approved:"Approved design","style-review":"Choose a style",keep:"Keep concept",priority:"Priority",explore:"Placeholder",defer:"Lower priority",unreviewed:"Placeholder"};
   const shortlist = document.getElementById("shortlist");
   const exportButton = document.getElementById("export");
   const openCards = new Set();
+  const previewStyles = new Map();
+  const variantKey = "our-valenversary-product-lab-preview-style-v1";
+  try {
+    const raw = JSON.parse(localStorage.getItem(variantKey) || "{}");
+    for (const item of items) if (item.variants?.some(v => v.id === raw[item.id])) previewStyles.set(item.id, raw[item.id]);
+  } catch {}
+  const selectedVariant = item => item.variants?.find(v => v.id === previewStyles.get(item.id)) || item.variants?.[0];
   const labels = {shirts:"Matching shirts",cards:"Greeting card",gifts:"Personalized gift"};
   const el = (tag, cls, value) => {
     const element = document.createElement(tag);
@@ -40,9 +47,10 @@
   }
   function makeArt(item) {
     const art = el("div", "art " + item.style);
-    if (item.mockup && !(item.type === "cards" && openCards.has(item.id))) {
+    const visual = selectedVariant(item)?.mockup || item.mockup;
+    if (visual && !(item.type === "cards" && openCards.has(item.id))) {
       const picture = el("img", "concept-photo");
-      picture.src = "./" + item.mockup;
+      picture.src = "./" + visual;
       picture.alt = "";
       picture.loading = "lazy";
       art.classList.add("has-mockup");
@@ -95,9 +103,48 @@
       item.type === "cards" ? (openCards.has(item.id) ? "Inside: " + item.inside : "Front: " + item.front.replaceAll("\n"," ")) : item.front.replaceAll("\n"," ") + " · " + item.inside;
     copy.textContent = actualCopy();
     body.append(copy);
+    if (item.variants?.length) {
+      const choice = el("div","variant-controls");
+      const label = el("p","description","Preview the three looks:");
+      const group = el("div","variant-buttons");
+      group.setAttribute("role","group");
+      group.setAttribute("aria-label","Choose a preview style for " + item.name);
+      const description = el("p","description",selectedVariant(item).description);
+      const full = el("a","text-link","View full-size preview ↗");
+      full.href = "./" + selectedVariant(item).mockup;
+      full.target = "_blank";
+      full.rel = "noopener";
+      for (const variant of item.variants) {
+        const button = el("button","variant-button",variant.name);
+        button.type = "button";
+        button.setAttribute("aria-pressed",String(selectedVariant(item).id === variant.id));
+        button.addEventListener("click",() => {
+          previewStyles.set(item.id,variant.id);
+          try { localStorage.setItem(variantKey,JSON.stringify(Object.fromEntries(previewStyles))); } catch {}
+          group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed",String(b === button)));
+          description.textContent = variant.description;
+          full.href = "./" + variant.mockup;
+          if (openCards.has(item.id)) {
+            openCards.delete(item.id);
+            copy.textContent = actualCopy();
+            const toggle = article.querySelector("[data-card-toggle]");
+            if (toggle) {
+              toggle.textContent = "Open card →";
+              toggle.setAttribute("aria-expanded","false");
+              toggle.setAttribute("aria-label","Open " + item.name);
+            }
+          }
+          article.firstElementChild.replaceWith(makeArt(item));
+        });
+        group.append(button);
+      }
+      choice.append(label,group,description,full);
+      body.append(choice);
+    }
     if (item.type === "cards") {
       const toggle = el("button", "text-link", openCards.has(item.id) ? "Show front ←" : "Open card →");
       toggle.type = "button";
+      toggle.dataset.cardToggle = "true";
       toggle.setAttribute("aria-label", (openCards.has(item.id) ? "Show front of " : "Open ") + item.name);
       toggle.setAttribute("aria-expanded", String(openCards.has(item.id)));
       toggle.addEventListener("click", () => {
@@ -124,7 +171,7 @@
       (state.type === "all" || item.type === state.type) &&
       (state.collection === "all" || item.collection === state.collection) &&
       (state.tone === "all" || item.tone === state.tone) &&
-      (state.review === "all" || (state.review === "picks" ? ["keep","priority","explore"].includes(statusOf(item)) : state.review === statusOf(item))));
+      (state.review === "all" || (state.review === "picks" ? ["approved","style-review","keep","priority","explore"].includes(statusOf(item)) : state.review === statusOf(item))));
     const ranked = result.sort((a,b) => rank[statusOf(a)] - rank[statusOf(b)] || Number(Boolean(b.mockup)) - Number(Boolean(a.mockup)) || Number(b.collection === "Valenversary Originals") - Number(a.collection === "Valenversary Originals"));
     document.getElementById("result-count").textContent = ranked.length + (ranked.length === 1 ? " concept" : " concepts") + (state.onlySaved ? " shortlisted" : "");
     catalog.replaceChildren(...ranked.map(renderCard));
@@ -153,7 +200,7 @@
   }));
   exportButton.addEventListener("click", () => {
     if (!saved.size) return;
-    const blob = new Blob([JSON.stringify({version: 1, brand:"Our Valenversary", selected: items.filter(i => saved.has(i.id))}, null, 2)], {type:"application/json"});
+    const blob = new Blob([JSON.stringify({version: 1, brand:"Our Valenversary", selected: items.filter(i => saved.has(i.id)).map(i => ({...i,...(i.variants ? {previewStyle:selectedVariant(i)?.id} : {})}))}, null, 2)], {type:"application/json"});
     const url = URL.createObjectURL(blob);
     const link = el("a");
     link.href = url; link.download = "valenversary-shortlist.json"; link.click();

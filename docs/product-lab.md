@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains the owner's 14 picks, including one concept to keep, four priority concepts, and nine exploratory directions.
+- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains the owner's 14 picks: five approved designs, one renewal concept awaiting a design selection, and eight placeholders.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -24,6 +24,14 @@ An elevated cream, dusty blush and deep burgundy palette pairs with vintage type
 - Tone: fewer graphic elements, restrained print area and color count for wearable shirts; art should reinforce the punchline. Two Hearts One Date is lower priority, not rejected.
 - Preserve the existing production website's look and layout. Add only approved products to the existing shop; do not redesign, merge the lab, change production inventory, or alter checkout as part of product creation.
 - The review filter defaults to the owner's picks; the original concept library remains available under All concepts. Browser-local hearts remain independent.
+
+## Approved designs · second review (December 29, 2026)
+
+The owner approved the **exact mockup art** of these five designs for eventual store listing: Valentine's Day? Anniversary? YES.; Butterflies; More Than Yesterday; The Knot; and Quite a Catch. Preserve their approved creative directions, copy and current reference artwork. This is creative approval, not a declaration of production readiness: the print artwork, garment colors, placements, final provider and physical proof still need to be prepared and checked.
+
+Automatic Renewal is concept-approved conditional on the cover wording reading **Happy Valenversary!**. The inside remains "Your subscription to me has been automatically renewed." Three new design alternatives (A Classic Romantic, B Subscription Receipt, C Playful Illustrated) are available on the review card. Clicking a style previews it, and the preference is saved locally but not treated as formal approval.
+
+The remaining concepts are placeholders only. No production product records, inventory, checkout, or live storefront files have been modified.
 
 ## Future integration checklist
 

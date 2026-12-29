@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 3,
+  "version": 4,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -33,13 +33,13 @@ globalThis.VALEN_CATALOG = {
       "style": "romantic",
       "artDirection": "An elegant Cupid caught in a red ribbon connecting a heart-shaped Valentine’s gift box to intertwined golden wedding rings. The visual answers the classic February 14 gift dilemma; the card’s interior repeats the ribbon and calendar-heart motif.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "both-days-card.jpg",
       "ownerReview": {
-        "status": "keep",
-        "note": "Owner loves the illustrated Cupid card. Keep this exact creative concept; prepare production artwork later."
+        "status": "approved",
+        "note": "Approved for the store's launch collection. Preserve the exact illustrated Cupid card creative and its Valentine's Day? Anniversary? YES. wording."
       }
     },
     {
@@ -51,15 +51,15 @@ globalThis.VALEN_CATALOG = {
       "front": "BRAVE ENOUGH\nTO TIE\nTHE KNOT",
       "partner": "THE KNOT",
       "style": "heritage",
-      "artDirection": "Illustrated vintage tattoo flash: hands tying a heart-shaped crimson rope, antique-gold stars and a mischievous personified heart knot pierced by Cupid’s arrow on the partner shirt. Artwork dominates the layout; use 2–3 print colors and refine garment placement when moving to production. Owner prefers a cleaner second option: simplify hands/rope silhouette or reduce to bold single heart-knot icon and smaller chest print. Current art is a liked starting point, not approved for production.",
+      "artDirection": "Illustrated vintage tattoo flash: hands tying a heart-shaped crimson rope, antique-gold stars and a mischievous personified heart knot pierced by Cupid’s arrow on the partner shirt. Artwork dominates the layout; use 2–3 print colors and refine garment placement when moving to production.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "mockup": "the-knot-illustrated.jpg",
       "ownerReview": {
-        "status": "priority",
-        "note": "Owner likes original joke and prefers this illustrated version to Two Hearts. One Date.; simplify graphic and reduce print coverage for alternate versions."
+        "status": "approved",
+        "note": "Approved the existing illustrated black-and-cream shirt pair for the store. Preserve its artwork and copy as shown; alternate simpler styles are optional later, not replacements."
       }
     },
     {
@@ -167,12 +167,12 @@ globalThis.VALEN_CATALOG = {
       "style": "outdoor",
       "artDirection": "Clean fishing-club illustration: small crowned, self-satisfied fish above 'I’M THE CATCH'; the other shirt shows a tiny rod with hilariously tangled line and a heart rather than a fish. Two inks, generous empty space, wearable medium/small chest placement, not an oversized dense design.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "priority",
-        "note": "Owner loves this matching shirt joke. Refine into simple wearable graphics, not dense artwork."
+        "status": "approved",
+        "note": "Approved the existing illustrated I'm the Catch / I Have Questionable Fishing Skills matching shirt pair for the store. Preserve artwork and copy."
       },
       "mockup": "catch-minimal-tees.png"
     },
@@ -223,16 +223,36 @@ globalThis.VALEN_CATALOG = {
       "front": "HAPPY VALENVERSARY!",
       "inside": "Your subscription to me has been automatically renewed.",
       "style": "pop",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back. The owner likes the original 'Happy Anniversary!' version; offer a 'Happy Valenversary!' variant alongside it. Concept photo shows the original anniversary cover.",
+      "artDirection": "Three alternative card mockups with the same exact cover and interior copy. Preserve Happy Valenversary!, not Happy Anniversary!. Use the style buttons to compare; the selected preview is not final approval. Prepare separate production files only after selection.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the automatic subscription-renewal joke; keep the original Happy Anniversary and brand-specific Happy Valenversary cover possibilities."
+        "status": "style-review",
+        "note": "Owner approves the subscription-renewal concept once the cover reads Happy Valenversary! Choose one of three proposed designs before final creative approval."
       },
-      "mockup": "automatic-renewal.jpg"
+      "mockup": "renewal-classic.png",
+      "variants": [
+        {
+          "id": "classic",
+          "name": "A · Classic romantic",
+          "mockup": "renewal-classic.png",
+          "description": "Blush, burgundy and elegant flourishes, closest to the original."
+        },
+        {
+          "id": "receipt",
+          "name": "B · Subscription receipt",
+          "mockup": "renewal-billing.png",
+          "description": "Retro renewal-notice design with a subtle graphic joke."
+        },
+        {
+          "id": "hearts",
+          "name": "C · Playful illustrated",
+          "mockup": "renewal-cupid.png",
+          "description": "Hand-drawn heart characters and a playful renewal illustration."
+        }
+      ]
     },
     {
       "id": "still-choose",
@@ -463,12 +483,12 @@ globalThis.VALEN_CATALOG = {
       "style": "pop",
       "artDirection": "Minimal romantic butterfly on cover with a heart-shaped dotted flight trail; interior is a one-panel comic of a panicked butterfly clinging to the passenger seat belt while its smiling butterfly partner drives. Keep 'Although sometimes it’s just your driving.' as the punchline, optional smaller Happy Valenversary signoff.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "priority",
-        "note": "Owner especially loves the butterflies/driving joke. Explore it with art-first greeting cards: sweet romantic setup, funny unexpected driving reveal. Keep the punchline."
+        "status": "approved",
+        "note": "Approved the existing illustrated butterfly/driving card for the store. Preserve the front and inside artwork and wording."
       },
       "mockup": "butterflies-driving-card.png"
     },
@@ -624,12 +644,12 @@ globalThis.VALEN_CATALOG = {
       "mockup": "more-than-yesterday-card.png",
       "artDirection": "Sweet illustrated pair of overlapping hearts on cover, inside a tiny affectionate cartoon of two heart characters on the sofa with one holding the TV remote and the other giving a side-eye. Modern minimal paper design; happy Valenversary signoff.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "priority",
-        "note": "Owner specifically wants to explore this joke more."
+        "status": "approved",
+        "note": "Approved the existing illustrated hearts-on-a-couch greeting card for the store. Preserve the front and inside artwork and wording."
       }
     },
     {
@@ -696,6 +716,18 @@ globalThis.VALEN_CATALOG = {
     "purpose": "Product design feedback only",
     "siteConstraint": "Do not redesign the production storefront, its branding, layout or existing functionality. Add approved products into its existing product grid/product system only after owner approval.",
     "style": "Cards may have expressive narrative art; favor the exact Cupid card. Shirts simpler and more wearable: modest print size, few ink colors, clean layout, witty copy plus a supportive illustration. Do not assume every buyer shares the owner's taste.",
-    "selection": "Keep the Both Days Cupid card; prioritize butterflies/driving, More Than Yesterday, Quite a Catch and The Knot; explore the other listed favorites. Two Hearts. One Date. is lower priority, not rejected."
+    "selection": "Keep the Both Days Cupid card; prioritize butterflies/driving, More Than Yesterday, Quite a Catch and The Knot; explore the other listed favorites. Two Hearts. One Date. is lower priority, not rejected.",
+    "approval": {
+      "date": "2026-12-29",
+      "approvedDesigns": [
+        "both-days-yes",
+        "the-knot",
+        "fishing",
+        "butterflies",
+        "more-than-yesterday"
+      ],
+      "renewal": "Concept approved conditional on Valenversary cover; visual style pending",
+      "allOthers": "Placeholders pending design development. No changes to live storefront, inventory or checkout."
+    }
   }
 };
