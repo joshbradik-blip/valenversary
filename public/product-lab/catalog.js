@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 6,
+  "version": 7,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -31,31 +31,30 @@ globalThis.VALEN_CATALOG = {
       "front": "VALENTINE'S DAY?\nANNIVERSARY?\nYES.",
       "inside": "Happy Valenversary. February 14 belongs to us.",
       "style": "romantic",
-      "artDirection": "An elegant Cupid caught in a red ribbon connecting a heart-shaped Valentine’s gift box to intertwined golden wedding rings. The visual answers the classic February 14 gift dilemma; the card’s interior repeats the ribbon and calendar-heart motif. Mascot revision uses the same front concept and interior layout, replacing the engraved cherub with the site's recognizable 3D curly-haired Cupid and signature heart-marked ball and chain.",
+      "artDirection": "Approved mascot version: the site's recognizable 3D curly-haired Cupid, white wings, cheeky smile and heart-marked ball and chain, caught in a red ribbon connecting a heart-shaped Valentine gift box to intertwined golden wedding rings. Keep ivory card, burgundy lettering, elegant border, and interior calendar-heart motif with exact copy. Produce separate print-ready files to supplier specifications without redesign.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
-      "mockup": "both-days-card.jpg",
+      "mockup": "both-days-mascot.png",
       "ownerReview": {
         "status": "approved",
-        "note": "Original card design previously approved. At the owner's request, a new revision uses the site's 3D curly-haired Cupid mascot; review the revised mockup before replacing approved artwork. Preserve the exact front and interior copy."
+        "note": "Owner explicitly approved the new 3D curly-haired Cupid mascot revision on December 29, 2026. Preserve the exact approved artwork and copy for future store production. Prior vintage original retained as an archived reference, not an active design."
       },
-      "variants": [
-        {
-          "id": "mascot",
-          "name": "New · Curly-haired Cupid",
-          "mockup": "both-days-mascot.png",
-          "description": "The site's 3D signature Cupid with curls, cheeky smile and heart-marked ball and chain. Visual revision for owner review."
-        },
+      "approvedVariant": {
+        "id": "mascot",
+        "name": "Curly-haired Cupid · Approved",
+        "mockup": "both-days-mascot.png",
+        "description": "Approved 3D Our Valenversary Cupid mascot with expressive smile, curly hair, white wings and signature heart-marked ball and chain."
+      },
+      "archivedVariants": [
         {
           "id": "original",
-          "name": "Original · Approved",
+          "name": "Original vintage Cupid · Archived",
           "mockup": "both-days-card.jpg",
           "description": "Previously approved vintage engraved Cupid design, unchanged and available for comparison."
         }
-      ],
-      "revisionReview": "pending"
+      ]
     },
     {
       "id": "the-knot",
@@ -744,7 +743,7 @@ globalThis.VALEN_CATALOG = {
       ],
       "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
       "allOthers": "Placeholders pending design development. No changes to live storefront, inventory or checkout.",
-      "cupidRevision": "New 3D mascot mockup for review; previously approved original retained."
+      "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived."
     },
     "signatureCharacters": {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",

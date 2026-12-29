@@ -37,7 +37,7 @@ The remaining concepts are placeholders only. No production product records, inv
 
 The owner identified the existing website's **3D curly-haired Cupid** as the intended recurring mascot: cheerful expressive face, white wings and draped cloth, bow and heart-tipped arrow, black ball-and-chain with red heart. The illustrated red-and-pink heart couple from Automatic Renewal is also a recurring signature character pair.
 
-At the owner's request, the Valentine's Day? Anniversary? YES. card now has a new mockup using the 3D mascot instead of the engraved vintage cherub. Its original approved artwork and the inside February 14 message are preserved. The review page shows the new mascot version by default and permits comparison to the unchanged approved original. The revision is awaiting visual approval, not a change to production.
+At the owner's request, the Valentine's Day? Anniversary? YES. card was revised using the 3D mascot instead of the engraved vintage cherub. The owner explicitly approved this revised artwork on December 29, 2026. The new mascot version is the sole active approved design for that card; the vintage original is archived as a reference only. The inside February 14 message is unchanged. The six approved designs still require print production preparation; no change to production has been made.
 
 ## Future integration checklist
 
