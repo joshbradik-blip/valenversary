@@ -83,7 +83,7 @@
     const art = makeArt(item);
     article.append(art);
     const body = el("div", "body");
-    body.append(el("p", "kind", item.collection + " · " + labels[item.type] + (item.mockup ? " · Illustrated concept" : "") + (reviewLabels[statusOf(item)] ? " · " + reviewLabels[statusOf(item)] : "")));
+    body.append(el("p", "kind", item.collection + " · " + labels[item.type] + (item.mockup ? " · Illustrated concept" : "") + (item.revisionReview === "pending" ? " · Approved original; revision for review" : reviewLabels[statusOf(item)] ? " · " + reviewLabels[statusOf(item)] : "")));
     const nameRow = el("div", "name-row");
     nameRow.append(el("h3", "", item.name));
     const heart = el("button", "favorite", saved.has(item.id) ? "♥" : "♡");
@@ -105,7 +105,7 @@
     body.append(copy);
     if (item.variants?.length) {
       const choice = el("div","variant-controls");
-      const label = el("p","description","Preview the three looks:");
+      const label = el("p","description","Compare artwork:");
       const group = el("div","variant-buttons");
       group.setAttribute("role","group");
       group.setAttribute("aria-label","Choose a preview style for " + item.name);
