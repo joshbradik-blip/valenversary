@@ -1,8 +1,40 @@
 /* Product concepts only; none are synced to Printful or for sale. */
 globalThis.VALEN_CATALOG = {
-  "version": 1,
+  "version": 2,
   "brand": "Our Valenversary",
   "items": [
+    {
+      "id": "feb14-two-hearts",
+      "name": "Two Hearts. One Date.",
+      "collection": "Valenversary Originals",
+      "type": "shirts",
+      "tone": "romantic",
+      "front": "VALENVERSARY\nFEBRUARY 14\nTWO HEARTS. ONE DATE.",
+      "partner": "VALENVERSARY\nFEBRUARY 14\nTWO HEARTS. ONE DATE.",
+      "style": "heritage",
+      "artDirection": "An art-first retro souvenir badge: heart calendar showing 14, interlocked wedding rings and Cupid’s arrow, radiant ornament and antique-gold and wine-red ink. Same commemorative design adapted for dark and light cotton; year personalization may be evaluated as an alternate.",
+      "format": "Two coordinated unisex shirts; choose sizes independently",
+      "status": "concept",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "mockup": "feb14-two-hearts.jpg"
+    },
+    {
+      "id": "both-days-yes",
+      "name": "Valentine's Day? Anniversary? Yes.",
+      "collection": "Valenversary Originals",
+      "type": "cards",
+      "tone": "funny",
+      "front": "VALENTINE'S DAY?\nANNIVERSARY?\nYES.",
+      "inside": "Happy Valenversary. February 14 belongs to us.",
+      "style": "romantic",
+      "artDirection": "An elegant Cupid caught in a red ribbon connecting a heart-shaped Valentine’s gift box to intertwined golden wedding rings. The visual answers the classic February 14 gift dilemma; the card’s interior repeats the ribbon and calendar-heart motif.",
+      "format": "4 × 6 in folded card with envelope (candidate)",
+      "status": "concept",
+      "provider": "Printful (candidate); compare Prodigi",
+      "syncProductIds": null,
+      "mockup": "both-days-card.jpg"
+    },
     {
       "id": "the-knot",
       "name": "The Knot",
@@ -12,11 +44,12 @@ globalThis.VALEN_CATALOG = {
       "front": "BRAVE ENOUGH\nTO TIE\nTHE KNOT",
       "partner": "THE KNOT",
       "style": "heritage",
-      "artDirection": "Matching vintage collegiate lettering with a tiny rope knot. Try the alternate ‘Strong Enough to Tie the Knot’ later.",
+      "artDirection": "Illustrated vintage tattoo flash: hands tying a heart-shaped crimson rope, antique-gold stars and a mischievous personified heart knot pierced by Cupid’s arrow on the partner shirt. Artwork dominates the layout; use 2–3 print colors and refine garment placement when moving to production.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "the-knot-illustrated.jpg"
     },
     {
       "id": "valenversary-original",
@@ -27,7 +60,7 @@ globalThis.VALEN_CATALOG = {
       "front": "OUR\nVALENVERSARY",
       "partner": "OUR\nVALENVERSARY",
       "style": "romantic",
-      "artDirection": "Matching wordmark tees, optional shared anniversary date beneath the print.",
+      "artDirection": "A shared February 14 wedding-date design: interlocked rings drawn as a heart and a Cupid arrow, with an optional wedding year. Keep the word Valenversary legible and recognizable.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
@@ -189,8 +222,8 @@ globalThis.VALEN_CATALOG = {
       "collection": "Valenversary Originals",
       "type": "cards",
       "tone": "romantic",
-      "front": "MY FAVORITE HOLIDAY\nIS OURS.",
-      "inside": "Happy Valenversary to the person who makes every ordinary day feel special.",
+      "front": "FEBRUARY 14:\nOUR FAVORITE HOLIDAY.",
+      "inside": "It’s Valentine’s Day and our wedding anniversary. So much love, one perfect date. Happy Valenversary!",
       "style": "romantic",
       "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
       "format": "4 × 6 in folded card with envelope (candidate)",
@@ -460,9 +493,9 @@ globalThis.VALEN_CATALOG = {
       "type": "gifts",
       "tone": "romantic",
       "front": "OUR\nVALENVERSARY",
-      "inside": "[Names] · [Our date]",
+      "inside": "[Names] · February 14, [Year]",
       "style": "romantic",
-      "artDirection": "Framed typographic keepsake personalized with both names and the couple's special date.",
+      "artDirection": "Custom framed keepsake with both names and February 14 wedding year; interlocking wedding rings, a cupid arrow or ribbon heart and the words Our Valenversary. Use the actual wedding year supplied by the buyer.",
       "shape": "frame",
       "format": "Personalizable keepsake; final production specification pending",
       "status": "concept",
@@ -494,7 +527,7 @@ globalThis.VALEN_CATALOG = {
       "front": "52\nVALENVERSARY\nDATES",
       "inside": "One date at a time",
       "style": "wine",
-      "artDirection": "A deck of date prompts: indoor, outdoor, inexpensive and adventure. Validate a deck production partner; printable edition first if needed.",
+      "artDirection": "A deck of date prompts: indoor, outdoor, inexpensive and adventure. Validate a deck production partner; printable edition first if needed. Package as an annual Valenversary gift for a couple married on February 14.",
       "shape": "deck",
       "format": "Personalizable keepsake; final production specification pending",
       "status": "concept",
@@ -533,5 +566,6 @@ globalThis.VALEN_CATALOG = {
       "provider": "Provider and specifications to be approved",
       "syncProductIds": null
     }
-  ]
+  ],
+  "premise": "Valenversary blends Valentine's Day and a wedding anniversary: a celebration specifically for couples married on February 14."
 };

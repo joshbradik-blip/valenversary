@@ -36,7 +36,14 @@
   }
   function makeArt(item) {
     const art = el("div", "art " + item.style);
-    if (item.type === "shirts") {
+    if (item.mockup && !(item.type === "cards" && openCards.has(item.id))) {
+      const picture = el("img", "concept-photo");
+      picture.src = "./" + item.mockup;
+      picture.alt = "";
+      picture.loading = "lazy";
+      art.classList.add("has-mockup");
+      art.append(picture);
+    } else if (item.type === "shirts") {
       const pair = el("div", "shirt-pair");
       for (const text of [item.front, item.partner]) {
         const shirt = el("div", "shirt");
@@ -64,7 +71,7 @@
     const art = makeArt(item);
     article.append(art);
     const body = el("div", "body");
-    body.append(el("p", "kind", item.collection + " · " + labels[item.type]));
+    body.append(el("p", "kind", item.collection + " · " + labels[item.type] + (item.mockup ? " · Illustrated concept" : "")));
     const nameRow = el("div", "name-row");
     nameRow.append(el("h3", "", item.name));
     const heart = el("button", "favorite", saved.has(item.id) ? "♥" : "♡");
@@ -112,7 +119,7 @@
       (state.type === "all" || item.type === state.type) &&
       (state.collection === "all" || item.collection === state.collection) &&
       (state.tone === "all" || item.tone === state.tone));
-    const ranked = result.sort((a,b) => (b.collection === "Valenversary Originals") - (a.collection === "Valenversary Originals"));
+    const ranked = result.sort((a,b) => Number(b.collection === "Valenversary Originals") - Number(a.collection === "Valenversary Originals") || Number(Boolean(b.mockup)) - Number(Boolean(a.mockup)));
     document.getElementById("result-count").textContent = ranked.length + (ranked.length === 1 ? " concept" : " concepts") + (state.onlySaved ? " shortlisted" : "");
     catalog.replaceChildren(...ranked.map(renderCard));
     if (!ranked.length) catalog.append(el("p","empty","No concepts match your filters. Try another collection or tone."));

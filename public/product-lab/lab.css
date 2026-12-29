@@ -13,3 +13,7 @@
 .shirt-copy{width:59%;max-width:59%;font-size:10px;font-size:clamp(8px,6.1cqi,14px);padding:0 1px;overflow-wrap:normal;word-break:normal;hyphens:none}
 .greeting{container-type:inline-size}.card-front{width:100%;font-size:14px;font-size:clamp(11px,9cqi,17px);overflow-wrap:normal;word-break:normal;hyphens:none}
 .gifting strong{font-size:clamp(.82rem,1.35vw,1.1rem);overflow-wrap:normal;word-break:normal}
+
+/* Illustrated product mockups stay intact in the concept gallery. */
+.art.has-mockup{padding:0;display:block;min-height:0;aspect-ratio:3/2}.art.has-mockup .concept-photo{width:100%;height:100%;object-fit:contain}
+@media(min-width:661px){.hero-copy h1{font-size:clamp(2.45rem,4.5vw,5rem)}}

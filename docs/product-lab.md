@@ -1,20 +1,20 @@
 # Our Valenversary · Collection Lab
 
-This isolated development collection is centered on **Valenversary Originals**, a distinctive celebration of a couple's own special day. The Knot, Love Unfiltered, Partners in Adventure, and Paws & Promises support that core collection.
+This isolated development collection is centered on **Valenversary Originals**, a distinctive celebration specifically for couples whose wedding anniversary falls on Valentine's Day, February 14. Valenversary combines Valentine’s Day and anniversary, solving the gift dilemma of having both occasions fall on the same date. The Knot, Love Unfiltered, Partners in Adventure, and Paws & Promises support that core collection.
 
 ## Review
 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 35 concept records: 10 matching shirt pairs, 20 folded cards and 5 personalized gifts; 21 explicitly branded Valenversary Originals.
+- 37 concept records: 11 matching shirt pairs, 21 folded cards and 5 personalized gifts; 23 explicitly branded Valenversary Originals. The three illustrated study mockups lead the collection.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
 
-Our Valenversary comes first: the name, the date, the people and the story. Use the word Valenversary prominently and consistently wherever it makes sense, with the funny and romantic concepts as extensions. No registered mark is asserted; trademark clearance and branding decisions remain with the owner.
+Our Valenversary comes first: February 14, a wedding anniversary and Valentine’s Day celebrated together. The signature story must be immediately legible through the combination of hearts, interlocking wedding rings, Cupid’s arrow and February 14. Use the wordmark, but let meaningful illustration carry the message. Supporting products may use playful relationship humor. Use the word Valenversary prominently and consistently wherever it makes sense, with the funny and romantic concepts as extensions. No registered mark is asserted; trademark clearance and branding decisions remain with the owner.
 
-An elevated cream, dusty blush and deep burgundy palette pairs with vintage type and approachable humor. The Knot photograph is an original concept mockup with the exact shirt copy, and the anniversary card photo is an alternate generic-copy example of the automatic-renewal joke. The Signature photo is mock personalization; its example date does not represent a customer. Product sketches show the intended typography and colors. The photographs, sketches and wording are **not production print files** and should not be represented as such.
+An elevated cream, dusty blush and deep burgundy palette pairs with vintage type and approachable humor. The illustrated Knot, Two Hearts One Date and Both Days card mockups establish three graphic directions: vintage tattoo flash, retro souvenir iconography and illustrated Cupid stationery. Earlier photographs remain exploratory legacy references and are not the lead imagery. The signature date print should show February 14 and a customer-supplied wedding year. Product sketches without photos remain unapproved starting points. The photographs, sketches and wording are **not production print files** and should not be represented as such.
 
 ## Future integration checklist
 
