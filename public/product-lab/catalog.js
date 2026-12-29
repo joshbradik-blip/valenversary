@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 4,
+  "version": 5,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -223,17 +223,17 @@ globalThis.VALEN_CATALOG = {
       "front": "HAPPY VALENVERSARY!",
       "inside": "Your subscription to me has been automatically renewed.",
       "style": "pop",
-      "artDirection": "Three alternative card mockups with the same exact cover and interior copy. Preserve Happy Valenversary!, not Happy Anniversary!. Use the style buttons to compare; the selected preview is not final approval. Prepare separate production files only after selection.",
+      "artDirection": "Approved C — Playful Hearts: cream stock, hand-lettered red type, two hand-drawn heart characters hugging on the cover inside a renewal arrow motif; inside one heart presses a heart-shaped renewal button while the other smiles. Preserve the approved artwork and copy. Develop separate print-ready files to supplier specifications without redesign.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "style-review",
-        "note": "Owner approves the subscription-renewal concept once the cover reads Happy Valenversary! Choose one of three proposed designs before final creative approval."
+        "status": "approved",
+        "note": "Owner chose C — Playful Hearts as the clear winner. Preserve exactly the cream card, red and pink hand-drawn hearts, renewal arrows, heart-shaped renewal button, and the approved cover and inside copy for the future store listing."
       },
-      "mockup": "renewal-classic.png",
-      "variants": [
+      "mockup": "renewal-cupid.png",
+      "archivedVariants": [
         {
           "id": "classic",
           "name": "A · Classic romantic",
@@ -245,14 +245,14 @@ globalThis.VALEN_CATALOG = {
           "name": "B · Subscription receipt",
           "mockup": "renewal-billing.png",
           "description": "Retro renewal-notice design with a subtle graphic joke."
-        },
-        {
-          "id": "hearts",
-          "name": "C · Playful illustrated",
-          "mockup": "renewal-cupid.png",
-          "description": "Hand-drawn heart characters and a playful renewal illustration."
         }
-      ]
+      ],
+      "approvedVariant": {
+        "id": "hearts",
+        "name": "C · Playful illustrated",
+        "mockup": "renewal-cupid.png",
+        "description": "Hand-drawn heart characters and a playful renewal illustration."
+      }
     },
     {
       "id": "still-choose",
@@ -724,9 +724,10 @@ globalThis.VALEN_CATALOG = {
         "the-knot",
         "fishing",
         "butterflies",
-        "more-than-yesterday"
+        "more-than-yesterday",
+        "happy-renewal"
       ],
-      "renewal": "Concept approved conditional on Valenversary cover; visual style pending",
+      "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
       "allOthers": "Placeholders pending design development. No changes to live storefront, inventory or checkout."
     }
   }
