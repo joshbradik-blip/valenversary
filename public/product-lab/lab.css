@@ -7,3 +7,9 @@
 /* Keep the signature product photograph intact rather than cropping the card. */
 @media(min-width:661px){.hero{grid-template-columns:43% 57%;min-height:0}.hero-copy{padding:clamp(1.75rem,4vw,4.25rem)}.hero-copy h1{font-size:clamp(2.7rem,4.6vw,5.2rem)}.hero-photo{display:grid;align-items:center;min-height:0;background:#efe0ca}.hero-photo img{height:auto;aspect-ratio:3/2;object-fit:contain}.hero-photo figcaption{bottom:12px}}
 @media(max-width:660px){.hero-photo img{aspect-ratio:3/2;object-fit:contain}}
+
+/* Scale art type to the physical concept shapes. Keep the distinctive brand word unbroken. */
+.shirt{container-type:inline-size;clip-path:polygon(23% 5%,38% 0%,44% 10%,56% 10%,62% 0%,77% 5%,100% 25%,88% 46%,82% 39%,82% 100%,18% 100%,18% 39%,12% 46%,0% 25%)}
+.shirt-copy{width:59%;max-width:59%;font-size:10px;font-size:clamp(8px,6.1cqi,14px);padding:0 1px;overflow-wrap:normal;word-break:normal;hyphens:none}
+.greeting{container-type:inline-size}.card-front{width:100%;font-size:14px;font-size:clamp(11px,9cqi,17px);overflow-wrap:normal;word-break:normal;hyphens:none}
+.gifting strong{font-size:clamp(.82rem,1.35vw,1.1rem);overflow-wrap:normal;word-break:normal}
