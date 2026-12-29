@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Our Valenversary | Collection Lab</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top">our <em>valenversary</em><span aria-hidden="true"> ♥</span></a>
+    <div class="head-right"><span class="review">Development concept · Not for sale</span><button type="button" id="shortlist" class="outline" aria-pressed="false">♡ Shortlist <span id="saved-count">0</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Valenversary Originals</p>
+        <h1>Not just an anniversary.<br><em>It's our Valenversary.</em></h1>
+        <p>Your day. Your story. Your inside jokes. A collection celebrating the wonderfully imperfect thing you built together.</p>
+        <a class="primary" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="./signature-keepsakes.jpg" alt="Concept photograph of a framed Our Valenversary print and a Happy Valenversary greeting card">
+        <figcaption>Signature keepsakes · Sample personalization</figcaption>
+      </figure>
+    </section>
+    <section class="features" aria-label="Featured directions">
+      <figure class="feature">
+        <img src="./the-knot.jpg" alt="Black Brave Enough to Tie the Knot shirt and ivory The Knot shirt with coordinating rope details">
+        <figcaption><div><p class="eyebrow">The Knot</p><h2>Two shirts. One joke.</h2><p>Coordinated apparel for people brave enough to say yes.</p></div><button type="button" class="text-link" data-feature="shirt">See shirt sets <span aria-hidden="true">↗</span></button></figcaption>
+      </figure>
+      <figure class="feature">
+        <img src="./automatic-renewal.jpg" alt="Greeting card concept showing a humorous automatic-renewal message inside">
+        <figcaption><div><p class="eyebrow">Love, Unfiltered</p><h2>Say it your way.</h2><p>Cards for the real things couples say to each other.</p></div><button type="button" class="text-link" data-feature="card">See greeting cards <span aria-hidden="true">↗</span></button></figcaption>
+      </figure>
+    </section>
+    <section id="collection" class="collection">
+      <div class="section-head">
+        <div><p class="eyebrow">First collection</p><h2>Made for <em>your day.</em></h2></div>
+        <p>Shortlist the ideas you love. Open each card to see the inside message. All designs are exploratory visual concepts, not finalized print files.</p>
+      </div>
+      <div class="controls" aria-label="Product filters">
+        <div class="tabs" role="group" aria-label="Product type">
+          <button type="button" data-type="all" aria-pressed="true">All products</button>
+          <button type="button" data-type="shirts" aria-pressed="false">Matching shirts</button>
+          <button type="button" data-type="cards" aria-pressed="false">Greeting cards</button>
+          <button type="button" data-type="gifts" aria-pressed="false">Personalized gifts</button>
+        </div>
+        <div class="selects">
+          <label>Collection <select id="collection-filter"><option value="all">All collections</option></select></label>
+          <label>Tone <select id="tone"><option value="all">All tones</option><option value="funny">Funny & sarcastic</option><option value="romantic">Romantic</option></select></label>
+        </div>
+      </div>
+      <div class="results"><p id="result-count" role="status" aria-live="polite"></p><button type="button" id="export" class="text-link" disabled>Download shortlist ↓</button></div>
+      <div id="catalog" class="catalog"></div>
+      <noscript><p>Enable JavaScript to review the product collection.</p></noscript>
+    </section>
+  </main>
+  <footer><span>Our Valenversary · Collection Lab</span><span>Concepts only. No orders, charges, or live inventory.</span></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Our Valenversary · Collection Lab
+
+This isolated development collection is centered on **Valenversary Originals**, a distinctive celebration of a couple's own special day. The Knot, Love Unfiltered, Partners in Adventure, and Paws & Promises support that core collection.
+
+## Review
+
+- Branch: `products/collection-lab` (based on `main`)
+- Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
+- Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
+- 35 concept records: 10 matching shirt pairs, 20 folded cards and 5 personalized gifts; 21 explicitly branded Valenversary Originals.
+- Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
+
+## Creative approach
+
+Our Valenversary comes first: the name, the date, the people and the story. Use the word Valenversary prominently and consistently wherever it makes sense, with the funny and romantic concepts as extensions. No registered mark is asserted; trademark clearance and branding decisions remain with the owner.
+
+An elevated cream, dusty blush and deep burgundy palette pairs with vintage type and approachable humor. The Knot photograph is an original concept mockup with the exact shirt copy, and the anniversary card photo is an alternate generic-copy example of the automatic-renewal joke. The Signature photo is mock personalization; its example date does not represent a customer. Product sketches show the intended typography and colors. The photographs, sketches and wording are **not production print files** and should not be represented as such.
+
+## Future integration checklist
+
+1. Approve the shortlisted concepts; check slogan and brand clearance. Finalize art direction and copy, including the trademark treatment.
+2. Select actual Printful products and placements; compare greeting-card stock, inside print, envelope and delivered cost with alternatives such as Prodigi. Confirm provider size/variant availability and supplier templates. A date-prompt deck may need a separate provider or initial printable edition.
+3. Produce original production art using the selected vendor templates (exact bleed/safe zones for cards and garment print-area requirements). Order and approve physical samples. Use actual mockups for listings.
+4. Create approved store products in a non-production Printful store for QA. A matching shirt pair needs two independently selectable sizes/variants; use a two-line bundled cart behavior later. Align names, price/variant/shipping, and the Printful sync product IDs; update catalog metadata only after verifying them.
+5. For personalization, create a scoped form with preview and consent for customer-supplied images, and implement fulfillment payloads for per-order artwork; do not treat a fixed synced Printful variant as dynamically personalized.
+6. Confirm final retail prices from production costs, shipping, fees and tax treatment; no speculative pricing or product identifiers are present here.
+7. Test cart quantities, independent shirt sizing, live shipping quotes, Stripe test checkout, order drafts, cancellation/error handling, and final product filtering. Publish only after owner approval.
+
+## Isolation
+
+This branch adds a static review page and assets under `public/product-lab/` plus this document. The preview is unlinked, marked noindex/nofollow (not an authentication boundary), and never makes commerce API calls. The live shop reads directly from Printful, so **do not add concepts to the production Printful store during review**. No changes are made to checkout, webhook, shipping, sitemap, the home page, Game Night, or current inventory. Do not merge or deploy this work to production until the owner approves integration. All product provider fields are candidate directions, with sync IDs null.
+
