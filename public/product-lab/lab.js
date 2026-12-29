@@ -8,10 +8,14 @@
     const raw = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
     if (Array.isArray(raw)) saved = new Set(raw.filter(id => byId.has(id)));
   } catch { /* Review works even with storage disabled. */ }
-  const state = {type: "all", collection: "Valenversary Originals", tone: "all", onlySaved: false};
+  const state = {type: "all", collection: "all", tone: "all", review: "picks", onlySaved: false};
   const catalog = document.getElementById("catalog");
   const collectionFilter = document.getElementById("collection-filter");
   const toneFilter = document.getElementById("tone");
+  const reviewFilter = document.getElementById("review-filter");
+  const statusOf = item => item.ownerReview?.status || "unreviewed";
+  const rank = {keep:0,priority:1,explore:2,unreviewed:3,defer:4};
+  const reviewLabels = {keep:"Keep concept",priority:"Priority",explore:"Explore",defer:"Lower priority"};
   const shortlist = document.getElementById("shortlist");
   const exportButton = document.getElementById("export");
   const openCards = new Set();
@@ -71,7 +75,7 @@
     const art = makeArt(item);
     article.append(art);
     const body = el("div", "body");
-    body.append(el("p", "kind", item.collection + " · " + labels[item.type] + (item.mockup ? " · Illustrated concept" : "")));
+    body.append(el("p", "kind", item.collection + " · " + labels[item.type] + (item.mockup ? " · Illustrated concept" : "") + (reviewLabels[statusOf(item)] ? " · " + reviewLabels[statusOf(item)] : "")));
     const nameRow = el("div", "name-row");
     nameRow.append(el("h3", "", item.name));
     const heart = el("button", "favorite", saved.has(item.id) ? "♥" : "♡");
@@ -109,6 +113,7 @@
     }
     const detail = el("details","design-note");
     detail.append(el("summary","","Artwork direction"), el("p","description",item.artDirection), el("p", "description", item.format));
+    if (item.ownerReview?.note) detail.append(el("p","description","Owner feedback: " + item.ownerReview.note));
     body.append(detail);
     article.append(body);
     return article;
@@ -118,28 +123,31 @@
       (!state.onlySaved || saved.has(item.id)) &&
       (state.type === "all" || item.type === state.type) &&
       (state.collection === "all" || item.collection === state.collection) &&
-      (state.tone === "all" || item.tone === state.tone));
-    const ranked = result.sort((a,b) => Number(b.collection === "Valenversary Originals") - Number(a.collection === "Valenversary Originals") || Number(Boolean(b.mockup)) - Number(Boolean(a.mockup)));
+      (state.tone === "all" || item.tone === state.tone) &&
+      (state.review === "all" || (state.review === "picks" ? ["keep","priority","explore"].includes(statusOf(item)) : state.review === statusOf(item))));
+    const ranked = result.sort((a,b) => rank[statusOf(a)] - rank[statusOf(b)] || Number(Boolean(b.mockup)) - Number(Boolean(a.mockup)) || Number(b.collection === "Valenversary Originals") - Number(a.collection === "Valenversary Originals"));
     document.getElementById("result-count").textContent = ranked.length + (ranked.length === 1 ? " concept" : " concepts") + (state.onlySaved ? " shortlisted" : "");
     catalog.replaceChildren(...ranked.map(renderCard));
     if (!ranked.length) catalog.append(el("p","empty","No concepts match your filters. Try another collection or tone."));
     document.querySelectorAll("[data-type]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.type === state.type)));
     collectionFilter.value = state.collection;
     toneFilter.value = state.tone;
+    reviewFilter.value = state.review;
     remember();
   }
   document.querySelectorAll("[data-type]").forEach(button => button.addEventListener("click", () => { state.type = button.dataset.type; render(); }));
   collectionFilter.addEventListener("change", () => { state.collection = collectionFilter.value; render(); });
   toneFilter.addEventListener("change", () => { state.tone = toneFilter.value; render(); });
+  reviewFilter.addEventListener("change", () => { state.review = reviewFilter.value; render(); });
   shortlist.addEventListener("click", () => {
     state.onlySaved = !state.onlySaved;
-    if (state.onlySaved) {state.type = "all"; state.collection = "all"; state.tone = "all";}
+    if (state.onlySaved) {state.type = "all"; state.collection = "all"; state.tone = "all"; state.review = "all";}
     render();
     document.getElementById("collection").scrollIntoView({block:"start"});
   });
   document.querySelectorAll("[data-feature]").forEach(button => button.addEventListener("click", () => {
     state.type = button.dataset.feature === "shirt" ? "shirts" : "cards";
-    state.collection = "all"; state.tone = "all"; state.onlySaved = false;
+    state.collection = "all"; state.tone = "all"; state.review = "picks"; state.onlySaved = false;
     render();
     document.getElementById("collection").scrollIntoView({block:"start"});
   }));

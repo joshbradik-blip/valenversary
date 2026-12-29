@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 37 concept records: 11 matching shirt pairs, 21 folded cards and 5 personalized gifts; 23 explicitly branded Valenversary Originals. The three illustrated study mockups lead the collection.
+- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains the owner's 14 picks, including one concept to keep, four priority concepts, and nine exploratory directions.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -15,6 +15,15 @@ This isolated development collection is centered on **Valenversary Originals**, 
 Our Valenversary comes first: February 14, a wedding anniversary and Valentine’s Day celebrated together. The signature story must be immediately legible through the combination of hearts, interlocking wedding rings, Cupid’s arrow and February 14. Use the wordmark, but let meaningful illustration carry the message. Supporting products may use playful relationship humor. Use the word Valenversary prominently and consistently wherever it makes sense, with the funny and romantic concepts as extensions. No registered mark is asserted; trademark clearance and branding decisions remain with the owner.
 
 An elevated cream, dusty blush and deep burgundy palette pairs with vintage type and approachable humor. The illustrated Knot, Two Hearts One Date and Both Days card mockups establish three graphic directions: vintage tattoo flash, retro souvenir iconography and illustrated Cupid stationery. Earlier photographs remain exploratory legacy references and are not the lead imagery. The signature date print should show February 14 and a customer-supplied wedding year. Product sketches without photos remain unapproved starting points. The photographs, sketches and wording are **not production print files** and should not be represented as such.
+
+## Owner feedback · December 29, 2026
+
+- Keep the exact illustrated **Valentine's Day? Anniversary? YES.** Cupid card concept.
+- Prioritize the butterflies/driving card, more-than-yesterday card, I'm the Catch shirt pair, and The Knot (simpler alternate requested). The three new illustrated studies are exploratory mockups, not approved production art.
+- Explore: I'd Marry You Again, Thanks for Growing Old With Me, automatic renewal subscription, I Make the Rules, alibi pair with a revised setup, trip planning and snacks / just show up, I Found My Person / I Was Never Lost (or Missing), happily married / coffee, and I Love Adventure / Adventure Is My Middle Name.
+- Tone: fewer graphic elements, restrained print area and color count for wearable shirts; art should reinforce the punchline. Two Hearts One Date is lower priority, not rejected.
+- Preserve the existing production website's look and layout. Add only approved products to the existing shop; do not redesign, merge the lab, change production inventory, or alter checkout as part of product creation.
+- The review filter defaults to the owner's picks; the original concept library remains available under All concepts. Browser-local hearts remain independent.
 
 ## Future integration checklist
 

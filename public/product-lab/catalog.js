@@ -1,6 +1,5 @@
-/* Product concepts only; none are synced to Printful or for sale. */
 globalThis.VALEN_CATALOG = {
-  "version": 2,
+  "version": 3,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -17,7 +16,11 @@ globalThis.VALEN_CATALOG = {
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
-      "mockup": "feb14-two-hearts.jpg"
+      "mockup": "feb14-two-hearts.jpg",
+      "ownerReview": {
+        "status": "defer",
+        "note": "Owner found shirts somewhat busy and prefers The Knot. Keep the first illustrated design as a legacy concept, not lead artwork. Consider a more restrained future alternate."
+      }
     },
     {
       "id": "both-days-yes",
@@ -33,7 +36,11 @@ globalThis.VALEN_CATALOG = {
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
-      "mockup": "both-days-card.jpg"
+      "mockup": "both-days-card.jpg",
+      "ownerReview": {
+        "status": "keep",
+        "note": "Owner loves the illustrated Cupid card. Keep this exact creative concept; prepare production artwork later."
+      }
     },
     {
       "id": "the-knot",
@@ -44,12 +51,16 @@ globalThis.VALEN_CATALOG = {
       "front": "BRAVE ENOUGH\nTO TIE\nTHE KNOT",
       "partner": "THE KNOT",
       "style": "heritage",
-      "artDirection": "Illustrated vintage tattoo flash: hands tying a heart-shaped crimson rope, antique-gold stars and a mischievous personified heart knot pierced by Cupid’s arrow on the partner shirt. Artwork dominates the layout; use 2–3 print colors and refine garment placement when moving to production.",
+      "artDirection": "Illustrated vintage tattoo flash: hands tying a heart-shaped crimson rope, antique-gold stars and a mischievous personified heart knot pierced by Cupid’s arrow on the partner shirt. Artwork dominates the layout; use 2–3 print colors and refine garment placement when moving to production. Owner prefers a cleaner second option: simplify hands/rope silhouette or reduce to bold single heart-knot icon and smaller chest print. Current art is a liked starting point, not approved for production.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
-      "mockup": "the-knot-illustrated.jpg"
+      "mockup": "the-knot-illustrated.jpg",
+      "ownerReview": {
+        "status": "priority",
+        "note": "Owner likes original joke and prefers this illustrated version to Two Hearts. One Date.; simplify graphic and reduce print coverage for alternate versions."
+      }
     },
     {
       "id": "valenversary-original",
@@ -128,18 +139,22 @@ globalThis.VALEN_CATALOG = {
     },
     {
       "id": "snacks",
-      "name": "Adventure & Snacks",
+      "name": "Planner & Professional Passenger",
       "collection": "Partners in Adventure",
       "type": "shirts",
       "tone": "funny",
-      "front": "I MAKE\nTHE PLANS",
-      "partner": "I PACK\nTHE SNACKS",
+      "front": "I PLAN THE TRIP.\nI PACK THE SNACKS.",
+      "partner": "I JUST SHOW UP.",
       "style": "outdoor",
-      "artDirection": "Modern camp-patch lettering with a tiny trail-themed motif.",
+      "artDirection": "Minimal matching travel icons; a route map with a snack bag vs. a relaxed passenger with sunglasses. Alternate punchline: 'I WAS TOLD TO BE READY AT 8.' Keep wording gender-neutral; exact artwork pending review.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner says wife makes the plans AND packs the snacks; partner just shows up. Both roles must reflect that reality; avoid unnecessary gender-specific assignment."
+      }
     },
     {
       "id": "fishing",
@@ -148,43 +163,56 @@ globalThis.VALEN_CATALOG = {
       "type": "shirts",
       "tone": "funny",
       "front": "I'M THE\nCATCH",
-      "partner": "QUESTIONABLE\nFISHING SKILLS",
+      "partner": "I HAVE QUESTIONABLE\nFISHING SKILLS",
       "style": "outdoor",
-      "artDirection": "Washed navy and cream, vintage outdoors typography.",
+      "artDirection": "Clean fishing-club illustration: small crowned, self-satisfied fish above 'I’M THE CATCH'; the other shirt shows a tiny rod with hilariously tangled line and a heart rather than a fish. Two inks, generous empty space, wearable medium/small chest placement, not an oversized dense design.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "priority",
+        "note": "Owner loves this matching shirt joke. Refine into simple wearable graphics, not dense artwork."
+      },
+      "mockup": "catch-minimal-tees.png"
     },
     {
       "id": "favorite",
-      "name": "My Favorite Adventure",
+      "name": "Adventure Is My Middle Name",
       "collection": "Partners in Adventure",
       "type": "shirts",
       "tone": "romantic",
-      "front": "MY FAVORITE\nADVENTURE",
-      "partner": "MY FAVORITE\nCO-PILOT",
+      "front": "I LOVE ADVENTURE.",
+      "partner": "ADVENTURE IS MY\nMIDDLE NAME.",
       "style": "outdoor",
-      "artDirection": "Simple sunset-hike palette and matching small adventure icon.",
+      "artDirection": "Minimal trail or surf illustration, paired tiny compass icons or a path across the pair. Exact requested joke; friendly typography and small placement.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner requests I Love Adventure / Adventure Is My Middle Name. Explore this exact pair."
+      }
     },
     {
       "id": "alibi",
-      "name": "Partners in Crime",
+      "name": "The Idea & The Alibi",
       "collection": "Love, Unfiltered",
       "type": "shirts",
       "tone": "funny",
-      "front": "CRIMINAL\nMASTERMIND",
-      "partner": "ALIBI",
+      "front": "I HAVE A GREAT IDEA.",
+      "partner": "I HAVE AN ALIBI.",
       "style": "wine",
-      "artDirection": "Bold condensed type on contrasting tees; no illustration necessary.",
+      "artDirection": "Clean, understated mystery-comic setup: small lightbulb and magnifying glass or sunglasses. Other setup options to review: 'I’M THE BAD INFLUENCE' / 'I’M THE ALIBI'; 'I MAKE THE PLANS' / 'I HAVE AN ALIBI'; original 'CRIMINAL MASTERMIND' / 'ALIBI'. Do not imply owner approved new line yet.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the alibi punchline but is uncertain about the setup. New setup is proposed, not approved."
+      }
     },
     {
       "id": "happy-renewal",
@@ -195,11 +223,16 @@ globalThis.VALEN_CATALOG = {
       "front": "HAPPY VALENVERSARY!",
       "inside": "Your subscription to me has been automatically renewed.",
       "style": "pop",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back. The owner likes the original 'Happy Anniversary!' version; offer a 'Happy Valenversary!' variant alongside it. Concept photo shows the original anniversary cover.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the automatic subscription-renewal joke; keep the original Happy Anniversary and brand-specific Happy Valenversary cover possibilities."
+      },
+      "mockup": "automatic-renewal.jpg"
     },
     {
       "id": "still-choose",
@@ -259,7 +292,11 @@ globalThis.VALEN_CATALOG = {
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the growing-old/witness joke. Develop an illustrated card."
+      }
     },
     {
       "id": "ordinary",
@@ -379,7 +416,11 @@ globalThis.VALEN_CATALOG = {
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the wedding-cost punchline. Develop an illustrated card."
+      }
     },
     {
       "id": "referee",
@@ -414,17 +455,22 @@ globalThis.VALEN_CATALOG = {
     {
       "id": "butterflies",
       "name": "Butterflies",
-      "collection": "Love, Unfiltered",
+      "collection": "Valenversary Originals",
       "type": "cards",
       "tone": "funny",
       "front": "I STILL GET\nBUTTERFLIES.",
-      "inside": "Although sometimes it’s just your driving.",
+      "inside": "Although sometimes it’s just your driving. Happy Valenversary.",
       "style": "pop",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Minimal romantic butterfly on cover with a heart-shaped dotted flight trail; interior is a one-panel comic of a panicked butterfly clinging to the passenger seat belt while its smiling butterfly partner drives. Keep 'Although sometimes it’s just your driving.' as the punchline, optional smaller Happy Valenversary signoff.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "priority",
+        "note": "Owner especially loves the butterflies/driving joke. Explore it with art-first greeting cards: sweet romantic setup, funny unexpected driving reveal. Keep the punchline."
+      },
+      "mockup": "butterflies-driving-card.png"
     },
     {
       "id": "adventures",
@@ -565,7 +611,91 @@ globalThis.VALEN_CATALOG = {
       "status": "concept",
       "provider": "Provider and specifications to be approved",
       "syncProductIds": null
+    },
+    {
+      "id": "more-than-yesterday",
+      "name": "More Than Yesterday",
+      "collection": "Valenversary Originals",
+      "type": "cards",
+      "tone": "funny",
+      "front": "I LOVE YOU MORE\nTHAN YESTERDAY.",
+      "inside": "Yesterday you were getting on my nerves. Happy Valenversary.",
+      "style": "romantic",
+      "mockup": "more-than-yesterday-card.png",
+      "artDirection": "Sweet illustrated pair of overlapping hearts on cover, inside a tiny affectionate cartoon of two heart characters on the sofa with one holding the TV remote and the other giving a side-eye. Modern minimal paper design; happy Valenversary signoff.",
+      "format": "4 × 6 in folded card with envelope (candidate)",
+      "status": "concept",
+      "provider": "Printful (candidate); compare Prodigi",
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "priority",
+        "note": "Owner specifically wants to explore this joke more."
+      }
+    },
+    {
+      "id": "rules",
+      "name": "The Rules",
+      "collection": "Love, Unfiltered",
+      "type": "shirts",
+      "tone": "funny",
+      "front": "I MAKE THE RULES.",
+      "partner": "I APPROVE THE RULES.",
+      "style": "heritage",
+      "artDirection": "Two tiny playful icon illustrations: pencil/checklist and a checkmark stamp. Confident matching lettering, not a legalistic design.",
+      "format": "Two coordinated adult unisex tees; select sizes separately",
+      "status": "concept",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the original copy; develop a clean matching shirt design."
+      }
+    },
+    {
+      "id": "found-person",
+      "name": "Never Lost",
+      "collection": "Love, Unfiltered",
+      "type": "shirts",
+      "tone": "funny",
+      "front": "I FOUND MY PERSON.",
+      "partner": "I WAS NEVER LOST.",
+      "style": "heritage",
+      "artDirection": "Two very small compass or location-pin heart symbols. Alternate partner copy 'I WAS NEVER MISSING.' Maintain simple dry humor.",
+      "format": "Two coordinated adult unisex tees; select sizes separately",
+      "status": "concept",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner suggested 'I was never lost/missing'; primary and alternate are options to review."
+      }
+    },
+    {
+      "id": "married-coffee",
+      "name": "Happily Married, Happily Caffeinated",
+      "collection": "Love, Unfiltered",
+      "type": "shirts",
+      "tone": "funny",
+      "front": "HAPPILY MARRIED.",
+      "partner": "HAPPILY MEDICATED\nBY COFFEE.",
+      "style": "heritage",
+      "artDirection": "Small interlocking wedding rings on one shirt and steaming coffee cup on the other. Minimal line art, restrained warm brown and cream palette.",
+      "format": "Two coordinated adult unisex tees; select sizes separately",
+      "status": "concept",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "ownerReview": {
+        "status": "explore",
+        "note": "Owner likes the coffee pair; retain original joke."
+      }
     }
   ],
-  "premise": "Valenversary blends Valentine's Day and a wedding anniversary: a celebration specifically for couples married on February 14."
+  "premise": "Valenversary blends Valentine's Day and a wedding anniversary: a celebration specifically for couples married on February 14.",
+  "ownerPreferences": {
+    "recorded": "2026-12-29",
+    "purpose": "Product design feedback only",
+    "siteConstraint": "Do not redesign the production storefront, its branding, layout or existing functionality. Add approved products into its existing product grid/product system only after owner approval.",
+    "style": "Cards may have expressive narrative art; favor the exact Cupid card. Shirts simpler and more wearable: modest print size, few ink colors, clean layout, witty copy plus a supportive illustration. Do not assume every buyer shares the owner's taste.",
+    "selection": "Keep the Both Days Cupid card; prioritize butterflies/driving, More Than Yesterday, Quite a Catch and The Knot; explore the other listed favorites. Two Hearts. One Date. is lower priority, not rejected."
+  }
 };
