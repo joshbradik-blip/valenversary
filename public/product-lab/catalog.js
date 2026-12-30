@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 10,
+  "version": 11,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -251,15 +251,18 @@ globalThis.VALEN_CATALOG = {
       "front": "I PLAN THE TRIP.\nI PACK THE SNACKS.",
       "partner": "I JUST SHOW UP.",
       "style": "outdoor",
-      "artDirection": "Minimal matching travel icons; a route map with a snack bag vs. a relaxed passenger with sunglasses. Alternate punchline: 'I WAS TOLD TO BE READY AT 8.' Keep wording gender-neutral; exact artwork pending review.",
+      "artDirection": "Recovered the original outdoor mountain-sunset duo: forest green planner shirt with map pin, trail and snacks; ivory passenger shirt with relaxed heart in sunglasses and hiking pack. Keep the original cheerful adventure art and the two lines of the planner joke.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner says wife makes the plans AND packs the snacks; partner just shows up. Both roles must reflect that reality; avoid unnecessary gender-specific assignment."
-      }
+        "status": "art-review",
+        "note": "Owner's spouse plans the trip AND packs the snacks; the partner just shows up. Restore the original matching pair with both tasks on the planner's shirt. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "planner-passenger-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Valenversary couples adventure shirt collection.png"
     },
     {
       "id": "fishing",
@@ -290,15 +293,18 @@ globalThis.VALEN_CATALOG = {
       "front": "I LOVE ADVENTURE.",
       "partner": "ADVENTURE IS MY\nMIDDLE NAME.",
       "style": "outdoor",
-      "artDirection": "Minimal trail or surf illustration, paired tiny compass icons or a path across the pair. Exact requested joke; friendly typography and small placement.",
+      "artDirection": "Recovered the original retro mountain-sunset artwork: coordinated rust and navy shirts, gold/cream/forest landscape and heart-centered compass. Preserve the exact prior illustration, lettering and colorways for review.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner requests I Love Adventure / Adventure Is My Middle Name. Explore this exact pair."
-      }
+        "status": "art-review",
+        "note": "Owner requested the original illustrated I Love Adventure / Adventure Is My Middle Name pair be restored. Existing artwork recovered from the saved sheet; no new design or print approval. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "adventure-middle-name-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Valenversary couples adventure shirt collection.png"
     },
     {
       "id": "alibi",
@@ -309,15 +315,18 @@ globalThis.VALEN_CATALOG = {
       "front": "I HAVE A GREAT IDEA.",
       "partner": "I HAVE AN ALIBI.",
       "style": "wine",
-      "artDirection": "Clean, understated mystery-comic setup: small lightbulb and magnifying glass or sunglasses. Other setup options to review: 'I’M THE BAD INFLUENCE' / 'I’M THE ALIBI'; 'I MAKE THE PLANS' / 'I HAVE AN ALIBI'; original 'CRIMINAL MASTERMIND' / 'ALIBI'. Do not imply owner approved new line yet.",
+      "artDirection": "Recovered the original playful heart couple: charcoal idea/lightbulb shirt and burgundy alibi shirt with the pink heart in sunglasses holding a heart-marked folder. Keep the pun and supporting illustrations.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the alibi punchline but is uncertain about the setup. New setup is proposed, not approved."
-      }
+        "status": "art-review",
+        "note": "Restore the prior illustrated concept for review; owner previously liked the alibi punchline but was unsure about the setup. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "idea-alibi-heart-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Valenversary Matching Couple Shirt Collection.png"
     },
     {
       "id": "happy-renewal",
@@ -798,34 +807,40 @@ globalThis.VALEN_CATALOG = {
       "front": "I MAKE THE RULES.",
       "partner": "I APPROVE THE RULES.",
       "style": "heritage",
-      "artDirection": "Two tiny playful icon illustrations: pencil/checklist and a checkmark stamp. Confident matching lettering, not a legalistic design.",
+      "artDirection": "Recovered the original cream and dusty pink heart-character pair: clipboard and pointing heart on the rules shirt, oversized approval stamp on the partner shirt. Retain artwork as shown.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the original copy; develop a clean matching shirt design."
-      }
+        "status": "art-review",
+        "note": "Owner requested the existing illustrated I Make the Rules / I Approve the Rules designs in place of the text-only placeholders. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "rules-heart-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Our Valenversary Couples Shirt Collection.png"
     },
     {
       "id": "found-person",
-      "name": "Never Lost",
+      "name": "I Found My Person",
       "collection": "Love, Unfiltered",
       "type": "shirts",
       "tone": "funny",
       "front": "I FOUND MY PERSON.",
-      "partner": "I WAS NEVER LOST.",
+      "partner": "I’M JUST GLAD SOMEONE\nWAS LOOKING FOR ME.",
       "style": "heritage",
-      "artDirection": "Two very small compass or location-pin heart symbols. Alternate partner copy 'I WAS NEVER MISSING.' Maintain simple dry humor.",
+      "artDirection": "Recovered the corrected heart-character artwork: female pink heart with bow and map on the cream shirt; red male heart relaxing on a bench with coffee on the sage shirt. Updated punchline reads: I’m just glad someone was looking for me.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner suggested 'I was never lost/missing'; primary and alternate are options to review."
-      }
+        "status": "art-review",
+        "note": "Use the owner's requested corrected version: female heart finds her person, male heart is glad someone was looking for him. Replaces the obsolete I Was Never Lost placeholder; original alternative remains in saved artwork. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "found-my-person-heart-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Love-themed heart mascot shirt mockup.png"
     },
     {
       "id": "married-coffee",
@@ -836,15 +851,18 @@ globalThis.VALEN_CATALOG = {
       "front": "HAPPILY MARRIED.",
       "partner": "HAPPILY MEDICATED\nBY COFFEE.",
       "style": "heritage",
-      "artDirection": "Small interlocking wedding rings on one shirt and steaming coffee cup on the other. Minimal line art, restrained warm brown and cream palette.",
+      "artDirection": "Recovered the corrected artwork: cream Happily Married tee with the heart couple beneath a wedding ring; espresso Happily Medicated by Coffee tee with a pink female heart enjoying her coffee. Preserve the requested character assignment.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the coffee pair; retain original joke."
-      }
+        "status": "art-review",
+        "note": "Restore the prior illustrated version with the female heart drinking coffee, as requested by the owner in the previous design discussion. Gallery preview cropped from the prior artwork; not print-ready."
+      },
+      "mockup": "married-caffeinated-heart-tees.jpg",
+      "mockupLayout": "wide-pair",
+      "mockupSource": "Love-themed heart mascot shirt mockup.png"
     }
   ],
   "premise": "Valenversary blends Valentine's Day and a wedding anniversary: a celebration specifically for couples married on February 14.",
@@ -868,7 +886,7 @@ globalThis.VALEN_CATALOG = {
         "valenversary-rings-arrow"
       ],
       "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
-      "allOthers": "Placeholders pending design development. No changes to live storefront, inventory or checkout.",
+      "allOthers": "Previously saved artwork restored for owner review where available; remaining concepts stay unapproved. No changes to live storefront, inventory or checkout.",
       "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived.",
       "signatureShirts": "All three individually approved on December 30, 2026; retain exact mockups and make separate store products when production files are ready."
     },
@@ -876,6 +894,6 @@ globalThis.VALEN_CATALOG = {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
     },
-    "latestArtwork": "Owner approved the three signature shirts and wants to focus on cards before launch. Eight original card concepts brought to life for review. No other shirts added; no live inventory changes."
+    "latestArtwork": "Recovered six previously illustrated matching-shirt pairs from saved artwork (playful heart and outdoor styles), including the corrected Found My Person and coffee designs. Six restored pairs plus the eight latest cards are ready for owner artwork review; nine explicitly approved designs remain unchanged. No live inventory changes."
   }
 };

@@ -55,6 +55,17 @@ Owner approved **all three** Our Valenversary signature shirts. The catalog reta
 
 Eight card concepts are newly illustrated for review: Witness, I'd Marry You Again (updated skip-the-wedding/fun-parts wording), Our Holiday, The Ordinary Days, Favorite Human, Dishwasher, Favorite Person to Annoy, and First Date Again. Include a consistent discreet brand mark on the back when preparing the final production files; neither mockup text nor card artwork is automatically approved. No Printful product records or live website inventory have been created. The owner wants to finish card selection before launch preparation.
 
+## Restored matching shirt concepts · December 30, 2026
+
+The six remaining picked placeholder shirts are now illustrated using the original saved artwork, not regenerated art. Gallery-only crops isolate each matching pair from the earlier four-shirt mockup sheets and retain the original shirt graphics and colors. Originals are retained in the owner's saved files.
+
+- Adventure Is My Middle Name and Planner & Professional Passenger: original colorful outdoor designs from **Valenversary couples adventure shirt collection.png**.
+- The Rules: original heart/clipboard and APPROVED-stamp pair from **Our Valenversary Couples Shirt Collection.png**.
+- The Idea & The Alibi: original lightbulb and sunglasses/folder heart pair from **Valenversary Matching Couple Shirt Collection.png**.
+- I Found My Person and Happily Married, Happily Caffeinated: the corrected art from **Love-themed heart mascot shirt mockup.png**. The female heart finds her person; the male heart sitting on the bench says “I’m just glad someone was looking for me.” The female heart drinks coffee on the medicated-by-coffee tee.
+
+Mark these six as artwork for review (not approved or print-ready). The more masculine vintage alternatives remain available as saved references, not active gallery previews. Keep the nine previously approved designs and eight new cards unchanged. Nothing has been added to the live storefront or Printful.
+
 ## Future integration checklist
 
 1. Approve the shortlisted concepts; check slogan and brand clearance. Finalize art direction and copy, including the trademark treatment.

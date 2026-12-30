@@ -54,6 +54,7 @@
       picture.alt = "";
       picture.loading = "lazy";
       art.classList.add("has-mockup");
+      if (item.mockupLayout === "wide-pair") art.classList.add("wide-pair");
       art.append(picture);
     } else if (item.type === "shirts") {
       const pair = el("div", "shirt-pair");

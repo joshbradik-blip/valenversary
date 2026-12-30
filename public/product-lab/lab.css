@@ -19,3 +19,6 @@
 @media(min-width:661px){.hero-copy h1{font-size:clamp(2.45rem,4.5vw,5rem)}}
 
 .variant-controls{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.variant-buttons{display:flex;flex-wrap:wrap;gap:6px}.variant-button{padding:6px 10px;border:1px solid var(--wine);background:transparent;border-radius:99px;color:var(--wine);font-size:.76rem;font-weight:650;white-space:normal;text-align:left}.variant-button[aria-pressed=true]{background:var(--wine);color:white}.variant-controls .text-link{justify-self:start;padding:2px 0}
+
+/* Recovered shirt pairs are horizontal crops of the original art sheets; keep the entire pair visible and the regular card height. */
+.art.has-mockup.wide-pair{background:#f4e7da}.art.has-mockup.wide-pair .concept-photo{object-fit:contain}
