@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "2 published and website-verified; 3 additional designs' print panels ready; remaining listings pending artwork or Printful setup",
+  "status": "3 published and website-verified; 2 additional cards' print panels uploaded to Printful awaiting template setup and publication; 26 listings pending production artwork or Printful setup",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -367,7 +367,7 @@
       "designId": "remarry",
       "productType": "folded-card",
       "mockupReference": "marry-again-fun-parts.png",
-      "stage": "print-art-ready-awaiting-printful",
+      "stage": "print-art-uploaded-awaiting-product-template",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
@@ -398,14 +398,15 @@
         "artworkVisuallyChecked": true,
         "storeProductVerified": false,
         "websiteListingVerified": false,
-        "physicalProofOrdered": false
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true
       }
     },
     {
       "designId": "butterflies",
       "productType": "folded-card",
       "mockupReference": "butterflies-driving-card.png",
-      "stage": "print-art-ready-awaiting-printful",
+      "stage": "print-art-uploaded-awaiting-product-template",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
@@ -436,17 +437,20 @@
         "artworkVisuallyChecked": true,
         "storeProductVerified": false,
         "websiteListingVerified": false,
-        "physicalProofOrdered": false
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true
       }
     },
     {
       "designId": "more-than-yesterday",
       "productType": "folded-card",
       "mockupReference": "more-than-yesterday-card.png",
-      "stage": "print-art-ready-awaiting-printful",
+      "stage": "published-live-verified",
       "retailPriceUsd": 6.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514438157,
+      "syncVariantIds": [
+        5753477746
+      ],
       "listingKey": "more-than-yesterday",
       "name": "More Than Yesterday — Valenversary Greeting Card",
       "front": "I LOVE YOU MORE\nTHAN YESTERDAY.",
@@ -472,10 +476,15 @@
       "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
       "qa": {
         "artworkVisuallyChecked": true,
-        "storeProductVerified": false,
-        "websiteListingVerified": false,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
         "physicalProofOrdered": false
-      }
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514438157"
     },
     {
       "designId": "rules",
