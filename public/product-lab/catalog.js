@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 9,
+  "version": 10,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -78,22 +78,22 @@ globalThis.VALEN_CATALOG = {
     },
     {
       "id": "valenversary-original",
-      "name": "Our Valenversary",
+      "name": "Our Valenversary — Signature Cupid",
       "collection": "Valenversary Originals",
       "type": "shirts",
       "tone": "romantic",
-      "front": "OUR VALENVERSARY",
-      "partner": "OUR VALENVERSARY",
+      "front": "OUR VALENVERSARY\nFEBRUARY 14",
+      "partner": "OUR VALENVERSARY\nFEBRUARY 14",
       "style": "romantic",
-      "artDirection": "Illustration-led, playful and wearable like the approved Quite a Catch design. Three alternative small-to-medium front graphics with handwritten Our Valenversary wording. Candidate secondary sleeve branding shown on light mockups for comparison; verify exact wordmark, dimensions, print placement, color and cost with chosen blank. Consider printed inside neck label instead or alongside a sleeve if supported.",
-      "format": "Individual unisex signature tee, coordinated dark/light colorways; optionally purchased as a matching pair.",
-      "status": "concept",
+      "artDirection": "Approved curly-haired 3D Cupid mascot with heart-marked ball and chain, smiling and flying above handwritten Our Valenversary and February 14. Preserve approved front artwork and colorways. Small conceptual sleeve brand mark as shown; confirm exact logo file, size, feasibility and cost with chosen blank and placement before final production; consider neck label if supported.",
+      "format": "Individual unisex signature tee, coordinated dark/light colorways; optionally purchased together.",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "mockup": "signature-cupid.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "Owner wants one signature Our Valenversary shirt, plus possible discreet sleeve or neck-label marking across the approved shirts. Three revised looks for selection; not approved yet. Prior heritage style set aside."
+        "status": "approved",
+        "note": "Owner approved this exact signature shirt artwork on December 30, 2026, and wants all three as separate designs for eventual launch."
       },
       "archivedVariants": [
         {
@@ -103,26 +103,64 @@ globalThis.VALEN_CATALOG = {
           "description": "First signature concept; owner considers the batch too masculine or plain."
         }
       ],
-      "variants": [
-        {
-          "id": "cupid",
-          "name": "A · Signature Cupid",
-          "mockup": "signature-cupid.png",
-          "description": "A compact version of the site's curly-haired Cupid with his heart-marked ball and chain, and a small February 14 line."
-        },
-        {
-          "id": "hearts",
-          "name": "B · Heart Couple",
-          "mockup": "signature-hearts.png",
-          "description": "The familiar red-and-pink heart characters hold a little 14 calendar."
-        },
-        {
-          "id": "arrow",
-          "name": "C · Rings & Arrow",
-          "mockup": "signature-arrow.png",
-          "description": "Playful simple rings and Cupid arrow, with handwritten wordmark and February 14."
-        }
-      ]
+      "approvedVariant": {
+        "id": "cupid",
+        "name": "Signature Cupid · Approved",
+        "mockup": "signature-cupid.png",
+        "description": "A compact version of the site's curly-haired Cupid with his heart-marked ball and chain, and a small February 14 line."
+      }
+    },
+    {
+      "id": "valenversary-heart-couple",
+      "name": "Our Valenversary — Heart Couple",
+      "collection": "Valenversary Originals",
+      "type": "shirts",
+      "tone": "romantic",
+      "front": "OUR VALENVERSARY\n14",
+      "partner": "OUR VALENVERSARY\n14",
+      "style": "romantic",
+      "artDirection": "Approved red and pink heart mascots holding a small calendar with 14, above the handwritten Our Valenversary wordmark; preserve approved print artwork and colors. Small conceptual sleeve brand mark as shown; confirm exact logo file, size, feasibility and cost with chosen blank and placement before final production; consider neck label if supported.",
+      "format": "Individual unisex signature tee, coordinated dark/light colorways; optionally purchased together.",
+      "status": "approved-design",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "mockup": "signature-hearts.png",
+      "ownerReview": {
+        "status": "approved",
+        "note": "Owner approved this exact signature shirt artwork on December 30, 2026, and wants all three as separate designs for eventual launch."
+      },
+      "approvedVariant": {
+        "id": "hearts",
+        "name": "Heart Couple · Approved",
+        "mockup": "signature-hearts.png",
+        "description": "The familiar red-and-pink heart characters hold a little 14 calendar."
+      }
+    },
+    {
+      "id": "valenversary-rings-arrow",
+      "name": "Our Valenversary — Rings & Arrow",
+      "collection": "Valenversary Originals",
+      "type": "shirts",
+      "tone": "romantic",
+      "front": "OUR VALENVERSARY\nFEBRUARY 14",
+      "partner": "OUR VALENVERSARY\nFEBRUARY 14",
+      "style": "romantic",
+      "artDirection": "Approved playful outline of intertwined rings and a heart-tipped Cupid arrow above handwritten Our Valenversary and February 14; preserve approved design and colors. Small conceptual sleeve brand mark as shown; confirm exact logo file, size, feasibility and cost with chosen blank and placement before final production; consider neck label if supported.",
+      "format": "Individual unisex signature tee, coordinated dark/light colorways; optionally purchased together.",
+      "status": "approved-design",
+      "provider": "Printful (candidate)",
+      "syncProductIds": null,
+      "mockup": "signature-arrow.png",
+      "ownerReview": {
+        "status": "approved",
+        "note": "Owner approved this exact signature shirt artwork on December 30, 2026, and wants all three as separate designs for eventual launch."
+      },
+      "approvedVariant": {
+        "id": "arrow",
+        "name": "Rings & Arrow · Approved",
+        "mockup": "signature-arrow.png",
+        "description": "Playful simple rings and Cupid arrow, with handwritten wordmark and February 14."
+      }
     },
     {
       "id": "renewal",
@@ -345,11 +383,16 @@ globalThis.VALEN_CATALOG = {
       "front": "FEBRUARY 14:\nOUR FAVORITE HOLIDAY.",
       "inside": "It’s Valentine’s Day and our wedding anniversary. So much love, one perfect date. Happy Valenversary!",
       "style": "romantic",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "The signature curly-haired 3D Cupid mascot with a February 14 calendar and wedding rings; elegant interior repeats the combined anniversary and Valentine's motif.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "our-favorite-holiday-cupid.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "level-up",
@@ -375,15 +418,16 @@ globalThis.VALEN_CATALOG = {
       "front": "THANKS FOR\nGROWING OLD WITH ME.",
       "inside": "It’s nice having a witness to my decline. Happy Valenversary!",
       "style": "wine",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "The older heart couple strolls or sits together; inside a tiny comic of one documenting the other's comical collection of reading glasses. Affectionate aging humor.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the growing-old/witness joke. Develop an illustrated card."
-      }
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "mockup": "witness-aging-hearts.png"
     },
     {
       "id": "ordinary",
@@ -394,11 +438,16 @@ globalThis.VALEN_CATALOG = {
       "front": "I LOVE OUR\nORDINARY DAYS.",
       "inside": "The coffee, the car rides, the quiet evenings. All of it. Especially you.",
       "style": "romantic",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Heart couple sharing coffee and small everyday scenes: car rides and quiet evenings. Gentle, genuine romance.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "ordinary-days-heart-couple.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "contract",
@@ -424,11 +473,16 @@ globalThis.VALEN_CATALOG = {
       "front": "IF I COULD GO BACK…",
       "inside": "I’d go on that first date with you all over again. Happy Valenversary.",
       "style": "romantic",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Nostalgic cafe table for two, then the familiar heart couple on their first date. Quiet romantic storytelling.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "first-date-again-hearts.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "plot-twist",
@@ -454,11 +508,16 @@ globalThis.VALEN_CATALOG = {
       "front": "YOU'RE MY\nFAVORITE HUMAN.",
       "inside": "The dogs made it a close race.",
       "style": "outdoor",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Whimsical pug and Yorkie illustrations with an affectionate side-eye on opening; playful dog-parent rivalry.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "favorite-human-dogs.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "dishwasher",
@@ -469,11 +528,16 @@ globalThis.VALEN_CATALOG = {
       "front": "LOVE IS PATIENT.",
       "inside": "Especially when you load the dishwasher like that.",
       "style": "pop",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Sweet heart couple outside; inside, one proudly loads an absurdly arranged dishwasher while the other gives a loving side-eye.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "love-is-patient-dishwasher.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "annoy",
@@ -484,11 +548,16 @@ globalThis.VALEN_CATALOG = {
       "front": "OF ALL THE PEOPLE\nI COULD ANNOY…",
       "inside": "I’m so glad I chose you.",
       "style": "wine",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Cheeky signature 3D Cupid sets up the joke with a heart-tipped arrow; his smile and wink carry the reveal.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "favorite-person-to-annoy-cupid.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      }
     },
     {
       "id": "remarry",
@@ -497,17 +566,18 @@ globalThis.VALEN_CATALOG = {
       "type": "cards",
       "tone": "funny",
       "front": "I'D MARRY YOU AGAIN.",
-      "inside": "Let's just skip paying for another wedding.",
+      "inside": "Let’s skip the wedding and get right to the fun parts.",
       "style": "heritage",
-      "artDirection": "Folded card with intentional cover composition and printed inside message. Use a small Our Valenversary wordmark on the back.",
+      "artDirection": "Wedding-attired heart couple on the cover; joyful dancing and celebration on the inside. Owner previously requested the 'skip the wedding/fun parts' punchline.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "concept",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "explore",
-        "note": "Owner likes the wedding-cost punchline. Develop an illustrated card."
-      }
+        "status": "art-review",
+        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "mockup": "marry-again-fun-parts.png"
     },
     {
       "id": "referee",
@@ -792,16 +862,20 @@ globalThis.VALEN_CATALOG = {
         "fishing",
         "butterflies",
         "more-than-yesterday",
-        "happy-renewal"
+        "happy-renewal",
+        "valenversary-original",
+        "valenversary-heart-couple",
+        "valenversary-rings-arrow"
       ],
       "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
       "allOthers": "Placeholders pending design development. No changes to live storefront, inventory or checkout.",
-      "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived."
+      "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived.",
+      "signatureShirts": "All three individually approved on December 30, 2026; retain exact mockups and make separate store products when production files are ready."
     },
     "signatureCharacters": {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
     },
-    "latestArtwork": "Owner confirmed favorite illustrated Quite a Catch as the benchmark: lively, witty, light, wearable. Set aside heritage batch. Three signature Our Valenversary shirt choices are for review. Suggest small branding on sleeve or inside collar after checking vendor options. Do not add more matching shirt concepts without direction; develop remaining cards next."
+    "latestArtwork": "Owner approved the three signature shirts and wants to focus on cards before launch. Eight original card concepts brought to life for review. No other shirts added; no live inventory changes."
   }
 };

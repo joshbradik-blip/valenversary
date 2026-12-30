@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains six approved designs, one signature shirt with three alternative mockups for review, and eight previously selected placeholders.
+- 43 concept records: 16 shirt designs or matching pairs, 22 folded cards and 5 personalized gifts. The default review contains nine approved designs, eight new illustrated card mockups for review, and the remaining previously selected placeholders.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -37,7 +37,7 @@ The remaining concepts are placeholders only. No production product records, inv
 
 The owner identified the existing website's **3D curly-haired Cupid** as the intended recurring mascot: cheerful expressive face, white wings and draped cloth, bow and heart-tipped arrow, black ball-and-chain with red heart. The illustrated red-and-pink heart couple from Automatic Renewal is also a recurring signature character pair.
 
-At the owner's request, the Valentine's Day? Anniversary? YES. card was revised using the 3D mascot instead of the engraved vintage cherub. The owner explicitly approved this revised artwork on December 29, 2026. The new mascot version is the sole active approved design for that card; the vintage original is archived as a reference only. The inside February 14 message is unchanged. The six approved designs still require print production preparation; no change to production has been made.
+At the owner's request, the Valentine's Day? Anniversary? YES. card was revised using the 3D mascot instead of the engraved vintage cherub. The owner explicitly approved this revised artwork on December 29, 2026. The new mascot version is the sole active approved design for that card; the vintage original is archived as a reference only. The inside February 14 message is unchanged. At that review the six approved designs still required print production preparation; no change to production has been made.
 
 ## New Valenversary Originals shirt mockups · December 30, 2026
 
@@ -45,9 +45,15 @@ Five previously text-only couple tee pairs are now illustrated: Our Valenversary
 
 ## Signature shirt and branding direction · December 30, 2026
 
-Owner prefers the approved Quite a Catch's balance of a playful illustration and readable copy over the heritage batch. Four heritage concepts and the original Our Valenversary heritage artwork are set aside (retained as references). Three new versions of one signature shirt are available: A Signature Cupid, B Heart Couple, and C Rings & Arrow. User will choose a look. Sleeve branding is shown conceptually on the light colorway. Consider a printed neck label and/or small sleeve logo for compatible shirts; use the exact wordmark and verify the garment's supported placements, size and incremental costs. No branding has been applied to approved product art yet.
+Owner prefers the approved Quite a Catch's balance of a playful illustration and readable copy over the heritage batch. Four heritage concepts and the original Our Valenversary heritage artwork are set aside (retained as references). The owner later approved all three signature styles: A Signature Cupid, B Heart Couple, and C Rings & Arrow. Each is now a separate approved design for eventual listing. Sleeve branding is shown conceptually on the light colorway. Consider a printed neck label and/or small sleeve logo for compatible shirts; use the exact wordmark and verify the garment's supported placements, size and incremental costs. No branding has been applied to approved product art yet.
 
 The existing live shop reads its catalog from the configured Printful store using `/store/products?limit=100`, excluding ignored products and fetching the sync-product details. The current product detail page selects a single sync variant; paired purchases therefore need separate shirt listings or a two-variant bundling enhancement. Publishing to the connected Printful store can expose new products to live shoppers automatically after cache refresh; use a separate test store or explicit launch gating until the artwork, variants, retail prices and checkout are validated. No direct Printful account write access has been established in this session; do not put credentials in the repository or chat. The existing Netlify server secrets are not to be disclosed. Only publish after authorization.
+
+## Signature shirt approval and next card collection · December 30, 2026
+
+Owner approved **all three** Our Valenversary signature shirts. The catalog retains the existing signature Cupid entry and creates separate approved Heart Couple and Rings & Arrow designs, each with its own exact mockup. Four previously approved greeting cards and two matching tee sets remain unchanged: nine approved designs total. Proposed sleeve/neck branding remains subject to print-placement and pricing checks.
+
+Eight card concepts are newly illustrated for review: Witness, I'd Marry You Again (updated skip-the-wedding/fun-parts wording), Our Holiday, The Ordinary Days, Favorite Human, Dishwasher, Favorite Person to Annoy, and First Date Again. Include a consistent discreet brand mark on the back when preparing the final production files; neither mockup text nor card artwork is automatically approved. No Printful product records or live website inventory have been created. The owner wants to finish card selection before launch preparation.
 
 ## Future integration checklist
 
