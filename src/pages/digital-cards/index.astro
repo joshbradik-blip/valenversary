@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { digitalCards } from '../../lib/digital-catalog';
+import { digitalCheckoutEnabled, privateHeaders } from '../../lib/digital-fulfillment';
+import { getProduct } from '../../lib/printful';
+
+const enabled = digitalCheckoutEnabled();
+if (!enabled) Object.entries(privateHeaders).forEach(([k,v])=>Astro.response.headers.set(k,v));
+const cards=await Promise.all(digitalCards.map(async card=>({ ...card, image: (await getProduct(card.physicalId).catch(()=>null))?.image||'' })));
+const initial=cards.find(c=>c.id===Astro.url.searchParams.get('card'))||cards[0];
+---
+<Base title="Digital Valenversary cards" description="Print a card at home or send a personalized Valenversary greeting by email.">
+  <div class="wrap digital-wrap">
+    <div class="section-head"><div class="titles"><p class="eyebrow">Our Valenversary</p><h1>Make it <span class="accent">personal.</span></h1></div><p class="lede">The right card for your day, even at the last minute.</p></div>
+    {!enabled && <p class="notice">Development preview. Payment and email delivery are not active yet.</p>}
+    <div class="digital-layout">
+      <div>
+        <h3>Choose your card</h3>
+        <div class="choose-cards" role="group" aria-label="Card design">
+          {cards.map(c=><button type="button" class="choice" data-card={c.id} aria-pressed={c.id===initial.id}>{c.image && <img src={c.image} alt="" loading="lazy"/>}<span>{c.title}</span></button>)}
+        </div>
+        <div class="preview">
+          <p class="eyebrow">Card preview</p>
+          <img id="card-image" src={initial.image||undefined} hidden={!initial.image} alt={initial.title+' front and inside artwork'} />
+          <p id="card-inside">{initial.inside}</p>
+          <div id="note-preview" class="note-preview">
+            <p id="to-preview"></p><p id="message-preview">Your personal note appears here.</p><p id="signature-preview">With love, your name</p>
+          </div>
+        </div>
+      </div>
+      <form id="digital-form" data-enabled={String(enabled)} data-cards={JSON.stringify(cards)}>
+        <h3>How would you like to share it?</h3>
+        <div class="formats">
+          <label class="format"><input name="format" type="radio" value="printable"/><span><strong>Print at home</strong><small>Instant PDF download. Fold, write and give.</small></span><b>$1.99</b></label>
+          <label class="format"><input name="format" type="radio" value="email" checked/><span><strong>Send by email</strong><small>Personalize and sign your card online.</small></span><b>$3.99</b></label>
+        </div>
+        <fieldset id="personalization">
+          <legend>Make it yours</legend>
+          <label class="field">Recipient's name <input name="toName" id="toName" maxlength="80" placeholder="My favorite person"/></label>
+          <label class="field">Recipient's email <input name="recipient" type="email" maxlength="254" placeholder="their@email.com" required/></label>
+          <label class="field">Your message <textarea name="message" id="message" maxlength="700" rows="5" placeholder="Here's to another year of us…" required></textarea><small><span id="char-count">0</span>/700</small></label>
+          <label class="field">Sign your card <input name="signature" id="signature" maxlength="80" placeholder="Love, your name" required/></label>
+          <label class="consent"><input name="consent" type="checkbox" required/><span>I have permission to send this personal greeting to the recipient.</span></label>
+        </fieldset>
+        <p class="total"><span>Total before any tax</span><span id="total">$3.99</span></p>
+        <button id="continue" class="btn solid" type="submit" disabled={!enabled}>{enabled?'Continue to secure checkout':'Checkout not open yet'} <span class="dot">↗</span></button>
+        <p id="checkout-error" class="error" role="status"></p>
+        <p class="fine">One-time purchase. No shipping. Payment through Stripe.</p>
+        <p><a href={'/product/'+initial.physicalId} id="physical-link">Prefer a printed card? Shop the physical version.</a></p>
+      </form>
+    </div>
+  </div>
+</Base>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#digital-form')!;
+  const cards=JSON.parse(form.dataset.cards||'[]') as {id:string;title:string;inside:string;image:string;physicalId:number}[];
+  let selected=document.querySelector<HTMLButtonElement>('.choice[aria-pressed=true]')?.dataset.card||cards[0].id;
+  const fieldset=document.querySelector<HTMLFieldSetElement>('#personalization')!;
+  const input=(name:string)=>form.elements.namedItem(name) as HTMLInputElement;
+  const text=(id:string,value:string)=>{ document.getElementById(id)!.textContent=value; };
+  function update(){
+    const c=cards.find(x=>x.id===selected)!;
+    const isEmail=(new FormData(form).get('format')==='email');
+    const img=document.querySelector<HTMLImageElement>('#card-image')!;
+    img.hidden=!c.image;
+    if(c.image) img.src=c.image;
+    img.alt=c.title+' front and inside artwork';
+    text('card-inside',c.inside);
+    document.querySelector<HTMLAnchorElement>('#physical-link')!.href='/product/'+c.physicalId;
+    fieldset.hidden=!isEmail; fieldset.disabled=!isEmail;
+    document.getElementById('note-preview')!.hidden=!isEmail;
+    text('total',isEmail?'$3.99':'$1.99');
+    text('to-preview',input('toName').value ? 'To '+input('toName').value+',' : '');
+    text('message-preview',input('message').value || 'Your personal note appears here.');
+    text('signature-preview',input('signature').value || 'With love, your name');
+    text('char-count',String(input('message').value.length));
+  }
+  document.querySelectorAll<HTMLButtonElement>('.choice').forEach(b=>b.addEventListener('click',()=>{
+    selected=b.dataset.card!;
+    document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    update();
+  }));
+  form.addEventListener('input',update);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(form.dataset.enabled!=='true') return;
+    const b=document.querySelector<HTMLButtonElement>('#continue')!;
+    b.disabled=true; text('checkout-error','');
+    try {
+      const f=new FormData(form);
+      const data=Object.fromEntries(f.entries());
+      const res=await fetch('/api/digital-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,cardId:selected,consent:f.get('consent')==='on'})});
+      const json=await res.json();
+      if(!res.ok||!json.url) throw new Error(json.error||'Could not start checkout.');
+      window.location.assign(json.url);
+    } catch(err) { text('checkout-error',err instanceof Error?err.message:'Checkout unavailable.'); b.disabled=false; }
+  });
+  update();
+</script>
+<style>
+  .digital-wrap{padding-block:3.5rem 5rem}.digital-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+  h3{font-size:1.35rem;margin-block:0 1rem}.choose-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+  .choice{border:1px solid var(--blush-line);border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;padding:12px;cursor:pointer}.choice[aria-pressed=true]{outline:2px solid var(--pink-deep);background:var(--blush-soft)}
+  .choice img{width:100%;height:135px;object-fit:contain;border-radius:8px;background:var(--blush)}.choice span{display:block;font-weight:600;margin-top:6px;line-height:1.25}
+  .preview{background:var(--blush);border-radius:var(--radius);padding:24px;text-align:center}.preview img{width:100%;height:min(400px,54vw);object-fit:contain;mix-blend-mode:multiply}.preview #card-inside{font-family:var(--serif);font-size:1.6rem;font-style:italic;line-height:1.2;color:var(--berry)}
+  .note-preview{background:#fffaf3;min-height:170px;padding:22px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;box-shadow:0 7px 20px #5e0a2c12}
+  #signature-preview{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--berry)}.formats{display:grid;gap:10px;margin:1rem 0 1.5rem}.format{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:17px;border:1px solid var(--blush-line);border-radius:14px;cursor:pointer}.format:has(input:checked){border:2px solid var(--pink-deep);padding:16px;background:var(--blush-soft)}.format small{display:block;color:var(--muted)}.format b{color:var(--berry);font-size:1.2rem}
+  input[type=radio],input[type=checkbox]{accent-color:var(--pink-deep)}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;font-size:1.2rem;margin-bottom:.9rem}.field{font-size:.95rem;font-weight:500;margin-bottom:1rem}.field input,.field textarea{font:inherit;min-width:0;width:100%;border:1px solid var(--blush-line);border-radius:12px;padding:.8rem 1rem;color:inherit;background:white}.field textarea{resize:vertical}.field small{text-align:right;color:var(--muted)}.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}.fine{color:var(--muted);font-size:.9rem}.total{font-size:1.3rem}.error{min-height:0}.notice{margin-bottom:2rem}.btn:focus-visible,.choice:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+  [hidden]{display:none!important}@media(max-width:800px){.digital-layout{grid-template-columns:1fr}.choice img{height:110px}.digital-wrap{padding-block:2rem 3rem}}
+</style>

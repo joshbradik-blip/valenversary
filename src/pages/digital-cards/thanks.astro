@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readDigitalOrder, privateHeaders } from '../../lib/digital-fulfillment';
+import { findDigitalCard } from '../../lib/digital-catalog';
+Object.entries(privateHeaders).forEach(([k,v])=>Astro.response.headers.set(k,v));
+const id=Astro.url.searchParams.get('order')||'', token=Astro.url.searchParams.get('token')||'';
+const order=await readDigitalOrder(id,token,'buyer').catch(()=>null);
+const card=order&&findDigitalCard(order.cardId);
+const query=new URLSearchParams({order:id,token,file:'printable.pdf'}).toString();
+---
+<Base title="Your digital card">
+  <div class="wrap center">
+    {!order||!card?<><h1>Card link unavailable</h1><p>Check the private link in your email or return to the digital collection.</p></>:order.state!=='paid'?<><h1>Confirming your payment</h1><p>We're waiting for the payment confirmation. Refresh this page shortly. You will also receive an email once the order is ready.</p><a class="btn solid" href={Astro.url.pathname+Astro.url.search}>Check again</a></>:order.format==='printable'?<><h1>Your card is ready!</h1><p>{card.title} — download your PDF, print at actual size, fold and sign. Save your copy within 90 days.</p><a class="btn solid" href={'/api/digital-asset?'+query}>Download PDF <span class="dot">↗</span></a></>:<><h1>Thank you!</h1><p>{order.sent?'Your personalized card has been accepted by our email provider.':'Your payment is confirmed. We are preparing your personalized card.'}</p>{!order.sent&&<a class="btn outline" href={Astro.url.pathname+Astro.url.search}>Refresh status</a>}</>}
+    <p><a href="/digital-cards">Back to cards</a></p>
+  </div>
+</Base>

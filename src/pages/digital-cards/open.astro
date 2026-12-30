@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readDigitalOrder, privateHeaders } from '../../lib/digital-fulfillment';
+import { findDigitalCard } from '../../lib/digital-catalog';
+Object.entries(privateHeaders).forEach(([k,v])=>Astro.response.headers.set(k,v));
+const id=Astro.url.searchParams.get('order')||'', token=Astro.url.searchParams.get('token')||'';
+const order=await readDigitalOrder(id,token,'recipient').catch(()=>null);
+const card=order&&findDigitalCard(order.cardId);
+const asset=(file:string)=>'/api/digital-asset?'+new URLSearchParams({order:id,token,file}).toString();
+if(!order||!card) Astro.response.status=404;
+---
+<Base title="A card for you" description="A private Valenversary greeting.">
+  <div class="wrap recipient-wrap">
+    {order&&card?<><header><p class="eyebrow">Our Valenversary</p><h1>A card for <span class="accent">you.</span></h1></header><div id="cover" class="card-view"><img src={asset('front.png')} alt={card.front}/><button class="btn solid" type="button" id="open-card">Open your card <span class="dot">♥</span></button></div><div class="card-view" id="inside" hidden><div class="spread"><div class="message"><p>{order.toName?'To '+order.toName+',':''}</p><p>{order.message}</p><p class="sign">{order.signature}</p></div><img src={asset('inside.png')} alt={card.inside}/></div><button class="btn outline" type="button" id="close-card">Back to cover</button></div><noscript><style>.card-view[hidden]{display:block}</style></noscript></>:<div class="center"><h1>Card unavailable</h1><p>This private greeting may have expired. Ask the sender to check their order.</p></div>}
+  </div>
+</Base>
+<script>
+  const cover=document.getElementById('cover'), inside=document.getElementById('inside');
+  document.getElementById('open-card')?.addEventListener('click',()=>{if(cover&&inside){cover.hidden=true;inside.hidden=false;document.getElementById('close-card')?.focus();}});
+  document.getElementById('close-card')?.addEventListener('click',()=>{if(cover&&inside){inside.hidden=true;cover.hidden=false;document.getElementById('open-card')?.focus();}});
+</script>
+<style>
+.recipient-wrap{padding-block:3rem 4rem;text-align:center}.recipient-wrap header{margin-bottom:2rem}.card-view{display:grid;justify-items:center;gap:1.5rem}.card-view[hidden]{display:none}.card-view img{max-width:min(90%,400px);height:auto;max-height:65vh;object-fit:contain;box-shadow:0 10px 30px #5e0a2c20}.spread{display:grid;grid-template-columns:1fr 1fr;max-width:800px;background:#fffaf1;box-shadow:0 10px 30px #5e0a2c20}.spread img{max-width:100%;max-height:none;box-shadow:none;align-self:center}.message{white-space:pre-wrap;overflow-wrap:anywhere;padding:clamp(20px,4vw,42px);text-align:left;align-self:center}.sign{font-family:var(--serif);font-size:1.7rem;color:var(--berry);font-style:italic}@media(max-width:650px){.spread{grid-template-columns:1fr}.spread img{width:100%;max-width:420px}}
+</style>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import { digitalCheckoutEnabled } from '../lib/digital-fulfillment';
 import { listProducts, type ProductSummary } from '../lib/printful';
 
 let products: ProductSummary[] = [];
@@ -22,6 +23,7 @@ Astro.response.headers.set('Cache-Control', failed ? 'no-store' : 'public, max-a
       </div>
       <p class="lede">Gifts as extraordinary as the occasion.</p>
     </div>
+    {digitalCheckoutEnabled() && <div class="notice" style="margin-bottom:2rem;text-align:left;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap"><div><h3>Need a card today?</h3><p style="margin:.4rem 0">Print at home for $1.99 or send a personalized e-card for $3.99.</p></div><a class="btn solid" href="/digital-cards">Shop digital cards <span class="dot">↗</span></a></div>}
     {failed
       ? <div class="notice">We couldn't load the shop just now. Please refresh in a moment.</div>
       : products.length
