@@ -121,7 +121,7 @@ export async function fulfillDigitalCard(session: Stripe.Checkout.Session) {
     const link=site+'/digital-cards/open?order='+id+'&token='+order.recipientToken;
     const name=order.toName ? 'Hi '+order.toName+',' : 'Hello,';
     await sendMail(id,'ecard',order.recipient,'Someone sent you a Valenversary card!',name+'\n'+order.signature+' sent you a personal greeting. Open your card: '+link,
-      '<div style="font-family:Arial,sans-serif;color:#2a1118"><p>'+escapeHtml(name)+'</p><h1>You've got a Valenversary card!</h1><p>'+escapeHtml(order.signature)+' sent you a personal greeting.</p>'+cta(link,'Open your card')+'<p>Our Valenversary · A private greeting, available for 90 days.</p></div>');
+      '<div style="font-family:Arial,sans-serif;color:#2a1118"><p>'+escapeHtml(name)+'</p><h1>You’ve got a Valenversary card!</h1><p>'+escapeHtml(order.signature)+' sent you a personal greeting.</p>'+cta(link,'Open your card')+'<p>Our Valenversary · A private greeting, available for 90 days.</p></div>');
     await sendMail(id,'buyer-receipt',order.buyerEmail,'Your Valenversary e-card was sent','Your card has been accepted for delivery. Order details: '+buyer,'<p>Your card has been accepted for delivery.</p>'+cta(buyer,'View order'));
   } else {
     await sendMail(id,'printable',order.buyerEmail,'Your printable Valenversary card is ready','Download your card: '+buyer,'<p>Your printable card is ready. Save it within 90 days.</p>'+cta(buyer,'Download your card'));
