@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 11,
+  "version": 12,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -54,7 +54,13 @@ globalThis.VALEN_CATALOG = {
           "mockup": "both-days-card.jpg",
           "description": "Previously approved vintage engraved Cupid design, unchanged and available for comparison."
         }
-      ]
+      ],
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "the-knot",
@@ -74,6 +80,12 @@ globalThis.VALEN_CATALOG = {
       "ownerReview": {
         "status": "approved",
         "note": "Approved the existing illustrated black-and-cream shirt pair for the store. Preserve its artwork and copy as shown; alternate simpler styles are optional later, not replacements."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -108,6 +120,12 @@ globalThis.VALEN_CATALOG = {
         "name": "Signature Cupid · Approved",
         "mockup": "signature-cupid.png",
         "description": "A compact version of the site's curly-haired Cupid with his heart-marked ball and chain, and a small February 14 line."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -134,6 +152,12 @@ globalThis.VALEN_CATALOG = {
         "name": "Heart Couple · Approved",
         "mockup": "signature-hearts.png",
         "description": "The familiar red-and-pink heart characters hold a little 14 calendar."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -160,6 +184,12 @@ globalThis.VALEN_CATALOG = {
         "name": "Rings & Arrow · Approved",
         "mockup": "signature-arrow.png",
         "description": "Playful simple rings and Cupid arrow, with handwritten wordmark and February 14."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -253,16 +283,22 @@ globalThis.VALEN_CATALOG = {
       "style": "outdoor",
       "artDirection": "Recovered the original outdoor mountain-sunset duo: forest green planner shirt with map pin, trail and snacks; ivory passenger shirt with relaxed heart in sunglasses and hiking pack. Keep the original cheerful adventure art and the two lines of the planner joke.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Owner's spouse plans the trip AND packs the snacks; the partner just shows up. Restore the original matching pair with both tasks on the planner's shirt. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Owner's spouse plans the trip AND packs the snacks; the partner just shows up. Restore the original matching pair with both tasks on the planner's shirt. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "planner-passenger-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Valenversary couples adventure shirt collection.png"
+      "mockupSource": "Valenversary couples adventure shirt collection.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "fishing",
@@ -282,7 +318,13 @@ globalThis.VALEN_CATALOG = {
         "status": "approved",
         "note": "Approved the existing illustrated I'm the Catch / I Have Questionable Fishing Skills matching shirt pair for the store. Preserve artwork and copy."
       },
-      "mockup": "catch-minimal-tees.png"
+      "mockup": "catch-minimal-tees.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "favorite",
@@ -295,16 +337,22 @@ globalThis.VALEN_CATALOG = {
       "style": "outdoor",
       "artDirection": "Recovered the original retro mountain-sunset artwork: coordinated rust and navy shirts, gold/cream/forest landscape and heart-centered compass. Preserve the exact prior illustration, lettering and colorways for review.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Owner requested the original illustrated I Love Adventure / Adventure Is My Middle Name pair be restored. Existing artwork recovered from the saved sheet; no new design or print approval. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Owner requested the original illustrated I Love Adventure / Adventure Is My Middle Name pair be restored. Existing artwork recovered from the saved sheet; no new design or print approval. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "adventure-middle-name-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Valenversary couples adventure shirt collection.png"
+      "mockupSource": "Valenversary couples adventure shirt collection.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "alibi",
@@ -317,16 +365,22 @@ globalThis.VALEN_CATALOG = {
       "style": "wine",
       "artDirection": "Recovered the original playful heart couple: charcoal idea/lightbulb shirt and burgundy alibi shirt with the pink heart in sunglasses holding a heart-marked folder. Keep the pun and supporting illustrations.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Restore the prior illustrated concept for review; owner previously liked the alibi punchline but was unsure about the setup. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Restore the prior illustrated concept for review; owner previously liked the alibi punchline but was unsure about the setup. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "idea-alibi-heart-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Valenversary Matching Couple Shirt Collection.png"
+      "mockupSource": "Valenversary Matching Couple Shirt Collection.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "happy-renewal",
@@ -340,7 +394,7 @@ globalThis.VALEN_CATALOG = {
       "artDirection": "Approved C — Playful Hearts: cream stock, hand-lettered red type, two hand-drawn heart characters hugging on the cover inside a renewal arrow motif; inside one heart presses a heart-shaped renewal button while the other smiles. Preserve the approved artwork and copy. Develop separate print-ready files to supplier specifications without redesign.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "approved-design",
-      "provider": "Printful (candidate); compare Prodigi",
+      "provider": "Printful (template saved; not published)",
       "syncProductIds": null,
       "ownerReview": {
         "status": "approved",
@@ -366,6 +420,37 @@ globalThis.VALEN_CATALOG = {
         "name": "C · Playful illustrated",
         "mockup": "renewal-cupid.png",
         "description": "Hand-drawn heart characters and a playful renewal illustration."
+      },
+      "production": {
+        "stage": "template-saved",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null,
+        "templateId": 113044368,
+        "templateUrl": "https://www.printful.com/dashboard/product-templates/113044368",
+        "baseCostUsd": 2.55,
+        "size": "4 x 6 in folded vertical",
+        "printQuality": "Printful designer verified 300 DPI for all four placements",
+        "printFiles": {
+          "front": {
+            "name": "Automatic Renewal - Front.png",
+            "libraryId": "libfile_be65c021abc081918cdf65c9bcbb5bd6"
+          },
+          "insideLeft": {
+            "name": "Automatic Renewal - Inside Left.png",
+            "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+          },
+          "insideRight": {
+            "name": "Automatic Renewal - Inside Right.png",
+            "libraryId": "libfile_58da343dc5888191ba0f504b61b849c2"
+          },
+          "back": {
+            "name": "Automatic Renewal - Back.png",
+            "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+          }
+        },
+        "proof": "Digital placement checked; physical sample not ordered. Production artwork recreated from approved reference, not pixel-identical; Printful adds a production QR code on back.",
+        "retailPriceUsd": null
       }
     },
     {
@@ -394,13 +479,19 @@ globalThis.VALEN_CATALOG = {
       "style": "romantic",
       "artDirection": "The signature curly-haired 3D Cupid mascot with a February 14 calendar and wedding rings; elegant interior repeats the combined anniversary and Valentine's motif.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "our-favorite-holiday-cupid.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -429,14 +520,20 @@ globalThis.VALEN_CATALOG = {
       "style": "wine",
       "artDirection": "The older heart couple strolls or sits together; inside a tiny comic of one documenting the other's comical collection of reading glasses. Affectionate aging humor.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
       },
-      "mockup": "witness-aging-hearts.png"
+      "mockup": "witness-aging-hearts.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "ordinary",
@@ -449,13 +546,19 @@ globalThis.VALEN_CATALOG = {
       "style": "romantic",
       "artDirection": "Heart couple sharing coffee and small everyday scenes: car rides and quiet evenings. Gentle, genuine romance.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "ordinary-days-heart-couple.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -484,13 +587,19 @@ globalThis.VALEN_CATALOG = {
       "style": "romantic",
       "artDirection": "Nostalgic cafe table for two, then the familiar heart couple on their first date. Quiet romantic storytelling.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "first-date-again-hearts.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -519,13 +628,19 @@ globalThis.VALEN_CATALOG = {
       "style": "outdoor",
       "artDirection": "Whimsical pug and Yorkie illustrations with an affectionate side-eye on opening; playful dog-parent rivalry.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "favorite-human-dogs.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -539,13 +654,19 @@ globalThis.VALEN_CATALOG = {
       "style": "pop",
       "artDirection": "Sweet heart couple outside; inside, one proudly loads an absurdly arranged dishwasher while the other gives a loving side-eye.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "love-is-patient-dishwasher.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -559,13 +680,19 @@ globalThis.VALEN_CATALOG = {
       "style": "wine",
       "artDirection": "Cheeky signature 3D Cupid sets up the joke with a heart-tipped arrow; his smile and wink carry the reveal.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "mockup": "favorite-person-to-annoy-cupid.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -579,14 +706,20 @@ globalThis.VALEN_CATALOG = {
       "style": "heritage",
       "artDirection": "Wedding-attired heart couple on the cover; joyful dancing and celebration on the inside. Owner previously requested the 'skip the wedding/fun parts' punchline.",
       "format": "4 × 6 in folded card with envelope (candidate)",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: New illustrated greeting-card mockup for owner review; not approved, priced, or print-ready."
       },
-      "mockup": "marry-again-fun-parts.png"
+      "mockup": "marry-again-fun-parts.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "referee",
@@ -636,7 +769,13 @@ globalThis.VALEN_CATALOG = {
         "status": "approved",
         "note": "Approved the existing illustrated butterfly/driving card for the store. Preserve the front and inside artwork and wording."
       },
-      "mockup": "butterflies-driving-card.png"
+      "mockup": "butterflies-driving-card.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "adventures",
@@ -796,6 +935,12 @@ globalThis.VALEN_CATALOG = {
       "ownerReview": {
         "status": "approved",
         "note": "Approved the existing illustrated hearts-on-a-couch greeting card for the store. Preserve the front and inside artwork and wording."
+      },
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
       }
     },
     {
@@ -809,16 +954,22 @@ globalThis.VALEN_CATALOG = {
       "style": "heritage",
       "artDirection": "Recovered the original cream and dusty pink heart-character pair: clipboard and pointing heart on the rules shirt, oversized approval stamp on the partner shirt. Retain artwork as shown.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Owner requested the existing illustrated I Make the Rules / I Approve the Rules designs in place of the text-only placeholders. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Owner requested the existing illustrated I Make the Rules / I Approve the Rules designs in place of the text-only placeholders. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "rules-heart-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Our Valenversary Couples Shirt Collection.png"
+      "mockupSource": "Our Valenversary Couples Shirt Collection.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "found-person",
@@ -831,16 +982,22 @@ globalThis.VALEN_CATALOG = {
       "style": "heritage",
       "artDirection": "Recovered the corrected heart-character artwork: female pink heart with bow and map on the cream shirt; red male heart relaxing on a bench with coffee on the sage shirt. Updated punchline reads: I’m just glad someone was looking for me.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Use the owner's requested corrected version: female heart finds her person, male heart is glad someone was looking for him. Replaces the obsolete I Was Never Lost placeholder; original alternative remains in saved artwork. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Use the owner's requested corrected version: female heart finds her person, male heart is glad someone was looking for him. Replaces the obsolete I Was Never Lost placeholder; original alternative remains in saved artwork. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "found-my-person-heart-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Love-themed heart mascot shirt mockup.png"
+      "mockupSource": "Love-themed heart mascot shirt mockup.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     },
     {
       "id": "married-coffee",
@@ -853,40 +1010,60 @@ globalThis.VALEN_CATALOG = {
       "style": "heritage",
       "artDirection": "Recovered the corrected artwork: cream Happily Married tee with the heart couple beneath a wedding ring; espresso Happily Medicated by Coffee tee with a pink female heart enjoying her coffee. Preserve the requested character assignment.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
-      "status": "concept",
+      "status": "approved-design",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
       "ownerReview": {
-        "status": "art-review",
-        "note": "Restore the prior illustrated version with the female heart drinking coffee, as requested by the owner in the previous design discussion. Gallery preview cropped from the prior artwork; not print-ready."
+        "status": "approved",
+        "note": "Owner approved the illustrated collection on December 30, 2026. Previous art review: Restore the prior illustrated version with the female heart drinking coffee, as requested by the owner in the previous design discussion. Gallery preview cropped from the prior artwork; not print-ready."
       },
       "mockup": "married-caffeinated-heart-tees.jpg",
       "mockupLayout": "wide-pair",
-      "mockupSource": "Love-themed heart mascot shirt mockup.png"
+      "mockupSource": "Love-themed heart mascot shirt mockup.png",
+      "production": {
+        "stage": "print-art-pending",
+        "designApproved": true,
+        "provider": "Printful",
+        "syncProductIds": null
+      }
     }
   ],
   "premise": "Valenversary blends Valentine's Day and a wedding anniversary: a celebration specifically for couples married on February 14.",
   "ownerPreferences": {
     "recorded": "2026-12-29",
-    "purpose": "Product design feedback only",
+    "purpose": "Product design and launch tracking",
     "siteConstraint": "Do not redesign the production storefront, its branding, layout or existing functionality. Add approved products into its existing product grid/product system only after owner approval.",
     "style": "Cards may have expressive narrative art; favor the exact Cupid card. Shirts simpler and more wearable: modest print size, few ink colors, clean layout, witty copy plus a supportive illustration. Do not assume every buyer shares the owner's taste.",
     "selection": "Keep the Both Days Cupid card; prioritize butterflies/driving, More Than Yesterday, Quite a Catch and The Knot; explore the other listed favorites. Two Hearts. One Date. is lower priority, not rejected.",
     "approval": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "approvedDesigns": [
         "both-days-yes",
         "the-knot",
-        "fishing",
-        "butterflies",
-        "more-than-yesterday",
-        "happy-renewal",
         "valenversary-original",
         "valenversary-heart-couple",
-        "valenversary-rings-arrow"
+        "valenversary-rings-arrow",
+        "snacks",
+        "fishing",
+        "favorite",
+        "alibi",
+        "happy-renewal",
+        "calendar",
+        "witness",
+        "ordinary",
+        "second-date",
+        "dogs",
+        "dishwasher",
+        "annoy",
+        "remarry",
+        "butterflies",
+        "more-than-yesterday",
+        "rules",
+        "found-person",
+        "married-coffee"
       ],
       "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
-      "allOthers": "Previously saved artwork restored for owner review where available; remaining concepts stay unapproved. No changes to live storefront, inventory or checkout.",
+      "allOthers": "All 23 illustrated review designs approved by owner; remaining placeholders deferred. Pilot Printful template saved, no synced products yet.",
       "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived.",
       "signatureShirts": "All three individually approved on December 30, 2026; retain exact mockups and make separate store products when production files are ready."
     },
@@ -894,6 +1071,6 @@ globalThis.VALEN_CATALOG = {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
     },
-    "latestArtwork": "Recovered six previously illustrated matching-shirt pairs from saved artwork (playful heart and outdoor styles), including the corrected Found My Person and coffee designs. Six restored pairs plus the eight latest cards are ready for owner artwork review; nine explicitly approved designs remain unchanged. No live inventory changes."
+    "latestArtwork": "Owner approved all illustrated review assets and requested transition to Printful and website synchronization. Production art pending except the first saved card template."
   }
 };

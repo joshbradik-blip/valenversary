@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 43 concept records: 16 shirt designs or matching pairs, 22 folded cards and 5 personalized gifts. The default review contains nine approved designs, eight new illustrated card mockups for review, and the remaining previously selected placeholders.
+- 43 concept records: 16 shirt designs or matching pairs, 22 folded cards and 5 personalized gifts. The default review now contains 23 owner-approved illustrated designs; see the production launch section below.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -80,3 +80,11 @@ Mark these six as artwork for review (not approved or print-ready). The more mas
 
 This branch adds a static review page and assets under `public/product-lab/` plus this document. The preview is unlinked, marked noindex/nofollow (not an authentication boundary), and never makes commerce API calls. The live shop reads directly from Printful, so **do not add concepts to the production Printful store during review**. No changes are made to checkout, webhook, shipping, sitemap, the home page, Game Night, or current inventory. Do not merge or deploy this work to production until the owner approves integration. All product provider fields are candidate directions, with sync IDs null.
 
+
+## Production launch · December 30, 2026
+
+Owner approved the illustrated review collection and asked to begin creating Printful products and syncing them with the existing website. This supersedes earlier review-only approval counts and restrictions on starting production. **23 approved designs, 31 individual planned listings** (3 signature shirts, 8 matching pairs as 16 independently sized shirts, 12 greeting cards). Deferred and unillustrated concepts are not part of launch. See [`printful-launch.json`](./printful-launch.json) for per-listing status and verified IDs.
+
+The existing US/USD Printful manual/API store was verified as **Valenversary website**, store ID `18840598`; no other store was modified. The pilot **Automatic Renewal — Happy Valenversary Greeting Card** was prepared using four separate 1245 × 1845 px (300-DPI) vertical print panels, then saved and verified as Printful template [`113044368`](https://www.printful.com/dashboard/product-templates/113044368). Printful verified 'Good / 300 DPI' for each placement; base production cost $2.55. The front and inside-right artwork was recreated from the approved reference, not pixel-identical; inside-left is blank cream and back has a discreet brand mark, plus Printful's small production QR code. No physical sample has been ordered. Original concept and archive images remain unchanged. Retail price and publishing are pending; the template is not a synced store listing yet.
+
+Current `src/lib/printful.ts` uses `/store/products?limit=100` and excludes ignored products, then looks up each product and variant's retail price, image, availability and sync variant ID. Both `/shop` and `/api/products` cache responses for up to 300 seconds. The product page supports independent single-variant sizing. After publication verify the actual new product ID, retail price, imagery, availability, cart and shipping quote; do not place a real paid order without separate authorization. Existing product page shows one product/variant image; a card interior preview may require a narrowly scoped enhancement to display an additional image without changing the visual identity. Do not merge this review branch or expose unfinished product concepts. Record only observed Printful template and sync IDs; no credentials or secret tokens in source control.
