@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains six approved designs, five new visual shirt concepts for review, and eight previously selected placeholders.
+- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains six approved designs, one signature shirt with three alternative mockups for review, and eight previously selected placeholders.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -42,6 +42,12 @@ At the owner's request, the Valentine's Day? Anniversary? YES. card was revised 
 ## New Valenversary Originals shirt mockups · December 30, 2026
 
 Five previously text-only couple tee pairs are now illustrated: Our Valenversary, Annual Renewal, Valenversary Club, I Choose You, and Still Here. The cohesive direction is restrained heritage / vintage typography, modest chest coverage, simple symbols, one- or two-color graphics, and dark/light neutral colorways. They are unapproved mockups for owner review. The six existing approved products are unchanged. Other concepts remain placeholders. The live store, checkout, and Printful inventory are unaffected.
+
+## Signature shirt and branding direction · December 30, 2026
+
+Owner prefers the approved Quite a Catch's balance of a playful illustration and readable copy over the heritage batch. Four heritage concepts and the original Our Valenversary heritage artwork are set aside (retained as references). Three new versions of one signature shirt are available: A Signature Cupid, B Heart Couple, and C Rings & Arrow. User will choose a look. Sleeve branding is shown conceptually on the light colorway. Consider a printed neck label and/or small sleeve logo for compatible shirts; use the exact wordmark and verify the garment's supported placements, size and incremental costs. No branding has been applied to approved product art yet.
+
+The existing live shop reads its catalog from the configured Printful store using `/store/products?limit=100`, excluding ignored products and fetching the sync-product details. The current product detail page selects a single sync variant; paired purchases therefore need separate shirt listings or a two-variant bundling enhancement. Publishing to the connected Printful store can expose new products to live shoppers automatically after cache refresh; use a separate test store or explicit launch gating until the artwork, variants, retail prices and checkout are validated. No direct Printful account write access has been established in this session; do not put credentials in the repository or chat. The existing Netlify server secrets are not to be disclosed. Only publish after authorization.
 
 ## Future integration checklist
 

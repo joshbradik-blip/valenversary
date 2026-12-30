@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 8,
+  "version": 9,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -82,19 +82,47 @@ globalThis.VALEN_CATALOG = {
       "collection": "Valenversary Originals",
       "type": "shirts",
       "tone": "romantic",
-      "front": "OUR\nVALENVERSARY\nFEBRUARY 14",
-      "partner": "OUR\nVALENVERSARY\nFEBRUARY 14",
+      "front": "OUR VALENVERSARY",
+      "partner": "OUR VALENVERSARY",
       "style": "romantic",
-      "artDirection": "Matching signature heritage stamp, February 14 and overlapping rings, washed dark and parchment palettes; understated shared date design. Review mockup includes February 14 as part of the printed graphic.",
-      "format": "Two coordinated adult unisex tees; select sizes separately",
+      "artDirection": "Illustration-led, playful and wearable like the approved Quite a Catch design. Three alternative small-to-medium front graphics with handwritten Our Valenversary wording. Candidate secondary sleeve branding shown on light mockups for comparison; verify exact wordmark, dimensions, print placement, color and cost with chosen blank. Consider printed inside neck label instead or alongside a sleeve if supported.",
+      "format": "Individual unisex signature tee, coordinated dark/light colorways; optionally purchased as a matching pair.",
       "status": "concept",
       "provider": "Printful (candidate)",
       "syncProductIds": null,
-      "mockup": "our-valenversary-heritage.png",
+      "mockup": "signature-cupid.png",
       "ownerReview": {
         "status": "art-review",
-        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
-      }
+        "note": "Owner wants one signature Our Valenversary shirt, plus possible discreet sleeve or neck-label marking across the approved shirts. Three revised looks for selection; not approved yet. Prior heritage style set aside."
+      },
+      "archivedVariants": [
+        {
+          "id": "heritage",
+          "name": "Heritage mountain design · Set aside",
+          "mockup": "our-valenversary-heritage.png",
+          "description": "First signature concept; owner considers the batch too masculine or plain."
+        }
+      ],
+      "variants": [
+        {
+          "id": "cupid",
+          "name": "A · Signature Cupid",
+          "mockup": "signature-cupid.png",
+          "description": "A compact version of the site's curly-haired Cupid with his heart-marked ball and chain, and a small February 14 line."
+        },
+        {
+          "id": "hearts",
+          "name": "B · Heart Couple",
+          "mockup": "signature-hearts.png",
+          "description": "The familiar red-and-pink heart characters hold a little 14 calendar."
+        },
+        {
+          "id": "arrow",
+          "name": "C · Rings & Arrow",
+          "mockup": "signature-arrow.png",
+          "description": "Playful simple rings and Cupid arrow, with handwritten wordmark and February 14."
+        }
+      ]
     },
     {
       "id": "renewal",
@@ -112,8 +140,8 @@ globalThis.VALEN_CATALOG = {
       "syncProductIds": null,
       "mockup": "annual-renewal-tees.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+        "status": "defer",
+        "note": "Owner felt this latest heritage batch was too masculine or plain; set aside rather than develop for launch. Mockup preserved for reference."
       }
     },
     {
@@ -132,8 +160,8 @@ globalThis.VALEN_CATALOG = {
       "syncProductIds": null,
       "mockup": "valenversary-club-tees.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+        "status": "defer",
+        "note": "Owner felt this latest heritage batch was too masculine or plain; set aside rather than develop for launch. Mockup preserved for reference."
       }
     },
     {
@@ -152,8 +180,8 @@ globalThis.VALEN_CATALOG = {
       "syncProductIds": null,
       "mockup": "i-choose-you-tees.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+        "status": "defer",
+        "note": "Owner felt this latest heritage batch was too masculine or plain; set aside rather than develop for launch. Mockup preserved for reference."
       }
     },
     {
@@ -172,8 +200,8 @@ globalThis.VALEN_CATALOG = {
       "syncProductIds": null,
       "mockup": "still-here-tees.png",
       "ownerReview": {
-        "status": "art-review",
-        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+        "status": "defer",
+        "note": "Owner felt this latest heritage batch was too masculine or plain; set aside rather than develop for launch. Mockup preserved for reference."
       }
     },
     {
@@ -774,6 +802,6 @@ globalThis.VALEN_CATALOG = {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
     },
-    "latestArtwork": "Five previously text-only Valenversary Originals pairs developed as new heritage-inspired, neutral, wearable mockups for review. Existing six approved designs remain unchanged."
+    "latestArtwork": "Owner confirmed favorite illustrated Quite a Catch as the benchmark: lively, witty, light, wearable. Set aside heritage batch. Three signature Our Valenversary shirt choices are for review. Suggest small branding on sleeve or inside collar after checking vendor options. Do not add more matching shirt concepts without direction; develop remaining cards next."
   }
 };
