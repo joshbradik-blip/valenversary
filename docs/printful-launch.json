@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "pilot-published-and-live-verified; remaining-30-print-art-pending",
+  "status": "2 verified published; remaining listings pending print artwork or fulfillment setup",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -17,14 +17,43 @@
       "designId": "both-days-yes",
       "productType": "folded-card",
       "mockupReference": "both-days-mascot.png",
-      "stage": "print-art-pending",
+      "stage": "published-live-verified",
       "retailPriceUsd": 6.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514395774,
+      "syncVariantIds": [
+        5753101524
+      ],
       "listingKey": "both-days-yes",
       "name": "Valentine's Day? Anniversary? Yes. — Valenversary Greeting Card",
       "front": "VALENTINE'S DAY?\nANNIVERSARY?\nYES.",
-      "inside": "Happy Valenversary. February 14 belongs to us."
+      "inside": "Happy Valenversary. February 14 belongs to us.",
+      "baseCostUsd": 2.55,
+      "printFiles": {
+        "front": {
+          "name": "Both Days Yes - Front.png",
+          "libraryId": "libfile_d4bfd62186fc8191a544dd7fe41bfff1"
+        },
+        "insideRight": {
+          "name": "Both Days Yes - Inside Right.png",
+          "libraryId": "libfile_a27047c72db48191b40929541acb362b"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "liveUrl": "https://ourvalenversary.com/product/514395774",
+      "qa": {
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "the-knot",
@@ -451,5 +480,13 @@
       "role": "B",
       "printCopy": "HAPPILY MEDICATED\nBY COFFEE."
     }
-  ]
+  ],
+  "digitalCardPricing": {
+    "printableUsd": 1.99,
+    "personalizedEmailUsd": 3.99,
+    "payment": "Stripe",
+    "fulfillment": "Direct website; never Printful",
+    "ownerApproved": true,
+    "stage": "development"
+  }
 }

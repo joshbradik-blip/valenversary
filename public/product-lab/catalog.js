@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 13,
+  "version": 14,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -35,7 +35,9 @@ globalThis.VALEN_CATALOG = {
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "approved-design",
       "provider": "Printful (candidate); compare Prodigi",
-      "syncProductIds": null,
+      "syncProductIds": [
+        514395774
+      ],
       "mockup": "both-days-mascot.png",
       "ownerReview": {
         "status": "approved",
@@ -56,10 +58,39 @@ globalThis.VALEN_CATALOG = {
         }
       ],
       "production": {
-        "stage": "print-art-pending",
+        "stage": "published-live-verified",
         "designApproved": true,
         "provider": "Printful",
-        "syncProductIds": null
+        "syncProductIds": [
+          514395774
+        ],
+        "syncVariantIds": [
+          5753101524
+        ],
+        "liveUrl": "https://ourvalenversary.com/product/514395774",
+        "retailPriceUsd": 6.95,
+        "baseCostUsd": 2.55,
+        "size": "4 x 6 in folded vertical",
+        "printQuality": "Printful designer verified 300 DPI for four placements",
+        "printFiles": {
+          "front": {
+            "name": "Both Days Yes - Front.png",
+            "libraryId": "libfile_d4bfd62186fc8191a544dd7fe41bfff1"
+          },
+          "insideRight": {
+            "name": "Both Days Yes - Inside Right.png",
+            "libraryId": "libfile_a27047c72db48191b40929541acb362b"
+          },
+          "insideLeft": {
+            "name": "Automatic Renewal - Inside Left.png",
+            "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+          },
+          "back": {
+            "name": "Automatic Renewal - Back.png",
+            "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+          }
+        },
+        "proof": "Digitally verified; physical proof not ordered. Artwork recreated from approved reference."
       }
     },
     {
