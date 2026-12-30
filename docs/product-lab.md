@@ -7,7 +7,7 @@ This isolated development collection is centered on **Valenversary Originals**, 
 - Branch: `products/collection-lab` (based on `main`)
 - Preview: `/product-lab/` on a separate Netlify branch deploy or deploy preview, if configured.
 - Standalone preview: check out this branch and run `python3 -m http.server 8080 --directory public`, then open `http://localhost:8080/product-lab/`. It requires no packages, API keys, or accounts.
-- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains the owner's 14 picks: six approved designs and eight placeholders.
+- 41 concept records: 14 matching shirt pairs, 22 folded cards and 5 personalized gifts; 25 explicitly branded Valenversary Originals. The default review contains six approved designs, five new visual shirt concepts for review, and eight previously selected placeholders.
 - Pick any collection/type/tone, open the card to read its interior, and use hearts to shortlist. Favorites stay on that browser; download the shortlist JSON to share the selected concepts.
 
 ## Creative approach
@@ -38,6 +38,10 @@ The remaining concepts are placeholders only. No production product records, inv
 The owner identified the existing website's **3D curly-haired Cupid** as the intended recurring mascot: cheerful expressive face, white wings and draped cloth, bow and heart-tipped arrow, black ball-and-chain with red heart. The illustrated red-and-pink heart couple from Automatic Renewal is also a recurring signature character pair.
 
 At the owner's request, the Valentine's Day? Anniversary? YES. card was revised using the 3D mascot instead of the engraved vintage cherub. The owner explicitly approved this revised artwork on December 29, 2026. The new mascot version is the sole active approved design for that card; the vintage original is archived as a reference only. The inside February 14 message is unchanged. The six approved designs still require print production preparation; no change to production has been made.
+
+## New Valenversary Originals shirt mockups · December 30, 2026
+
+Five previously text-only couple tee pairs are now illustrated: Our Valenversary, Annual Renewal, Valenversary Club, I Choose You, and Still Here. The cohesive direction is restrained heritage / vintage typography, modest chest coverage, simple symbols, one- or two-color graphics, and dark/light neutral colorways. They are unapproved mockups for owner review. The six existing approved products are unchanged. Other concepts remain placeholders. The live store, checkout, and Printful inventory are unaffected.
 
 ## Future integration checklist
 

@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 7,
+  "version": 8,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -82,14 +82,19 @@ globalThis.VALEN_CATALOG = {
       "collection": "Valenversary Originals",
       "type": "shirts",
       "tone": "romantic",
-      "front": "OUR\nVALENVERSARY",
-      "partner": "OUR\nVALENVERSARY",
+      "front": "OUR\nVALENVERSARY\nFEBRUARY 14",
+      "partner": "OUR\nVALENVERSARY\nFEBRUARY 14",
       "style": "romantic",
-      "artDirection": "A shared February 14 wedding-date design: interlocked rings drawn as a heart and a Cupid arrow, with an optional wedding year. Keep the word Valenversary legible and recognizable.",
+      "artDirection": "Matching signature heritage stamp, February 14 and overlapping rings, washed dark and parchment palettes; understated shared date design. Review mockup includes February 14 as part of the printed graphic.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "our-valenversary-heritage.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+      }
     },
     {
       "id": "renewal",
@@ -100,11 +105,16 @@ globalThis.VALEN_CATALOG = {
       "front": "VALENVERSARY\nMEMBERSHIP\nRENEWED",
       "partner": "VALENVERSARY\nMEMBERSHIP\nNO REFUNDS",
       "style": "heritage",
-      "artDirection": "Retro membership-club typography. The same optional year on both shirts.",
+      "artDirection": "Retro membership approval/receipt-inspired badge; bold one-color typography, refresh arrow and no-refunds stamp/ticket visual, neutral dark and light tees.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "annual-renewal-tees.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+      }
     },
     {
       "id": "anniversary-club",
@@ -115,11 +125,16 @@ globalThis.VALEN_CATALOG = {
       "front": "THE VALENVERSARY\nCLUB",
       "partner": "LIFETIME\nMEMBER",
       "style": "wine",
-      "artDirection": "Club-style typographic crest, optional 'EST. [year]' on both.",
+      "artDirection": "Understated collegiate club crest, overlapping rings and restrained laurels; dark forest green and cream, high-contrast one-color print.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "valenversary-club-tees.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+      }
     },
     {
       "id": "chosen",
@@ -130,11 +145,16 @@ globalThis.VALEN_CATALOG = {
       "front": "I CHOSE YOU",
       "partner": "I'D CHOOSE\nYOU AGAIN",
       "style": "romantic",
-      "artDirection": "Soft script-inspired lettering and subtle shared date, no gender-specific assignment.",
+      "artDirection": "Relaxed, quietly romantic travel-patch line art with two paths converging and continuing together; warm-neutral ink, legible typography.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "i-choose-you-tees.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+      }
     },
     {
       "id": "still-here",
@@ -145,11 +165,16 @@ globalThis.VALEN_CATALOG = {
       "front": "HAPPY\nVALENVERSARY!",
       "partner": "STILL HERE.\nSTILL YOURS.",
       "style": "pop",
-      "artDirection": "Playful, punchy blush and berry pairing; optional years together.",
+      "artDirection": "A subtle maritime-inspired design: overlapping wedding rings and a small anchor with rope; restrained colors and vintage lettering.",
       "format": "Two coordinated adult unisex tees; select sizes separately",
       "status": "concept",
       "provider": "Printful (candidate)",
-      "syncProductIds": null
+      "syncProductIds": null,
+      "mockup": "still-here-tees.png",
+      "ownerReview": {
+        "status": "art-review",
+        "note": "New illustrated shirt pair ready for owner feedback. Artwork, colors and copy are conceptual, not yet approved or print-ready."
+      }
     },
     {
       "id": "snacks",
@@ -748,6 +773,7 @@ globalThis.VALEN_CATALOG = {
     "signatureCharacters": {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
-    }
+    },
+    "latestArtwork": "Five previously text-only Valenversary Originals pairs developed as new heritage-inspired, neutral, wearable mockups for review. Existing six approved designs remain unchanged."
   }
 };

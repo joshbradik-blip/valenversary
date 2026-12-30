@@ -14,8 +14,8 @@
   const toneFilter = document.getElementById("tone");
   const reviewFilter = document.getElementById("review-filter");
   const statusOf = item => item.ownerReview?.status || "unreviewed";
-  const rank = {approved:0,"style-review":1,keep:2,priority:3,explore:4,unreviewed:5,defer:6};
-  const reviewLabels = {approved:"Approved design","style-review":"Choose a style",keep:"Keep concept",priority:"Priority",explore:"Placeholder",defer:"Lower priority",unreviewed:"Placeholder"};
+  const rank = {approved:0,"art-review":1,"style-review":1,keep:2,priority:3,explore:4,unreviewed:5,defer:6};
+  const reviewLabels = {approved:"Approved design","art-review":"Artwork for review","style-review":"Choose a style",keep:"Keep concept",priority:"Priority",explore:"Placeholder",defer:"Lower priority",unreviewed:"Placeholder"};
   const shortlist = document.getElementById("shortlist");
   const exportButton = document.getElementById("export");
   const openCards = new Set();
@@ -171,7 +171,7 @@
       (state.type === "all" || item.type === state.type) &&
       (state.collection === "all" || item.collection === state.collection) &&
       (state.tone === "all" || item.tone === state.tone) &&
-      (state.review === "all" || (state.review === "picks" ? ["approved","style-review","keep","priority","explore"].includes(statusOf(item)) : state.review === statusOf(item))));
+      (state.review === "all" || (state.review === "picks" ? ["approved","art-review","style-review","keep","priority","explore"].includes(statusOf(item)) : state.review === statusOf(item))));
     const ranked = result.sort((a,b) => rank[statusOf(a)] - rank[statusOf(b)] || Number(Boolean(b.mockup)) - Number(Boolean(a.mockup)) || Number(b.collection === "Valenversary Originals") - Number(a.collection === "Valenversary Originals"));
     document.getElementById("result-count").textContent = ranked.length + (ranked.length === 1 ? " concept" : " concepts") + (state.onlySaved ? " shortlisted" : "");
     catalog.replaceChildren(...ranked.map(renderCard));
