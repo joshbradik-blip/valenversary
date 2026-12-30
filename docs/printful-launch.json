@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "2 verified published; remaining listings pending print artwork or fulfillment setup",
+  "status": "2 published and website-verified; 3 additional designs' print panels ready; remaining listings pending artwork or Printful setup",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -367,40 +367,115 @@
       "designId": "remarry",
       "productType": "folded-card",
       "mockupReference": "marry-again-fun-parts.png",
-      "stage": "print-art-pending",
+      "stage": "print-art-ready-awaiting-printful",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "remarry",
       "name": "I'd Marry You Again — Valenversary Greeting Card",
       "front": "I'D MARRY YOU AGAIN.",
-      "inside": "Let’s skip the wedding and get right to the fun parts."
+      "inside": "Let’s skip the wedding and get right to the fun parts.",
+      "printFiles": {
+        "front": {
+          "name": "Id Marry You Again - Front.png",
+          "libraryId": "libfile_70755757c6f0819186195b64e6fd48c5"
+        },
+        "insideRight": {
+          "name": "Id Marry You Again - Inside Right.png",
+          "libraryId": "libfile_efd68fee99d48191b795fb857c6194e5"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "storeProductVerified": false,
+        "websiteListingVerified": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "butterflies",
       "productType": "folded-card",
       "mockupReference": "butterflies-driving-card.png",
-      "stage": "print-art-pending",
+      "stage": "print-art-ready-awaiting-printful",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "butterflies",
       "name": "Butterflies — Valenversary Greeting Card",
       "front": "I STILL GET\nBUTTERFLIES.",
-      "inside": "Although sometimes it’s just your driving. Happy Valenversary."
+      "inside": "Although sometimes it’s just your driving. Happy Valenversary.",
+      "printFiles": {
+        "front": {
+          "name": "Butterflies - Front.png",
+          "libraryId": "libfile_131df980ec448191a649d15e9ed70573"
+        },
+        "insideRight": {
+          "name": "Butterflies - Inside Right.png",
+          "libraryId": "libfile_aaa6482e80e48191b69315edc454c9b8"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "storeProductVerified": false,
+        "websiteListingVerified": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "more-than-yesterday",
       "productType": "folded-card",
       "mockupReference": "more-than-yesterday-card.png",
-      "stage": "print-art-pending",
+      "stage": "print-art-ready-awaiting-printful",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "more-than-yesterday",
       "name": "More Than Yesterday — Valenversary Greeting Card",
       "front": "I LOVE YOU MORE\nTHAN YESTERDAY.",
-      "inside": "Yesterday you were getting on my nerves. Happy Valenversary."
+      "inside": "Yesterday you were getting on my nerves. Happy Valenversary.",
+      "printFiles": {
+        "front": {
+          "name": "More Than Yesterday - Front.png",
+          "libraryId": "libfile_065e4aebf5488191a397614e64d88b7e"
+        },
+        "insideRight": {
+          "name": "More Than Yesterday - Inside Right.png",
+          "libraryId": "libfile_bff5a81c21308191bf01b92e407493f2"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "storeProductVerified": false,
+        "websiteListingVerified": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "rules",
