@@ -1,5 +1,5 @@
 globalThis.VALEN_CATALOG = {
-  "version": 12,
+  "version": 13,
   "brand": "Our Valenversary",
   "items": [
     {
@@ -394,8 +394,10 @@ globalThis.VALEN_CATALOG = {
       "artDirection": "Approved C — Playful Hearts: cream stock, hand-lettered red type, two hand-drawn heart characters hugging on the cover inside a renewal arrow motif; inside one heart presses a heart-shaped renewal button while the other smiles. Preserve the approved artwork and copy. Develop separate print-ready files to supplier specifications without redesign.",
       "format": "4 × 6 in folded card with envelope (candidate)",
       "status": "approved-design",
-      "provider": "Printful (template saved; not published)",
-      "syncProductIds": null,
+      "provider": "Printful (published, live website verified)",
+      "syncProductIds": [
+        514375940
+      ],
       "ownerReview": {
         "status": "approved",
         "note": "Owner chose C — Playful Hearts as the clear winner. Preserve exactly the cream card, red and pink hand-drawn hearts, renewal arrows, heart-shaped renewal button, and the approved cover and inside copy for the future store listing."
@@ -422,10 +424,12 @@ globalThis.VALEN_CATALOG = {
         "description": "Hand-drawn heart characters and a playful renewal illustration."
       },
       "production": {
-        "stage": "template-saved",
+        "stage": "published-live-verified",
         "designApproved": true,
         "provider": "Printful",
-        "syncProductIds": null,
+        "syncProductIds": [
+          514375940
+        ],
         "templateId": 113044368,
         "templateUrl": "https://www.printful.com/dashboard/product-templates/113044368",
         "baseCostUsd": 2.55,
@@ -450,7 +454,11 @@ globalThis.VALEN_CATALOG = {
           }
         },
         "proof": "Digital placement checked; physical sample not ordered. Production artwork recreated from approved reference, not pixel-identical; Printful adds a production QR code on back.",
-        "retailPriceUsd": null
+        "retailPriceUsd": 6.95,
+        "syncVariantIds": [
+          5752962554
+        ],
+        "liveUrl": "https://ourvalenversary.com/product/514375940"
       }
     },
     {
@@ -1063,7 +1071,7 @@ globalThis.VALEN_CATALOG = {
         "married-coffee"
       ],
       "renewal": "Approved C — Playful Hearts, exact mockup art; A and B archived, not active.",
-      "allOthers": "All 23 illustrated review designs approved by owner; remaining placeholders deferred. Pilot Printful template saved, no synced products yet.",
+      "allOthers": "All 23 illustrated designs approved, with starting prices $6.95 cards and $24.95 individual shirts; remaining mockups deferred. First card published and live verified; 30 planned listings await production art.",
       "cupidRevision": "Curly-haired 3D signature mascot card approved; vintage original archived.",
       "signatureShirts": "All three individually approved on December 30, 2026; retain exact mockups and make separate store products when production files are ready."
     },
@@ -1071,6 +1079,6 @@ globalThis.VALEN_CATALOG = {
       "cupid": "The site's playful 3D curly-haired mascot; preserve his recognizable face, white feather wings, white one-shoulder cloth, bow with heart-tipped arrow, and distinctive black ball and chain marked with a red heart.",
       "hearts": "Recurring playful hand-drawn red and pink heart couple as shown in the approved Automatic Renewal and More Than Yesterday cards."
     },
-    "latestArtwork": "Owner approved all illustrated review assets and requested transition to Printful and website synchronization. Production art pending except the first saved card template."
+    "latestArtwork": "First card published and live synced on December 30, 2026. Storefront and cart checked, actual shipping quote verified."
   }
 };
