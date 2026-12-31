@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-31",
-  "ownerApprovedDesignCount": 23,
-  "plannedIndividualListingCount": 31,
+  "ownerApprovedDesignCount": 24,
+  "plannedIndividualListingCount": 33,
   "store": {
     "name": "Valenversary website",
     "id": 18840598,
@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "All 31 approved physical listings published and verified visible on the live shop (12 cards, 19 shirts). Final five tee detail pages show $24.95 and eight selectable XS–4XL sizes. Paid order and physical proof not performed.",
+  "status": "All 33 approved physical listings published and verified visible on the live shop (12 cards, 21 shirts), plus nine existing physical products and three Amazon affiliate gift picks. Both My Everything tees show $24.95 and selectable XS–4XL sizes. Paid order and physical proof not performed.",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -1710,6 +1710,104 @@
         "3XL",
         "4XL"
       ]
+    },
+    {
+      "designId": "my-everything",
+      "productType": "unisex-tee",
+      "listingKey": "my-everything-a",
+      "name": "My Everything — I HAVE EVERYTHING.",
+      "publishedTitle": "My Everything — I HAVE EVERYTHING.",
+      "role": "A",
+      "printCopy": "I HAVE EVERYTHING.",
+      "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514807949,
+      "sourceArtworkLibraryId": "libfile_054f45d39de88191be6b1f78ec321dd3",
+      "printFiles": {
+        "front": {
+          "name": "my-everything-a.png",
+          "sourceArtworkLibraryId": "libfile_054f45d39de88191be6b1f78ec321dd3",
+          "printfulFileId": 1164650746
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514807949",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "ownerProductionArtworkApproved": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
+    },
+    {
+      "designId": "my-everything",
+      "productType": "unisex-tee",
+      "listingKey": "my-everything-b",
+      "name": "My Everything — I’M EVERYTHING.",
+      "publishedTitle": "My Everything — I’M EVERYTHING.",
+      "role": "B",
+      "printCopy": "I’M EVERYTHING.",
+      "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514808446,
+      "sourceArtworkLibraryId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
+      "printFiles": {
+        "front": {
+          "name": "my-everything-b.png",
+          "sourceArtworkLibraryId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
+          "printfulFileId": 1164650751
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514808446",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "ownerProductionArtworkApproved": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
     }
   ],
   "digitalCardPricing": {
@@ -1720,28 +1818,5 @@
     "ownerApproved": true,
     "stage": "draft PR #16; two cards' private test assets packaged; owner must configure test-only Stripe/webhook, restricted Firebase assets and Resend, then verify delivery before production rollout"
   },
-  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products.",
-  "additionalPendingDesigns": {
-    "designId": "my-everything",
-    "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
-    "status": "Both print files verified 3600×3600 @ 300 DPI, applied to Bella + Canvas 3001 DTG front, visual mockups checked, two listings prepared in Valenversary website store with eight XS–4XL variants and fixed retail $24.95. Final publication paused pending explicit owner approval of production artwork.",
-    "listings": [
-      {
-        "listingKey": "my-everything-a",
-        "title": "My Everything — I HAVE EVERYTHING.",
-        "color": "Navy",
-        "printfulFileId": 1164650746,
-        "libraryFileId": "libfile_054f45d39de88191be6b1f78ec321dd3",
-        "stage": "publish-ready-awaiting-explicit-artwork-approval"
-      },
-      {
-        "listingKey": "my-everything-b",
-        "title": "My Everything — I’M EVERYTHING.",
-        "color": "Soft Cream",
-        "printfulFileId": 1164650751,
-        "libraryFileId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
-        "stage": "publish-ready-awaiting-explicit-artwork-approval"
-      }
-    ]
-  }
+  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products."
 }
