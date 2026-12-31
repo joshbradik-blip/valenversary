@@ -1720,5 +1720,28 @@
     "ownerApproved": true,
     "stage": "draft PR #16; two cards' private test assets packaged; owner must configure test-only Stripe/webhook, restricted Firebase assets and Resend, then verify delivery before production rollout"
   },
-  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products."
+  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products.",
+  "additionalPendingDesigns": {
+    "designId": "my-everything",
+    "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
+    "status": "Both print files verified 3600×3600 @ 300 DPI, applied to Bella + Canvas 3001 DTG front, visual mockups checked, two listings prepared in Valenversary website store with eight XS–4XL variants and fixed retail $24.95. Final publication paused pending explicit owner approval of production artwork.",
+    "listings": [
+      {
+        "listingKey": "my-everything-a",
+        "title": "My Everything — I HAVE EVERYTHING.",
+        "color": "Navy",
+        "printfulFileId": 1164650746,
+        "libraryFileId": "libfile_054f45d39de88191be6b1f78ec321dd3",
+        "stage": "publish-ready-awaiting-explicit-artwork-approval"
+      },
+      {
+        "listingKey": "my-everything-b",
+        "title": "My Everything — I’M EVERYTHING.",
+        "color": "Soft Cream",
+        "printfulFileId": 1164650751,
+        "libraryFileId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
+        "stage": "publish-ready-awaiting-explicit-artwork-approval"
+      }
+    ]
+  }
 }
