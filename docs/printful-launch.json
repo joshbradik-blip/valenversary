@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "26 published and website-verified (all 12 cards, 14 tees); remaining 5 shirts' artwork uploaded and file IDs verified — templates, publishing, and storefront QA remain.",
+  "status": "All 31 approved physical listings published and verified visible on the live shop (12 cards, 19 shirts). Final five tee detail pages show $24.95 and eight selectable XS–4XL sizes. Paid order and physical proof not performed.",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -1450,10 +1450,19 @@
       "designId": "rules",
       "productType": "unisex-tee",
       "mockupReference": "rules-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514762380,
+      "syncVariantIds": [
+        5755632798,
+        5755632799,
+        5755632800,
+        5755632801,
+        5755632802,
+        5755632803,
+        5755632804,
+        5755632805
+      ],
       "listingKey": "rules-b",
       "name": "The Rules — I APPROVE THE RULES.",
       "role": "B",
@@ -1469,17 +1478,44 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "The Rules — I APPROVE THE RULES.",
+      "liveUrl": "https://ourvalenversary.com/product/514762380",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
     },
     {
       "designId": "found-person",
       "productType": "unisex-tee",
       "mockupReference": "found-my-person-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514763084,
+      "syncVariantIds": [
+        5755638031,
+        5755638032,
+        5755638033,
+        5755638034,
+        5755638035,
+        5755638036,
+        5755638037,
+        5755638038
+      ],
       "listingKey": "found-person-a",
       "name": "I Found My Person — I FOUND MY PERSON.",
       "role": "A",
@@ -1495,17 +1531,44 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Found My Person — I FOUND MY PERSON",
+      "liveUrl": "https://ourvalenversary.com/product/514763084",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
     },
     {
       "designId": "found-person",
       "productType": "unisex-tee",
       "mockupReference": "found-my-person-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514763681,
+      "syncVariantIds": [
+        5755641680,
+        5755641682,
+        5755641683,
+        5755641685,
+        5755641686,
+        5755641687,
+        5755641688,
+        5755641689
+      ],
       "listingKey": "found-person-b",
       "name": "I Found My Person — I’M JUST GLAD SOMEONE WAS LOOKING FOR ME.",
       "role": "B",
@@ -1521,17 +1584,44 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Found My Person — GLAD SOMEONE WAS LOOKING FOR ME",
+      "liveUrl": "https://ourvalenversary.com/product/514763681",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
     },
     {
       "designId": "married-coffee",
       "productType": "unisex-tee",
       "mockupReference": "married-caffeinated-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514764115,
+      "syncVariantIds": [
+        5755645522,
+        5755645523,
+        5755645524,
+        5755645525,
+        5755645526,
+        5755645527,
+        5755645528,
+        5755645529
+      ],
       "listingKey": "married-coffee-a",
       "name": "Happily Married, Happily Caffeinated — HAPPILY MARRIED.",
       "role": "A",
@@ -1547,17 +1637,44 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Married & Coffee — HAPPILY MARRIED",
+      "liveUrl": "https://ourvalenversary.com/product/514764115",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
     },
     {
       "designId": "married-coffee",
       "productType": "unisex-tee",
       "mockupReference": "married-caffeinated-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514764635,
+      "syncVariantIds": [
+        5755649684,
+        5755649685,
+        5755649686,
+        5755649687,
+        5755649688,
+        5755649689,
+        5755649691,
+        5755649692
+      ],
       "listingKey": "married-coffee-b",
       "name": "Happily Married, Happily Caffeinated — HAPPILY MEDICATED BY COFFEE.",
       "role": "B",
@@ -1573,8 +1690,26 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Married & Coffee — HAPPILY MEDICATED BY COFFEE",
+      "liveUrl": "https://ourvalenversary.com/product/514764635",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
     }
   ],
   "digitalCardPricing": {
