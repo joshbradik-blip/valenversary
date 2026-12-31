@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "5 published and website-verified; 26 listings pending production artwork or Printful setup (7 cards and 19 tees)",
+  "status": "5 published and website-verified; 2 additional tees have separate transparent print artwork ready for upload; 24 listings pending production artwork or Printful setup",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -150,27 +150,57 @@
       "designId": "fishing",
       "productType": "unisex-tee",
       "mockupReference": "catch-minimal-tees.png",
-      "stage": "print-art-pending",
+      "stage": "print-art-ready-awaiting-product-template",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "fishing-a",
       "name": "Quite a Catch — I'M THE CATCH",
       "role": "A",
-      "printCopy": "I'M THE\nCATCH"
+      "printCopy": "I'M THE\nCATCH",
+      "printFiles": {
+        "front": {
+          "name": "Quite a Catch - Im the Catch.png",
+          "libraryId": "libfile_42382dc04ddc81919afe2e05fa330dde"
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent RGBA PNG at 300 dpi metadata, recreated from approved artwork as single-ink separation and upsampled; visual proof checked",
+      "ink": "warm ivory #EFDFC1 for navy/dark tees",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulQualityCheck": null,
+        "storeProductVerified": false,
+        "websiteListingVerified": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "fishing",
       "productType": "unisex-tee",
       "mockupReference": "catch-minimal-tees.png",
-      "stage": "print-art-pending",
+      "stage": "print-art-ready-awaiting-product-template",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "fishing-b",
       "name": "Quite a Catch — I HAVE QUESTIONABLE FISHING SKILLS",
       "role": "B",
-      "printCopy": "I HAVE QUESTIONABLE\nFISHING SKILLS"
+      "printCopy": "I HAVE QUESTIONABLE\nFISHING SKILLS",
+      "printFiles": {
+        "front": {
+          "name": "Quite a Catch - Questionable Fishing Skills.png",
+          "libraryId": "libfile_8c81684ee4048191bdd719931cf36e50"
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent RGBA PNG at 300 dpi metadata, recreated from approved artwork as single-ink separation and upsampled; visual proof checked",
+      "ink": "dark ink #242730 for natural/light tees",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulQualityCheck": null,
+        "storeProductVerified": false,
+        "websiteListingVerified": false,
+        "physicalProofOrdered": false
+      }
     },
     {
       "designId": "favorite",
