@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "17 published and website-verified (10 cards, 7 tees); all remaining 14 products' print artwork uploaded and file IDs verified (2 cards, 12 tees) — templates, publishing, and storefront QA remain.",
+  "status": "18 published and website-verified (11 cards, 7 tees); all remaining 13 products' print artwork uploaded and file IDs verified (1 card, 12 tees) — templates, publishing, and storefront QA remain.",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -953,10 +953,12 @@
       "designId": "dishwasher",
       "productType": "folded-card",
       "mockupReference": "love-is-patient-dishwasher.png",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 6.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514658863,
+      "syncVariantIds": [
+        5754964155
+      ],
       "listingKey": "dishwasher",
       "name": "Dishwasher — Valenversary Greeting Card",
       "front": "LOVE IS PATIENT.",
@@ -987,8 +989,16 @@
       "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514658863"
     },
     {
       "designId": "annoy",
