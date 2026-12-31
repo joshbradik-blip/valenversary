@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "3 published and website-verified; 2 additional cards' print panels uploaded to Printful awaiting template setup and publication; 26 listings pending production artwork or Printful setup",
+  "status": "5 published and website-verified; 26 listings pending production artwork or Printful setup (7 cards and 19 tees)",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -367,10 +367,12 @@
       "designId": "remarry",
       "productType": "folded-card",
       "mockupReference": "marry-again-fun-parts.png",
-      "stage": "print-art-uploaded-awaiting-product-template",
+      "stage": "published-live-verified",
       "retailPriceUsd": 6.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514542199,
+      "syncVariantIds": [
+        5754339822
+      ],
       "listingKey": "remarry",
       "name": "I'd Marry You Again — Valenversary Greeting Card",
       "front": "I'D MARRY YOU AGAIN.",
@@ -396,20 +398,27 @@
       "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
       "qa": {
         "artworkVisuallyChecked": true,
-        "storeProductVerified": false,
-        "websiteListingVerified": false,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
         "physicalProofOrdered": false,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements; generated front/inside mockups verified",
+        "cartVerified": false,
+        "paidOrderPlaced": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514542199"
     },
     {
       "designId": "butterflies",
       "productType": "folded-card",
       "mockupReference": "butterflies-driving-card.png",
-      "stage": "print-art-uploaded-awaiting-product-template",
+      "stage": "published-live-verified",
       "retailPriceUsd": 6.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514543235,
+      "syncVariantIds": [
+        5754344031
+      ],
       "listingKey": "butterflies",
       "name": "Butterflies — Valenversary Greeting Card",
       "front": "I STILL GET\nBUTTERFLIES.",
@@ -435,11 +444,16 @@
       "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
       "qa": {
         "artworkVisuallyChecked": true,
-        "storeProductVerified": false,
-        "websiteListingVerified": false,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
         "physicalProofOrdered": false,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements; generated front/inside mockups verified",
+        "cartVerified": false,
+        "paidOrderPlaced": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514543235"
     },
     {
       "designId": "more-than-yesterday",
