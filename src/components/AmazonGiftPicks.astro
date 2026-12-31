@@ -11,7 +11,7 @@ import { publishedAmazonGifts } from '../data/amazon-gifts';
       <p class="lede">More thoughtful gifts for your special day, available through Amazon.</p>
     </div>
     <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
-    <div class="grid">
+    <div class="grid affiliate-grid">
       {publishedAmazonGifts.map((gift) => (
         <article class="affiliate-card">
           {gift.imageUrl && (
@@ -32,7 +32,7 @@ import { publishedAmazonGifts } from '../data/amazon-gifts';
         </article>
       ))}
     </div>
-    <p class="affiliate-note">These gifts are purchased directly on Amazon. Check Amazon for current prices, delivery and return information.</p>
+    <p class="affiliate-note">These third-party gifts are purchased directly on Amazon. Check Amazon for current prices, delivery and return information.</p>
   </section>
 )}
 <style>
@@ -40,6 +40,7 @@ import { publishedAmazonGifts } from '../data/amazon-gifts';
   .disclosure, .affiliate-note { font-size: .88rem; color: var(--muted); }
   .disclosure { margin: 0 0 1.5rem; }
   .affiliate-note { margin-top: 1.6rem; }
+  .affiliate-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .affiliate-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--blush-line); border-radius: var(--radius); overflow: hidden; }
   .affiliate-image { width: 100%; aspect-ratio: 1; object-fit: contain; height: auto; background: var(--blush-soft); }
   .affiliate-info { display: flex; flex: 1; flex-direction: column; padding: 1.35rem; gap: .75rem; }
