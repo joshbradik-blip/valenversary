@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
+import AmazonGiftPicks from '../components/AmazonGiftPicks.astro';
 import { listProducts, type ProductSummary } from '../lib/printful';
 
 let products: ProductSummary[] = [];
@@ -27,5 +28,6 @@ Astro.response.headers.set('Cache-Control', failed ? 'no-store' : 'public, max-a
       : products.length
         ? <div class="grid">{products.map((p) => <ProductCard product={p} />)}</div>
         : <div class="notice">New keepsakes are on the way. Check back soon.</div>}
+    <AmazonGiftPicks />
   </div>
 </Base>
