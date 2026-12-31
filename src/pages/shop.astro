@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import AmazonGiftPicks from '../components/AmazonGiftPicks.astro';
+import { publishedAmazonGifts } from '../data/amazon-gifts';
 import { listProducts, type ProductSummary } from '../lib/printful';
 
 let products: ProductSummary[] = [];
@@ -23,6 +24,11 @@ Astro.response.headers.set('Cache-Control', failed ? 'no-store' : 'public, max-a
       </div>
       <p class="lede">Gifts as extraordinary as the occasion.</p>
     </div>
+    {publishedAmazonGifts.length > 0 && (
+      <div style="margin-bottom: 2rem">
+        <a class="btn outline" href="#amazon-gift-picks">Browse Amazon gift picks <span aria-hidden="true">↓</span></a>
+      </div>
+    )}
     {failed
       ? <div class="notice">We couldn't load the shop just now. Please refresh in a moment.</div>
       : products.length
