@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "ownerApprovedDesignCount": 23,
   "plannedIndividualListingCount": 31,
   "store": {
@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "7 published and website-verified (5 cards, 2 tees); 24 listings pending production artwork or Printful setup (7 cards, 17 tees)",
+  "status": "10 published and website-verified (5 cards, 5 tees); 14 tee print files prepared, 7 card art sheets generated; remaining 21 listings pending Printful setup or card panel preparation",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -59,92 +59,248 @@
       "designId": "the-knot",
       "productType": "unisex-tee",
       "mockupReference": "the-knot-illustrated.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "the-knot-a",
       "name": "The Knot — BRAVE ENOUGH TO TIE THE KNOT",
       "role": "A",
-      "printCopy": "BRAVE ENOUGH\nTO TIE\nTHE KNOT"
+      "printCopy": "BRAVE ENOUGH\nTO TIE\nTHE KNOT",
+      "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+      "preparedPrintFile": "the-knot-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "the-knot",
       "productType": "unisex-tee",
       "mockupReference": "the-knot-illustrated.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "the-knot-b",
       "name": "The Knot — THE KNOT",
       "role": "B",
-      "printCopy": "THE KNOT"
+      "printCopy": "THE KNOT",
+      "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+      "preparedPrintFile": "the-knot-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "valenversary-original",
       "productType": "unisex-tee",
       "mockupReference": "signature-cupid.png",
-      "stage": "print-art-pending",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514647081,
+      "syncVariantIds": [
+        5754886143,
+        5754886144,
+        5754886145,
+        5754886146,
+        5754886147,
+        5754886148,
+        5754886149,
+        5754886150
+      ],
       "listingKey": "valenversary-original",
       "name": "Our Valenversary — Signature Cupid",
       "printCopy": "OUR VALENVERSARY\nFEBRUARY 14",
-      "variants": "Select independently by color/size; final colors and sizes pending"
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-original.png",
+          "sourceArtworkLibraryId": "libfile_6628485bb4208191a4bc35e51a45dc4f",
+          "printfulFileId": 1163865242
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514647081",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
     },
     {
       "designId": "valenversary-heart-couple",
       "productType": "unisex-tee",
       "mockupReference": "signature-hearts.png",
-      "stage": "print-art-pending",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514647715,
+      "syncVariantIds": [
+        5754888528,
+        5754888529,
+        5754888530,
+        5754888531,
+        5754888532,
+        5754888533,
+        5754888534,
+        5754888535
+      ],
       "listingKey": "valenversary-heart-couple",
       "name": "Our Valenversary — Heart Couple",
       "printCopy": "OUR VALENVERSARY\n14",
-      "variants": "Select independently by color/size; final colors and sizes pending"
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-heart-couple.png",
+          "sourceArtworkLibraryId": "libfile_edd247de0d548191b959567e45ea4a5d",
+          "printfulFileId": 1163865263
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514647715",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
     },
     {
       "designId": "valenversary-rings-arrow",
       "productType": "unisex-tee",
       "mockupReference": "signature-arrow.png",
-      "stage": "print-art-pending",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514648909,
+      "syncVariantIds": [
+        5754894141,
+        5754894142,
+        5754894143,
+        5754894144,
+        5754894145,
+        5754894146,
+        5754894147,
+        5754894148
+      ],
       "listingKey": "valenversary-rings-arrow",
       "name": "Our Valenversary — Rings & Arrow",
       "printCopy": "OUR VALENVERSARY\nFEBRUARY 14",
-      "variants": "Select independently by color/size; final colors and sizes pending"
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-rings-arrow.png",
+          "sourceArtworkLibraryId": "libfile_c7ca2ece1b98819181c034e119ba0d11",
+          "printfulFileId": 1163865235
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514648909",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
     },
     {
       "designId": "snacks",
       "productType": "unisex-tee",
       "mockupReference": "planner-passenger-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "snacks-a",
       "name": "Planner & Professional Passenger — I PLAN THE TRIP. I PACK THE SNACKS.",
       "role": "A",
-      "printCopy": "I PLAN THE TRIP.\nI PACK THE SNACKS."
+      "printCopy": "I PLAN THE TRIP.\nI PACK THE SNACKS.",
+      "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+      "preparedPrintFile": "snacks-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "snacks",
       "productType": "unisex-tee",
       "mockupReference": "planner-passenger-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "snacks-b",
       "name": "Planner & Professional Passenger — I JUST SHOW UP.",
       "role": "B",
-      "printCopy": "I JUST SHOW UP."
+      "printCopy": "I JUST SHOW UP.",
+      "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+      "preparedPrintFile": "snacks-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "fishing",
@@ -276,53 +432,65 @@
       "designId": "favorite",
       "productType": "unisex-tee",
       "mockupReference": "adventure-middle-name-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "favorite-a",
       "name": "Adventure Is My Middle Name — I LOVE ADVENTURE.",
       "role": "A",
-      "printCopy": "I LOVE ADVENTURE."
+      "printCopy": "I LOVE ADVENTURE.",
+      "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+      "preparedPrintFile": "favorite-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "favorite",
       "productType": "unisex-tee",
       "mockupReference": "adventure-middle-name-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "favorite-b",
       "name": "Adventure Is My Middle Name — ADVENTURE IS MY MIDDLE NAME.",
       "role": "B",
-      "printCopy": "ADVENTURE IS MY\nMIDDLE NAME."
+      "printCopy": "ADVENTURE IS MY\nMIDDLE NAME.",
+      "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+      "preparedPrintFile": "favorite-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "alibi",
       "productType": "unisex-tee",
       "mockupReference": "idea-alibi-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "alibi-a",
       "name": "The Idea & The Alibi — I HAVE A GREAT IDEA.",
       "role": "A",
-      "printCopy": "I HAVE A GREAT IDEA."
+      "printCopy": "I HAVE A GREAT IDEA.",
+      "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+      "preparedPrintFile": "alibi-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "alibi",
       "productType": "unisex-tee",
       "mockupReference": "idea-alibi-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "alibi-b",
       "name": "The Idea & The Alibi — I HAVE AN ALIBI.",
       "role": "B",
-      "printCopy": "I HAVE AN ALIBI."
+      "printCopy": "I HAVE AN ALIBI.",
+      "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+      "preparedPrintFile": "alibi-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "happy-renewal",
@@ -376,92 +544,99 @@
       "designId": "calendar",
       "productType": "folded-card",
       "mockupReference": "our-favorite-holiday-cupid.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "calendar",
       "name": "Our Holiday — Valenversary Greeting Card",
       "front": "FEBRUARY 14:\nOUR FAVORITE HOLIDAY.",
-      "inside": "It’s Valentine’s Day and our wedding anniversary. So much love, one perfect date. Happy Valenversary!"
+      "inside": "It’s Valentine’s Day and our wedding anniversary. So much love, one perfect date. Happy Valenversary!",
+      "sourceArtworkLibraryId": "libfile_584c3f31524081919034f5029dbd4322"
     },
     {
       "designId": "witness",
       "productType": "folded-card",
       "mockupReference": "witness-aging-hearts.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "witness",
       "name": "Witness — Valenversary Greeting Card",
       "front": "THANKS FOR\nGROWING OLD WITH ME.",
-      "inside": "It’s nice having a witness to my decline. Happy Valenversary!"
+      "inside": "It’s nice having a witness to my decline. Happy Valenversary!",
+      "sourceArtworkLibraryId": "libfile_e6d5f368b9c08191a0e3f7d767c16ab6"
     },
     {
       "designId": "ordinary",
       "productType": "folded-card",
       "mockupReference": "ordinary-days-heart-couple.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "ordinary",
       "name": "The Ordinary Days — Valenversary Greeting Card",
       "front": "I LOVE OUR\nORDINARY DAYS.",
-      "inside": "The coffee, the car rides, the quiet evenings. All of it. Especially you."
+      "inside": "The coffee, the car rides, the quiet evenings. All of it. Especially you.",
+      "sourceArtworkLibraryId": "libfile_1a976d706b5081919398012fab44aac6"
     },
     {
       "designId": "second-date",
       "productType": "folded-card",
       "mockupReference": "first-date-again-hearts.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "second-date",
       "name": "First Date Again — Valenversary Greeting Card",
       "front": "IF I COULD GO BACK…",
-      "inside": "I’d go on that first date with you all over again. Happy Valenversary."
+      "inside": "I’d go on that first date with you all over again. Happy Valenversary.",
+      "sourceArtworkLibraryId": "libfile_0f63b2cb493c8191948c536c66452989"
     },
     {
       "designId": "dogs",
       "productType": "folded-card",
       "mockupReference": "favorite-human-dogs.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "dogs",
       "name": "Favorite Human — Valenversary Greeting Card",
       "front": "YOU'RE MY\nFAVORITE HUMAN.",
-      "inside": "The dogs made it a close race."
+      "inside": "The dogs made it a close race.",
+      "sourceArtworkLibraryId": "libfile_1f3dd738302881919f55ed02675a3eed"
     },
     {
       "designId": "dishwasher",
       "productType": "folded-card",
       "mockupReference": "love-is-patient-dishwasher.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "dishwasher",
       "name": "Dishwasher — Valenversary Greeting Card",
       "front": "LOVE IS PATIENT.",
-      "inside": "Especially when you load the dishwasher like that."
+      "inside": "Especially when you load the dishwasher like that.",
+      "sourceArtworkLibraryId": "libfile_39a36722389c8191868e513cf9877b78"
     },
     {
       "designId": "annoy",
       "productType": "folded-card",
       "mockupReference": "favorite-person-to-annoy-cupid.png",
-      "stage": "print-art-pending",
+      "stage": "source-art-generated-panel-prep-pending",
       "retailPriceUsd": 6.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "annoy",
       "name": "Favorite Person to Annoy — Valenversary Greeting Card",
       "front": "OF ALL THE PEOPLE\nI COULD ANNOY…",
-      "inside": "I’m so glad I chose you."
+      "inside": "I’m so glad I chose you.",
+      "sourceArtworkLibraryId": "libfile_56ec47680580819194ccb7b6ebe626cf"
     },
     {
       "designId": "remarry",
@@ -604,79 +779,97 @@
       "designId": "rules",
       "productType": "unisex-tee",
       "mockupReference": "rules-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "rules-a",
       "name": "The Rules — I MAKE THE RULES.",
       "role": "A",
-      "printCopy": "I MAKE THE RULES."
+      "printCopy": "I MAKE THE RULES.",
+      "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+      "preparedPrintFile": "rules-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "rules",
       "productType": "unisex-tee",
       "mockupReference": "rules-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "rules-b",
       "name": "The Rules — I APPROVE THE RULES.",
       "role": "B",
-      "printCopy": "I APPROVE THE RULES."
+      "printCopy": "I APPROVE THE RULES.",
+      "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+      "preparedPrintFile": "rules-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "found-person",
       "productType": "unisex-tee",
       "mockupReference": "found-my-person-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "found-person-a",
       "name": "I Found My Person — I FOUND MY PERSON.",
       "role": "A",
-      "printCopy": "I FOUND MY PERSON."
+      "printCopy": "I FOUND MY PERSON.",
+      "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+      "preparedPrintFile": "found-person-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "found-person",
       "productType": "unisex-tee",
       "mockupReference": "found-my-person-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "found-person-b",
       "name": "I Found My Person — I’M JUST GLAD SOMEONE WAS LOOKING FOR ME.",
       "role": "B",
-      "printCopy": "I’M JUST GLAD SOMEONE\nWAS LOOKING FOR ME."
+      "printCopy": "I’M JUST GLAD SOMEONE\nWAS LOOKING FOR ME.",
+      "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+      "preparedPrintFile": "found-person-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "married-coffee",
       "productType": "unisex-tee",
       "mockupReference": "married-caffeinated-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "married-coffee-a",
       "name": "Happily Married, Happily Caffeinated — HAPPILY MARRIED.",
       "role": "A",
-      "printCopy": "HAPPILY MARRIED."
+      "printCopy": "HAPPILY MARRIED.",
+      "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+      "preparedPrintFile": "married-coffee-a.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     },
     {
       "designId": "married-coffee",
       "productType": "unisex-tee",
       "mockupReference": "married-caffeinated-heart-tees.jpg",
-      "stage": "print-art-pending",
+      "stage": "print-art-prepared",
       "retailPriceUsd": 24.95,
       "syncProductId": null,
       "syncVariantIds": null,
       "listingKey": "married-coffee-b",
       "name": "Happily Married, Happily Caffeinated — HAPPILY MEDICATED BY COFFEE.",
       "role": "B",
-      "printCopy": "HAPPILY MEDICATED\nBY COFFEE."
+      "printCopy": "HAPPILY MEDICATED\nBY COFFEE.",
+      "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+      "preparedPrintFile": "married-coffee-b.png",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed"
     }
   ],
   "digitalCardPricing": {
@@ -686,5 +879,6 @@
     "fulfillment": "Direct website; never Printful",
     "ownerApproved": true,
     "stage": "draft PR #16; two cards' private test assets packaged; owner must configure test-only Stripe/webhook, restricted Firebase assets and Resend, then verify delivery before production rollout"
-  }
+  },
+  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products."
 }
