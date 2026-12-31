@@ -3,6 +3,7 @@ import type Stripe from 'stripe';
 import { requireEnv } from '../../lib/env';
 import { createOrder } from '../../lib/printful';
 import { stripe } from '../../lib/stripe';
+import { fulfillDigitalCard } from '../../lib/digital-fulfillment';
 
 export const prerender = false;
 
@@ -17,10 +18,18 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response('Invalid signature', { status: 400 });
   }
 
-  if (event.type !== 'checkout.session.completed') return new Response('ignored', { status: 200 });
+  if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return new Response('ignored', { status: 200 });
 
   const session = event.data.object as Stripe.Checkout.Session;
   if (session.payment_status !== 'paid') return new Response('not paid', { status: 200 });
+
+  // Explicitly route digital purchases away from Printful before any shipping lookup.
+  if (session.metadata?.fulfillment === 'digital-card-v1') {
+    try { await fulfillDigitalCard(session); return new Response('ok', { status: 200 }); }
+    catch { console.error('Digital card fulfillment requires review'); return new Response('digital fulfillment failed', { status: 500 }); }
+  }
+  if (session.metadata?.fulfillment) return new Response('unknown fulfillment', { status: 400 });
+  if (event.type !== 'checkout.session.completed') return new Response('ignored', { status: 200 });
 
   try {
     const full = await stripe().checkout.sessions.retrieve(session.id, {
