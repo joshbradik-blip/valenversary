@@ -1,0 +1,50 @@
+---
+import { publishedAmazonGifts } from '../data/amazon-gifts';
+---
+{publishedAmazonGifts.length > 0 && (
+  <section id="amazon-gift-picks" aria-labelledby="amazon-gift-heading" class="amazon-section">
+    <div class="section-head">
+      <div class="titles">
+        <p class="eyebrow">Curated gift ideas</p>
+        <h2 id="amazon-gift-heading">Our <span class="accent">Gift Picks</span></h2>
+      </div>
+      <p class="lede">More thoughtful gifts for your special day, available through Amazon.</p>
+    </div>
+    <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    <div class="grid">
+      {publishedAmazonGifts.map((gift) => (
+        <article class="affiliate-card">
+          {gift.imageUrl && (
+            <img class="affiliate-image" src={gift.imageUrl} alt={gift.imageAlt || gift.title}
+              loading="lazy" width="400" height="400" />
+          )}
+          <div class="affiliate-info">
+            <h3>{gift.title}</h3>
+            {gift.description && <p>{gift.description}</p>}
+            <div class="affiliate-action">
+              <a href={gift.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer"
+                class="btn outline" aria-label={`View ${gift.title} on Amazon (opens in a new tab, paid link)`}>
+                View on Amazon <span aria-hidden="true">↗</span>
+              </a>
+              <small>Paid link · We may earn a commission.</small>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="affiliate-note">These gifts are purchased directly on Amazon. Check Amazon for current prices, delivery and return information.</p>
+  </section>
+)}
+<style>
+  .amazon-section { margin-top: 4.5rem; padding-top: 3rem; border-top: 1px solid var(--blush-line); scroll-margin-top: 2rem; }
+  .disclosure, .affiliate-note { font-size: .88rem; color: var(--muted); }
+  .disclosure { margin: 0 0 1.5rem; }
+  .affiliate-note { margin-top: 1.6rem; }
+  .affiliate-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--blush-line); border-radius: var(--radius); overflow: hidden; }
+  .affiliate-image { width: 100%; aspect-ratio: 1; object-fit: contain; height: auto; background: var(--blush-soft); }
+  .affiliate-info { display: flex; flex: 1; flex-direction: column; padding: 1.35rem; gap: .75rem; }
+  .affiliate-info h3 { font-size: 1.05rem; line-height: 1.25; }
+  .affiliate-info p { color: var(--muted); font-size: .9rem; margin: 0; }
+  .affiliate-action { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: .4rem; }
+  .affiliate-action small { color: var(--muted); font-size: .75rem; line-height: 1.4; }
+</style>
