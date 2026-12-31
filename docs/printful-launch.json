@@ -9,7 +9,7 @@
     "currency": "USD",
     "type": "manual/API"
   },
-  "status": "23 published and website-verified (all 12 cards, 11 tees); remaining 8 shirts' artwork uploaded and file IDs verified — templates, publishing, and storefront QA remain.",
+  "status": "24 published and website-verified (all 12 cards, 12 tees); remaining 7 shirts' artwork uploaded and file IDs verified — templates, publishing, and storefront QA remain.",
   "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
   "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
   "listings": [
@@ -730,10 +730,19 @@
       "designId": "alibi",
       "productType": "unisex-tee",
       "mockupReference": "idea-alibi-heart-tees.jpg",
-      "stage": "print-art-uploaded",
+      "stage": "published-live-verified",
       "retailPriceUsd": 24.95,
-      "syncProductId": null,
-      "syncVariantIds": null,
+      "syncProductId": 514662340,
+      "syncVariantIds": [
+        5754986191,
+        5754986192,
+        5754986193,
+        5754986194,
+        5754986195,
+        5754986196,
+        5754986197,
+        5754986198
+      ],
       "listingKey": "alibi-a",
       "name": "The Idea & The Alibi — I HAVE A GREAT IDEA.",
       "role": "A",
@@ -749,8 +758,33 @@
       },
       "qa": {
         "artworkVisuallyChecked": true,
-        "printfulFileUploadVerified": true
-      }
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Dark Grey Heather",
+      "colorNotes": "Substituted Dark Grey Heather for Dark Grey to retain XS–4XL; solid Dark Grey only offered XS–2XL.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514662340"
     },
     {
       "designId": "alibi",
