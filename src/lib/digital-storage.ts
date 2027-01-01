@@ -57,9 +57,3 @@ export async function claimDigitalEmail(mode:DigitalMode,id:string){
   const {first}=await call<{first:string|null}>(mode,{action:'claim',id});return first===null?null:Date.parse(first);
 }
 export async function markDigitalSent(mode:DigitalMode,id:string){await call(mode,{action:'sent',id});}
-// Sandbox staging only; this is never exported through the customer checkout.
-export async function stageTestDigitalAsset(cardId:string,filename:string,file:File){
-  const form=new FormData();form.set('cardId',cardId);form.set('filename',filename);form.set('file',file);
-  const res=await request('test',form);if(!res.ok)throw new Error('Private asset staging rejected: '+res.status);return res.json();
-}
-export async function testDigitalStoragePing(){return call<{ok:boolean;privateBucket:boolean}>('test',{action:'ping'});}
