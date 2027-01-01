@@ -9,10 +9,11 @@ export const prerender = false;
 const headers = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff'};
 const page=(body:string,status=200)=>new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stripe sandbox QA</title></head><body><main><h1>Stripe sandbox QA only</h1>'+body+'</main></body></html>',{status,headers});
 const allow=(request:Request)=>new URL(request.url).origin===DIGITAL_TEST_ORIGIN && !!env('DIGITAL_CARDS_STRIPE_QA_TOKEN');
-export const GET:APIRoute=({request})=>allow(request)?page('<p>No physical or digital orders will be created. Only sandbox Checkout Sessions are tested.</p><form method="post"><label>QA authorization <input name="token" type="password" required autocomplete="off"></label><button>Create both sandbox test sessions</button></form>'):new Response('Not found',{status:404});
+export const GET:APIRoute=({request})=>allow(request)?page('<p>No physical or digital orders will be created. Only sandbox Checkout Sessions are tested.</p><form id="qa"><label>QA authorization <input name="token" type="password" required autocomplete="off"></label><button>Create both sandbox test sessions</button></form><div id="result"></div><script>document.querySelector("#qa").addEventListener("submit",async(e)=>{e.preventDefault();const f=e.currentTarget;const token=f.elements.token.value;f.elements.token.value="";const r=await fetch(location.pathname,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});const d=new DOMParser().parseFromString(await r.text(),"text/html");document.querySelector("#result").replaceChildren(...d.body.childNodes);});</script>'):new Response('Not found',{status:404});
 export const POST:APIRoute=async({request})=>{
   if(!allow(request) || request.headers.get('origin')!==DIGITAL_TEST_ORIGIN) return new Response('Not found',{status:404});
-  const provided=(await request.formData()).get('token');
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return page('<p>Invalid request format.</p>',415);
+  const provided=(await request.json()).token;
   const expected=env('DIGITAL_CARDS_STRIPE_QA_TOKEN')!;
   if(typeof provided!=='string' || Buffer.byteLength(provided)!==Buffer.byteLength(expected) || !timingSafeEqual(Buffer.from(provided),Buffer.from(expected)))return page('<p>Not authorized.</p>',403);
   const key=env('DIGITAL_CARDS_TEST_STRIPE_KEY');
