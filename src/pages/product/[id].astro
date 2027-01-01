@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CardArtworkGallery from '../../components/CardArtworkGallery.astro';
+import { getCardArtwork } from '../../data/card-artwork';
 import { getProduct, formatPrice } from '../../lib/printful';
 
 const { id } = Astro.params;
@@ -11,17 +13,20 @@ try {
 } catch {
   return new Response(null, { status: 404 });
 }
+const artwork = getCardArtwork(product.id);
 const variants = product.variants.filter((v) => v.available);
 const data = {
   productId: product.id,
   name: product.name,
-  variants: variants.map((v) => ({ id: v.id, name: v.name, priceCents: v.priceCents, image: v.image || product.image })),
+  variants: variants.map((v) => ({ id: v.id, name: v.name, priceCents: v.priceCents, image: artwork?.front || v.image || product.image })),
 };
 Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300');
 ---
 <Base title={product.name}>
   <div class="wrap pdp">
-    <div class="pdp-img"><img id="pdp-image" src={variants[0]?.image || product.image} alt={product.name} width="800" height="800" /></div>
+    {artwork
+      ? <CardArtworkGallery artwork={artwork} name={product.name} mockup={variants[0]?.image || product.image} />
+      : <div class="pdp-img"><img id="pdp-image" src={variants[0]?.image || product.image} alt={product.name} width="800" height="800" /></div>}
     <div>
       <p class="eyebrow">Valenversary</p>
       <h1>{product.name}</h1>
@@ -42,7 +47,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300');
   <script>
     import { addToCart, money } from '../../scripts/cart';
     const node = document.getElementById('product-data');
-    if (node) {
+    if (node && document.getElementById('variant')) {
       const data = JSON.parse(node.textContent!);
       const select = document.getElementById('variant') as HTMLSelectElement;
       const price = document.getElementById('pdp-price')!;
@@ -51,7 +56,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300');
       select.addEventListener('change', () => {
         const v = current();
         price.textContent = money(v.priceCents);
-        if (v.image) image.src = v.image;
+        if (v.image && image) image.src = v.image;
       });
       document.getElementById('add')!.addEventListener('click', () => {
         const v = current();
