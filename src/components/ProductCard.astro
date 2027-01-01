@@ -1,10 +1,12 @@
 ---
 import { formatPrice, type ProductSummary } from '../lib/printful';
+import { getCardArtwork } from '../data/card-artwork';
 const { product } = Astro.props as { product: ProductSummary };
+const artwork = getCardArtwork(product.id);
 ---
 <a class="card" href={`/product/${product.id}`}>
-  <div class="card-art">
-    {product.image && <img src={product.image} alt={product.name} loading="lazy" width="400" height="500" />}
+  <div class:list={["card-art", { "greeting-card-art": !!artwork }]}>
+    {artwork ? <img src={artwork.front} alt={product.name + " — front cover"} loading="lazy" width="600" height="889" /> : product.image && <img src={product.image} alt={product.name} loading="lazy" width="400" height="500" />}
     <span class="card-heart" aria-hidden="true">♡</span>
   </div>
   <div class="card-meta">
@@ -15,3 +17,7 @@ const { product } = Astro.props as { product: ProductSummary };
     <span class="card-plus" aria-hidden="true">+</span>
   </div>
 </a>
+
+<style>
+  .card .greeting-card-art img { mix-blend-mode: normal; }
+</style>
