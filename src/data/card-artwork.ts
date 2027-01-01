@@ -15,14 +15,22 @@ const slugs: Readonly<Record<number, string>> = {
   514659209: 'favorite-person-to-annoy',
 };
 
+// Optional candid photo for cards with a verified lifestyle preview.
+const lifestyleSlugs: ReadonlySet<string> = new Set(['automatic-renewal', 'dishwasher']);
+
 export interface CardArtwork {
   front: string;
   inside: string;
+  lifestyle?: string;
 }
 
 export function getCardArtwork(productId: number): CardArtwork | undefined {
   const slug = slugs[productId];
   if (!slug) return undefined;
   const base = '/images/card-previews/' + slug;
-  return { front: base + '-front.webp', inside: base + '-inside.webp' };
+  return {
+    front: base + '-front.webp',
+    inside: base + '-inside.webp',
+    ...(lifestyleSlugs.has(slug) ? { lifestyle: '/images/card-lifestyle/' + slug + '.webp' } : {}),
+  };
 }
