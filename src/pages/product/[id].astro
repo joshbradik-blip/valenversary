@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CardArtworkGallery from '../../components/CardArtworkGallery.astro';
+import ShirtLifestyleGallery from '../../components/ShirtLifestyleGallery.astro';
+import { getShirtLifestyle } from '../../data/shirt-lifestyle';
 import { getCardArtwork } from '../../data/card-artwork';
 import { getProduct, formatPrice } from '../../lib/printful';
 
@@ -14,6 +16,7 @@ try {
   return new Response(null, { status: 404 });
 }
 const artwork = getCardArtwork(product.id);
+const lifestyle = getShirtLifestyle(product.id);
 const variants = product.variants.filter((v) => v.available);
 const data = {
   productId: product.id,
@@ -26,6 +29,8 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300');
   <div class="wrap pdp">
     {artwork
       ? <CardArtworkGallery artwork={artwork} name={product.name} mockup={variants[0]?.image || product.image} />
+      : lifestyle
+      ? <ShirtLifestyleGallery lifestyle={lifestyle} name={product.name} mockup={variants[0]?.image || product.image} />
       : <div class="pdp-img"><img id="pdp-image" src={variants[0]?.image || product.image} alt={product.name} width="800" height="800" /></div>}
     <div>
       <p class="eyebrow">Valenversary</p>
@@ -57,6 +62,8 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300');
         const v = current();
         price.textContent = money(v.priceCents);
         if (v.image && image) image.src = v.image;
+        const productView = document.getElementById('shirt-view-product') as HTMLInputElement | null;
+        if (productView) productView.checked = true;
       });
       document.getElementById('add')!.addEventListener('click', () => {
         const v = current();
