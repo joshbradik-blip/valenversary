@@ -1,0 +1,58 @@
+---
+import { formatPrice, type ProductSummary } from '../lib/printful';
+import { getShirtLifestyle } from '../data/shirt-lifestyle';
+import { getCardArtwork } from '../data/card-artwork';
+import ProductCard from './ProductCard.astro';
+
+interface Props { products: ProductSummary[] }
+const { products } = Astro.props;
+const selections = [
+  { title: 'My Everything', ids: [514808446, 514807949], shirt: true },
+  { title: 'Married & Coffee', ids: [514764635, 514764115], shirt: true },
+  { title: 'Automatic Renewal', ids: [514375940], shirt: false },
+  { title: 'Dishwasher', ids: [514658863], shirt: false },
+];
+const byId = new Map(products.map(p => [p.id, p]));
+const features = selections.flatMap(s => {
+  const items = s.ids.map(id => byId.get(id)).filter((p): p is ProductSummary => !!p);
+  if (!items.length) return [];
+  const image = s.shirt ? getShirtLifestyle(items[0].id) : getCardArtwork(items[0].id)?.lifestyle;
+  return image ? [{ ...s, items, image }] : [];
+});
+const shortName = (p: ProductSummary) => p.name.split(' — ').slice(1).join(' — ') || p.name;
+---
+{features.length ? <>
+  <div class="grid featured-couples">
+    {features.map((feature) => (
+      <article class="card feature-card">
+        <a class="card-art couple-photo" href={`/product/${feature.items[0].id}`} aria-label={`Explore ${feature.title}`}>
+          <img src={feature.image} alt={feature.title + (feature.shirt ? ' — couple wearing matching shirts' : ' — couple sharing a greeting card')} loading="lazy" width={feature.shirt ? 864 : 1000} height={feature.shirt ? 1184 : 1000} />
+          <span class="card-heart" aria-hidden="true">♡</span>
+        </a>
+        <div class="card-meta feature-meta">
+          <div>
+            <h3><a class="feature-title" href={`/product/${feature.items[0].id}`}>{feature.title}</a></h3>
+            {feature.shirt ? <ul class="matching-links">
+              {feature.items.map(p => <li><a href={`/product/${p.id}`}>{shortName(p)} <span>{p.priceFromCents === null ? '' : ' · From ' + formatPrice(p.priceFromCents)}</span></a></li>)}
+            </ul> : <div class="price">{feature.items[0].priceFromCents === null ? 'Greeting card' : 'Greeting card · ' + formatPrice(feature.items[0].priceFromCents)}</div>}
+          </div>
+          <a class="card-plus feature-plus" href={`/product/${feature.items[0].id}`} aria-label={`Shop ${feature.title}`}>+</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="lifestyle-note">AI-generated lifestyle previews. Shirts sold separately; handwritten card messages are examples.</p>
+</> : <div class="grid">{products.slice(0, 4).map(p => <ProductCard product={p} />)}</div>}
+<style>
+  .feature-card .couple-photo { padding: 0; }
+  .feature-card .couple-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; mix-blend-mode: normal; }
+  .feature-title { color: inherit; text-decoration: none; }
+  .feature-title:hover, .matching-links a:hover { text-decoration: underline; }
+  .feature-meta { align-items: flex-start; }
+  .feature-meta > div { min-width: 0; }
+  .matching-links { list-style: none; padding: 0; margin: .35rem 0 0; display: grid; gap: .25rem; font-size: .86rem; line-height: 1.3; }
+  .matching-links a { color: var(--ink); text-decoration: none; }
+  .matching-links span { color: var(--muted); }
+  .feature-plus { flex-shrink: 0; text-decoration: none; }
+  .lifestyle-note { margin: 1rem 0 0; color: var(--muted); font-size: .82rem; }
+</style>

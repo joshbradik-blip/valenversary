@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
+import FeaturedCouples from '../components/FeaturedCouples.astro';
 import MomentsUpload from '../components/MomentsUpload.astro';
 import { listProducts, type ProductSummary } from '../lib/printful';
 import games from '../data/games.json';
@@ -8,7 +8,7 @@ import { listApprovedMoments, momentsEnabled, type PublicMoment } from '../lib/m
 
 let products: ProductSummary[] = [];
 try {
-  products = (await listProducts()).slice(0, 4);
+  products = await listProducts();
 } catch (err) {
   console.error('home: products unavailable', err);
 }
@@ -71,7 +71,7 @@ function countdown(now = new Date()) {
         <p class="lede">Gifts as extraordinary as the occasion.</p>
       </div>
       {products.length
-        ? <div class="grid">{products.map((p) => <ProductCard product={p} />)}</div>
+        ? <FeaturedCouples products={products} />
         : <div class="notice">New keepsakes are on the way. Check back soon.</div>}
       <a class="btn center-cta" href="/shop">View All Products <span class="dot">↗</span></a>
     </div>
