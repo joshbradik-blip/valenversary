@@ -31,6 +31,6 @@ export function getCardArtwork(productId: number): CardArtwork | undefined {
   return {
     front: base + '-front.webp',
     inside: base + '-inside.webp',
-    ...(lifestyleSlugs.has(slug) ? { lifestyle: '/images/card-lifestyle/' + slug + '.webp' } : {}),
+    ...(lifestyleSlugs.has(slug) ? { lifestyle: '/images/card-lifestyle/' + slug + '-note.webp' } : {}),
   };
 }
