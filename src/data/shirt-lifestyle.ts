@@ -1,6 +1,8 @@
 // Candid marketing previews keyed by verified Printful sync product IDs.
 // Official product and variant images remain the default and are used in the cart.
 const slugs: Readonly<Record<number, string>> = {
+  514651138: 'the-knot',
+  514651406: 'the-knot',
   514659800: 'planner-passenger',
   514660178: 'planner-passenger',
   514660704: 'adventure',
