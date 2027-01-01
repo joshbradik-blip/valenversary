@@ -4,7 +4,7 @@ import { readDigitalOrder, privateHeaders } from '../../lib/digital-fulfillment'
 import { findDigitalCard } from '../../lib/digital-catalog';
 Object.entries(privateHeaders).forEach(([k,v])=>Astro.response.headers.set(k,v));
 const id=Astro.url.searchParams.get('order')||'', token=Astro.url.searchParams.get('token')||'';
-const order=await readDigitalOrder(id,token,'buyer').catch(()=>null);
+const order=await readDigitalOrder(id,token,'buyer',Astro.url.origin).catch(()=>null);
 const card=order&&findDigitalCard(order.cardId);
 const query=new URLSearchParams({order:id,token,file:'printable.pdf'}).toString();
 ---

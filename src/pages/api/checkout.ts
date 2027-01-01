@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from '../../lib/env';
+import { DIGITAL_TEST_ORIGIN } from '../../lib/digital-payment-mode';
 import { getShippingRates, getVariant } from '../../lib/printful';
 import { stripe } from '../../lib/stripe';
 import { parseDestination, parseItems } from '../../lib/validate';
@@ -10,6 +11,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 export const POST: APIRoute = async ({ request }) => {
+  if (new URL(request.url).origin === DIGITAL_TEST_ORIGIN) return json({ error: 'Physical checkout is disabled on the digital-card sandbox.' }, 503);
   let payload: any;
   try {
     payload = await request.json();

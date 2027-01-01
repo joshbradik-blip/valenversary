@@ -4,6 +4,8 @@ import { requireEnv } from '../../lib/env';
 import { createOrder } from '../../lib/printful';
 import { stripe } from '../../lib/stripe';
 import { fulfillDigitalCard } from '../../lib/digital-fulfillment';
+import { DIGITAL_TEST_ORIGIN, digitalWebhookSecretName, canFulfillWebhook, isDigitalPaymentKey, type DigitalMode } from '../../lib/digital-payment-mode';
+import StripeClient from 'stripe';
 
 export const prerender = false;
 
@@ -11,9 +13,14 @@ export const POST: APIRoute = async ({ request }) => {
   const signature = request.headers.get('stripe-signature');
   if (!signature) return new Response('Missing signature', { status: 400 });
 
+  const mode: DigitalMode = new URL(request.url).origin===DIGITAL_TEST_ORIGIN ? 'test' : 'production';
   let event: Stripe.Event;
   try {
-    event = stripe().webhooks.constructEvent(await request.text(), signature, requireEnv('STRIPE_WEBHOOK_SECRET'));
+    // Verify sandbox signatures with their dedicated preview secret; never use a live key.
+    const key = mode === 'test' ? requireEnv('DIGITAL_CARDS_TEST_STRIPE_KEY') : undefined;
+    if (mode === 'test' && !isDigitalPaymentKey(mode,key)) throw new Error('Wrong sandbox key mode');
+    const client = mode === 'test' ? new StripeClient(key!) : stripe();
+    event = client.webhooks.constructEvent(await request.text(), signature, requireEnv(digitalWebhookSecretName(mode)));
   } catch {
     return new Response('Invalid signature', { status: 400 });
   }
@@ -21,11 +28,12 @@ export const POST: APIRoute = async ({ request }) => {
   if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return new Response('ignored', { status: 200 });
 
   const session = event.data.object as Stripe.Checkout.Session;
+  if (!canFulfillWebhook(mode,event.livemode,session.metadata?.fulfillment)) return new Response('ignored environment or fulfillment', { status: 200 });
   if (session.payment_status !== 'paid') return new Response('not paid', { status: 200 });
 
   // Explicitly route digital purchases away from Printful before any shipping lookup.
   if (session.metadata?.fulfillment === 'digital-card-v1') {
-    try { await fulfillDigitalCard(session); return new Response('ok', { status: 200 }); }
+    try { await fulfillDigitalCard(session, mode); return new Response('ok', { status: 200 }); }
     catch { console.error('Digital card fulfillment requires review'); return new Response('digital fulfillment failed', { status: 500 }); }
   }
   if (session.metadata?.fulfillment) return new Response('unknown fulfillment', { status: 400 });

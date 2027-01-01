@@ -4,7 +4,7 @@ import { digitalCards } from '../../lib/digital-catalog';
 import { digitalCheckoutEnabled, privateHeaders } from '../../lib/digital-fulfillment';
 import { getProduct } from '../../lib/printful';
 
-const enabled = digitalCheckoutEnabled();
+const enabled = digitalCheckoutEnabled(Astro.url.origin);
 if (!enabled) Object.entries(privateHeaders).forEach(([k,v])=>Astro.response.headers.set(k,v));
 const cards=await Promise.all(digitalCards.map(async card=>({ ...card, image: (await getProduct(card.physicalId).catch(()=>null))?.image||'' })));
 const initial=cards.find(c=>c.id===Astro.url.searchParams.get('card'))||cards[0];
