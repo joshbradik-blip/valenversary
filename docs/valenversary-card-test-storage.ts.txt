@@ -1,0 +1,105 @@
+import { createClient } from 'npm:@supabase/supabase-js@2.94.1';
+
+// Dedicated test environment. No route accepts a table name, bucket, SQL, URL,
+// or storage path from the caller. The only privileged client lives here.
+const TOKEN_SHA256 = '__TOKEN_HASH__';
+const TABLE = 'valenversary_digital_test_orders';
+const BUCKET = 'valenversary-digital-test';
+const TEST_EMAIL = 'delivered+valenversary-qa@resend.dev';
+const DAY = 86_400_000;
+const MAX_ASSET = 5 * 1024 * 1024;
+const CARD_IDS = ['automatic-renewal', 'both-days-yes'];
+const FILES = ['front.png', 'inside.png', 'printable.pdf'];
+const headers = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
+const json=(value,status=200)=>Response.json(value,{status,headers});
+const idOk=(x)=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
+const tokenOk=(x)=>typeof x==='string'&&/^[A-Za-z0-9_-]{43}$/.test(x);
+const sessionOk=(x)=>typeof x==='string'&&/^cs_test_[A-Za-z0-9]+$/.test(x);
+const textOk=(x,n)=>typeof x==='string'&&x.length<=n;
+const cardOk=(x)=>typeof x==='string'&&CARD_IDS.includes(x);
+const fileOk=(x)=>typeof x==='string'&&FILES.includes(x);
+async function authorized(req){
+  const token=req.headers.get('x-valenversary-storage-token')||'';
+  if(!/^[0-9a-f]{64}$/.test(token))return false;
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).map(v=>v.toString(16).padStart(2,'0')).join('');
+  let mismatch=0;for(let i=0;i<TOKEN_SHA256.length;i++)mismatch|=TOKEN_SHA256.charCodeAt(i)^digest.charCodeAt(i);
+  return mismatch===0;
+}
+function assert(condition){if(!condition)throw new Error('invalid request');}
+function mime(file){return file.endsWith('.pdf')?'application/pdf':'image/png';}
+const client=createClient(Deno.env.get('SUPABASE_URL'),Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
+async function get(id){const {data,error}=await client.from(TABLE).select('*').eq('id',id).maybeSingle();if(error)throw new Error('storage error');return data;}
+Deno.serve(async(req)=>{
+  if(req.method!=='POST'||!await authorized(req))return json({error:'Not authorized'},403);
+  try{
+    const ct=req.headers.get('content-type')||'';
+    if(ct.includes('multipart/form-data')){
+      const form=await req.formData();
+      const card=form.get('cardId'),name=form.get('filename'),file=form.get('file');
+      if(!cardOk(card)||!fileOk(name)||!(file instanceof File)||file.size<8||file.size>MAX_ASSET)return json({error:'Invalid file'},400);
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      const magic=String(name).endsWith('.pdf')?new TextDecoder().decode(bytes.slice(0,5))==='%PDF-':[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n);
+      if(!magic)return json({error:'Invalid file signature'},400);
+      const {error}=await client.storage.from(BUCKET).upload(card+'/'+name,bytes,{contentType:mime(String(name)),upsert:false});
+      if(error)return json({error:'Asset upload rejected'},409);
+      return json({ok:true,size:bytes.length});
+    }
+    if(!ct.includes('application/json'))return json({error:'Invalid request'},415);
+    const raw=await req.text();if(raw.length>12000)return json({error:'Request too large'},413);
+    const p=JSON.parse(raw);
+    if(p?.action==='ping'){
+      const {error}=await client.from(TABLE).select('id').limit(1);
+      const bucket=await client.storage.getBucket(BUCKET);
+      if(error||bucket.error||bucket.data.public)return json({error:'Storage not ready'},503);
+      return json({ok:true,privateBucket:true});
+    }
+    if(p?.action==='exists'||p?.action==='asset'){
+      assert(cardOk(p.cardId)&&fileOk(p.filename));
+      if(p.action==='exists'){
+        const {data,error}=await client.storage.from(BUCKET).list(p.cardId,{limit:10,search:p.filename});
+        if(error)throw new Error('storage error');
+        return json({exists:!!data.find(x=>x.name===p.filename)});
+      }
+      const {data,error}=await client.storage.from(BUCKET).download(p.cardId+'/'+p.filename);
+      if(error||!data)return json({error:'Asset unavailable'},404);
+      return new Response(data,{headers:{...headers,'Content-Type':mime(p.filename)}});
+    }
+    assert(idOk(p?.id));const id=p.id;
+    if(p.action==='get')return json({order:await get(id)});
+    if(p.action==='create'){
+      const o=p.order;
+      assert(o&&cardOk(o.card_id)&&(o.format==='printable'||o.format==='email')&&tokenOk(o.buyer_token)&&tokenOk(o.recipient_token)&&textOk(o.recipient,254)&&textOk(o.to_name,80)&&textOk(o.message,700)&&textOk(o.signature,80));
+      assert(o.format==='printable'?(!o.recipient&&!o.to_name&&!o.message&&!o.signature):(o.recipient.toLowerCase()===TEST_EMAIL&&o.signature.trim()&&o.message.trim()));
+      const {error}=await client.from(TABLE).insert({id,card_id:o.card_id,format:o.format,recipient:o.recipient,to_name:o.to_name,message:o.message,signature:o.signature,buyer_token:o.buyer_token,recipient_token:o.recipient_token,expires_at:new Date(Date.now()+7*DAY).toISOString()});
+      if(error)throw new Error('storage error');return json({ok:true});
+    }
+    if(p.action==='session'){
+      assert(sessionOk(p.sessionId));
+      const {data,error}=await client.from(TABLE).update({session_id:p.sessionId}).eq('id',id).eq('state','pending').is('session_id',null).select('session_id').maybeSingle();
+      if(error)throw new Error('storage error');const saved=data||await get(id);
+      if(saved?.session_id!==p.sessionId)return json({error:'Order mismatch'},409);
+      return json({ok:true});
+    }
+    if(p.action==='paid'){
+      assert(sessionOk(p.sessionId)&&p.buyerEmail===TEST_EMAIL&&p.currency==='usd');
+      const o=await get(id);
+      if(!o||o.session_id!==p.sessionId||p.cents!==(o.format==='printable'?199:399)||(o.format==='email'&&o.recipient!==TEST_EMAIL))return json({error:'Order mismatch'},409);
+      if(o.state==='paid')return json({order:o});
+      const {data,error}=await client.from(TABLE).update({state:'paid',buyer_email:TEST_EMAIL,expires_at:new Date(Date.now()+90*DAY).toISOString()}).eq('id',id).eq('session_id',p.sessionId).eq('state','pending').select('*').maybeSingle();
+      if(error)throw new Error('storage error');const updated=data||await get(id);
+      if(updated?.state!=='paid'||updated.session_id!==p.sessionId)return json({error:'Order mismatch'},409);
+      return json({order:updated});
+    }
+    if(p.action==='claim'){
+      const {data,error}=await client.from(TABLE).update({email_first_attempt_at:new Date().toISOString()}).eq('id',id).eq('state','paid').eq('sent',false).is('email_first_attempt_at',null).select('*').maybeSingle();
+      if(error)throw new Error('storage error');const o=data||await get(id);
+      if(!o||o.state!=='paid')return json({error:'Order not paid'},409);
+      return json({first:o.sent?null:o.email_first_attempt_at});
+    }
+    if(p.action==='sent'){
+      const {error}=await client.from(TABLE).update({sent:true,email_accepted_at:new Date().toISOString()}).eq('id',id).eq('state','paid').eq('sent',false).not('email_first_attempt_at','is',null);
+      if(error)throw new Error('storage error');return json({ok:true});
+    }
+    return json({error:'Unknown operation'},400);
+  }catch{return json({error:'Request rejected'},400);}
+});

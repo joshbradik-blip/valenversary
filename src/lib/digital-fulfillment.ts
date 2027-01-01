@@ -1,39 +1,24 @@
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { cert, getApps, initializeApp } from 'firebase-admin/app';
-import { getFirestore, Timestamp } from 'firebase-admin/firestore';
-import { getStorage } from 'firebase-admin/storage';
 import Stripe from 'stripe';
 import { env, requireEnv } from './env';
 import { stripe } from './stripe';
 import { DIGITAL_TEST_ORIGIN, DIGITAL_PRODUCTION_ORIGIN, digitalModeForOrigin, digitalCheckoutMode, digitalKeyName, isDigitalPaymentKey, type DigitalMode } from './digital-payment-mode';
 import { digitalPrices, findDigitalCard, digitalPaymentMatches, type DigitalRequest } from './digital-catalog';
 
-const collectionName = (mode: DigitalMode) => mode === 'test' ? 'digitalCardTestOrders' : 'digitalCardOrders';
-const DAY = 86400000;
+import { digitalStorageConfigured, getDigitalStorageOrder, assetExists, fetchDigitalStorageAsset, createDigitalStorageOrder, saveDigitalSession, markDigitalPaid, claimDigitalEmail, markDigitalSent, type Order } from './digital-storage';
 const token = () => randomBytes(32).toString('base64url');
 const idSafe = (id: string) => /^[0-9a-f-]{36}$/.test(id);
 const tokenSafe = (s: string) => /^[A-Za-z0-9_-]{43}$/.test(s);
 const privateHeaders = { 'Cache-Control':'private, no-store', 'Referrer-Policy':'no-referrer', 'X-Robots-Tag':'noindex, nofollow, noarchive', 'X-Content-Type-Options':'nosniff' };
 export { privateHeaders };
-const firebaseKey = (mode: DigitalMode, field: string) => (mode === 'test' ? 'DIGITAL_CARDS_TEST_FIREBASE_' : 'FIREBASE_') + field;
 const resendKey = (mode: DigitalMode) => mode === 'test' ? 'DIGITAL_CARDS_TEST_RESEND_API_KEY' : 'RESEND_API_KEY';
 const senderKey = (mode: DigitalMode) => mode === 'test' ? 'DIGITAL_CARDS_TEST_FROM_EMAIL' : 'DIGITAL_CARDS_FROM_EMAIL';
 const testEmail = () => requireEnv('DIGITAL_CARDS_TEST_EMAIL').trim().toLowerCase();
 const qaEmailMatches = (address: string) => address.trim().toLowerCase() === testEmail();
 export function digitalCheckoutEnabled(origin = '') {
   const mode = digitalCheckoutMode(origin, env);
-  return !!mode && !!(env(senderKey(mode)) && env(resendKey(mode)) && env(firebaseKey(mode,'PRIVATE_KEY')) && env(firebaseKey(mode,'PROJECT_ID')) && env(firebaseKey(mode,'CLIENT_EMAIL')) && (mode === 'test' || env('DIGITAL_CARDS_SITE_URL') === DIGITAL_PRODUCTION_ORIGIN));
+  return !!mode && !!(env(senderKey(mode)) && env(resendKey(mode)) && digitalStorageConfigured(mode) && (mode === 'test' || env('DIGITAL_CARDS_SITE_URL') === DIGITAL_PRODUCTION_ORIGIN));
 }
-function firebase(mode: DigitalMode) {
-  const name = 'valenversary-digital-' + mode;
-  return getApps().find(app=>app.name===name) || initializeApp({
-    credential: cert({ projectId: requireEnv(firebaseKey(mode,'PROJECT_ID')), clientEmail: requireEnv(firebaseKey(mode,'CLIENT_EMAIL')), privateKey: requireEnv(firebaseKey(mode,'PRIVATE_KEY')).replace(/\\n/g,'\n') }),
-    storageBucket: env(firebaseKey(mode,'STORAGE_BUCKET')) || requireEnv(firebaseKey(mode,'PROJECT_ID')) + '.firebasestorage.app',
-  }, name);
-}
-const db = (mode: DigitalMode) => getFirestore(firebase(mode));
-const bucket = (mode: DigitalMode) => getStorage(firebase(mode)).bucket();
-const orderRef = (mode: DigitalMode,id: string) => db(mode).collection(collectionName(mode)).doc(id);
 let sandboxStripe: Stripe | undefined;
 function digitalStripe(mode: DigitalMode) {
   const key = requireEnv(digitalKeyName(mode));
@@ -46,8 +31,6 @@ function siteUrl(mode: DigitalMode) {
   if (url.origin !== DIGITAL_PRODUCTION_ORIGIN || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('Invalid digital-card origin');
   return url.origin;
 }
-type Order = DigitalRequest & { buyerToken: string; recipientToken: string; createdAt: Timestamp; expiresAt: Timestamp; sessionId?: string; state: 'pending'|'paid'; sent?: boolean; emailAcceptedAt?: Timestamp; emailFirstAttemptAt?: Timestamp; buyerEmail?: string };
-const assetPath = (cardId: string, file: string) => 'private-digital-cards/' + cardId + '/' + file;
 export async function startDigitalCheckout(input: DigitalRequest, origin = '') {
   const mode = digitalCheckoutMode(origin,env);
   if (!mode || !digitalCheckoutEnabled(origin)) throw new Error('Digital checkout not enabled');
@@ -55,11 +38,10 @@ export async function startDigitalCheckout(input: DigitalRequest, origin = '') {
   const card = findDigitalCard(input.cardId);
   if (!card) throw new Error('Invalid card');
   const names = input.format === 'printable' ? ['printable.pdf'] : ['front.png','inside.png'];
-  const exists = await Promise.all(names.map(async name => (await bucket(mode).file(assetPath(card.id,name)).exists())[0]));
+  const exists = await Promise.all(names.map(name => assetExists(mode,card.id,name)));
   if (exists.some(x=>!x)) throw new Error('Digital artwork unavailable');
   const id = randomUUID(), buyerToken = token(), recipientToken = token();
-  const order: Order = { ...input, buyerToken, recipientToken, createdAt: Timestamp.now(), expiresAt: Timestamp.fromMillis(Date.now()+7*DAY), state:'pending' };
-  await orderRef(mode,id).create(order);
+  await createDigitalStorageOrder(mode,id,{...input,buyerToken,recipientToken});
   const site = siteUrl(mode);
   const session = await digitalStripe(mode).checkout.sessions.create({
     mode:'payment',
@@ -72,7 +54,7 @@ export async function startDigitalCheckout(input: DigitalRequest, origin = '') {
     cancel_url:site + '/digital-cards?card=' + card.id,
   }, {idempotencyKey:'digital-card-checkout-'+id});
   if (session.livemode !== (mode === 'production')) throw new Error('Unexpected Checkout mode');
-  await orderRef(mode,id).update({sessionId:session.id});
+  await saveDigitalSession(mode,id,session.id);
   if (!session.url) throw new Error('Checkout URL unavailable');
   return session.url;
 }
@@ -81,10 +63,9 @@ function equalToken(a: string, b: string) { return tokenSafe(a) && tokenSafe(b) 
 export async function readDigitalOrder(id: string, supplied: string, kind: 'buyer'|'recipient', origin = ''): Promise<Order|null> {
   const mode = digitalModeForOrigin(origin);
   if (!mode || !idSafe(id) || !tokenSafe(supplied)) return null;
-  const snap = await orderRef(mode,id).get();
-  if (!snap.exists) return null;
-  const o = snap.data() as Order;
-  if (o.expiresAt.toMillis() < Date.now() || !equalToken(supplied,kind==='buyer'?o.buyerToken:o.recipientToken)) return null;
+  const o=await getDigitalStorageOrder(mode,id);
+  if (!o) return null;
+  if (!Number.isFinite(o.expiresAt) || o.expiresAt < Date.now() || !equalToken(supplied,kind==='buyer'?o.buyerToken:o.recipientToken)) return null;
   if (kind==='recipient' && (o.state!=='paid' || o.format!=='email')) return null;
   return o;
 }
@@ -92,8 +73,7 @@ export async function readDigitalAsset(id:string,supplied:string, kind:'buyer'|'
   const mode = digitalModeForOrigin(origin);
   const o = await readDigitalOrder(id,supplied,kind,origin);
   if (!mode || !o || o.state!=='paid' || (kind==='buyer' ? o.format!=='printable'||file!=='printable.pdf' : file==='printable.pdf')) return null;
-  const [bytes] = await bucket(mode).file(assetPath(o.cardId,file)).download();
-  return bytes;
+  return fetchDigitalStorageAsset(mode,o.cardId,file);
 }
 
 const escapeHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]!);
@@ -111,30 +91,16 @@ export async function fulfillDigitalCard(session: Stripe.Checkout.Session, mode:
   const id = session.metadata?.digital_order_id || '';
   if (!idSafe(id) || session.metadata?.fulfillment!=='digital-card-v1') throw new Error('Invalid digital order reference');
   if (session.payment_status!=='paid') return;
-  const ref=orderRef(mode,id);
-  const order=await db(mode).runTransaction(async t=>{
-    const doc=await t.get(ref);
-    if (!doc.exists) throw new Error('Missing digital order');
-    const o=doc.data() as Order;
-    if (!digitalPaymentMatches(o,id,session)) throw new Error('Digital payment mismatch');
-    const buyerEmail=session.customer_details?.email||session.customer_email||'';
-    if (mode === 'test' && (!qaEmailMatches(buyerEmail) || (o.format === 'email' && !qaEmailMatches(o.recipient)))) throw new Error('Sandbox recipient mismatch');
-    const expiresAt=o.state==='paid'?o.expiresAt:Timestamp.fromMillis(Date.now()+90*DAY);
-    if (o.state!=='paid') t.update(ref,{state:'paid',expiresAt,buyerEmail});
-    return {...o,state:'paid' as const,expiresAt,buyerEmail};
-  });
+  const pending=await getDigitalStorageOrder(mode,id);
+  if (!pending || !digitalPaymentMatches(pending,id,session)) throw new Error('Digital payment mismatch');
+  const buyerEmail=(session.customer_details?.email||session.customer_email||'').trim().toLowerCase();
+  if (!buyerEmail || (mode==='test' && (!qaEmailMatches(buyerEmail) || (pending.format==='email' && !qaEmailMatches(pending.recipient))))) throw new Error('Invalid payment recipient');
+  const order=await markDigitalPaid(mode,id,session.id,buyerEmail,digitalPrices[pending.format],'usd');
   if (order.sent) return;
-  // Claim the first attempt timestamp transactionally. Resend retries use the same keys;
-  // after the provider deduplication window, require manual review instead of blind resend.
-  const attempt=await db(mode).runTransaction(async t=>{
-    const doc=await t.get(ref); const o=doc.data() as Order;
-    if (o.sent) return null;
-    const first=o.emailFirstAttemptAt||Timestamp.now();
-    if (!o.emailFirstAttemptAt) t.update(ref,{emailFirstAttemptAt:first});
-    return first.toMillis();
-  });
+  // Conditional update claims the first attempt timestamp; retries share the same provider idempotency keys.
+  const attempt=await claimDigitalEmail(mode,id);
   if (attempt===null) return;
-  if (Date.now()-attempt>23*60*60*1000) throw new Error('Digital email retry window exceeded; manual review required');
+  if (!Number.isFinite(attempt) || Date.now()-attempt>23*60*60*1000) throw new Error('Digital email retry window exceeded; manual review required');
   const site=siteUrl(mode), buyer=site+'/digital-cards/thanks?order='+id+'&token='+order.buyerToken;
   if (!order.buyerEmail) throw new Error('Missing payment receipt email');
   if (order.format==='email') {
@@ -146,5 +112,6 @@ export async function fulfillDigitalCard(session: Stripe.Checkout.Session, mode:
   } else {
     await sendMail(mode,id,'printable',order.buyerEmail,'Your printable Valenversary card is ready','Download your card: '+buyer,'<p>Your printable card is ready. Save it within 90 days.</p>'+cta(buyer,'Download your card'));
   }
-  await ref.update({sent:true,emailAcceptedAt:Timestamp.now()});
+  await markDigitalSent(mode,id);
 }
+
