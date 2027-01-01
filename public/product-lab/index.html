@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Our Valenversary | Collection Lab</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#top">our <em>valenversary</em><span aria-hidden="true"> ♥</span></a>
+    <div class="head-right"><span class="review">Development concept · Not for sale</span><button type="button" id="shortlist" class="outline" aria-pressed="false">♡ Shortlist <span id="saved-count">0</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Valenversary Originals</p>
+        <h1>Valentine's Day.<br>Wedding anniversary.<br><em>One perfect date.</em></h1>
+        <p>Married on February 14? You shouldn't have to choose between a Valentine's gift and an anniversary gift. Celebrate both with a gift made just for your Valenversary.</p>
+        <a class="primary" href="#collection">Find your Valenversary gift <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="./both-days-mascot.png" alt="The curly-haired 3D Valenversary Cupid in the revised greeting card">
+        <figcaption>Approved signature Cupid card</figcaption>
+      </figure>
+    </section>
+    <section class="features" aria-label="Featured directions">
+      <figure class="feature">
+        <img src="./catch-minimal-tees.png" alt="Matching I’m the Catch and I Have Questionable Fishing Skills tees with simple single-color graphics">
+        <figcaption><div><p class="eyebrow">Matching tees</p><h2>I’m the catch.</h2><p>Playful fishing graphics with restrained, one-color prints.</p></div><button type="button" class="text-link" data-feature="shirt">See shirt sets <span aria-hidden="true">↗</span></button></figcaption>
+      </figure>
+      <figure class="feature">
+        <img src="./butterflies-driving-card.png" alt="Greeting card with a butterfly on the cover and a funny driving illustration inside">
+        <figcaption><div><p class="eyebrow">Valenversary Originals</p><h2>I still get butterflies.</h2><p>Sweet on the outside; a funny driving reveal on the inside.</p></div><button type="button" class="text-link" data-feature="card">See greeting cards <span aria-hidden="true">↗</span></button></figcaption>
+      </figure>
+    </section>
+    <section id="collection" class="collection">
+      <div class="section-head">
+        <div><p class="eyebrow">Collection review</p><h2>Find your <em>favorites.</em></h2></div>
+        <p>Nine designs are approved for the future store collection, including all three signature Our Valenversary shirts. Eight new illustrated cards are ready for feedback under New artwork. Remaining concepts are placeholders or set aside. Nothing here is for sale yet.</p>
+      </div>
+      <div class="controls" aria-label="Product filters">
+        <div class="tabs" role="group" aria-label="Product type">
+          <button type="button" data-type="all" aria-pressed="true">All products</button>
+          <button type="button" data-type="shirts" aria-pressed="false">Matching shirts</button>
+          <button type="button" data-type="cards" aria-pressed="false">Greeting cards</button>
+          <button type="button" data-type="gifts" aria-pressed="false">Personalized gifts</button>
+        </div>
+        <div class="selects">
+          <label>Review <select id="review-filter"><option value="picks">Your picks</option><option value="all">All concepts</option><option value="approved">Approved designs</option><option value="art-review">New artwork</option><option value="explore">Placeholders</option><option value="defer">Lower priority</option></select></label>
+          <label>Collection <select id="collection-filter"><option value="all">All collections</option></select></label>
+          <label>Tone <select id="tone"><option value="all">All tones</option><option value="funny">Funny & sarcastic</option><option value="romantic">Romantic</option></select></label>
+        </div>
+      </div>
+      <div class="results"><p id="result-count" role="status" aria-live="polite"></p><button type="button" id="export" class="text-link" disabled>Download shortlist ↓</button></div>
+      <div id="catalog" class="catalog"></div>
+      <noscript><p>Enable JavaScript to review the product collection.</p></noscript>
+    </section>
+  </main>
+  <footer><span>Our Valenversary · Collection Lab</span><span>Concepts only. No orders, charges, or live inventory.</span></footer>
+</body>
+</html>

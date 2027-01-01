@@ -1,0 +1,1822 @@
+{
+  "updated": "2026-12-31",
+  "ownerApprovedDesignCount": 24,
+  "plannedIndividualListingCount": 33,
+  "store": {
+    "name": "Valenversary website",
+    "id": 18840598,
+    "provider": "Printful",
+    "currency": "USD",
+    "type": "manual/API"
+  },
+  "status": "All 33 approved physical listings published and verified visible on the live shop (12 cards, 21 shirts), plus nine existing physical products and three Amazon affiliate gift picks. Both My Everything tees show $24.95 and selectable XS–4XL sizes. Paid order and physical proof not performed.",
+  "pricing": "Owner approved $6.95 greeting cards and $24.95 individual tees ($49.90 per pair), shipping additional; validate garment/printing costs per SKU.",
+  "siteIntegration": "Existing site fetches /store/products directly and uses sync variants for cart, shipping and order. No production changes required for initial card if publishing creates a non-ignored sync product with valid price and image; verify live product and checkout quote after publishing. Do not merge product lab into main.",
+  "listings": [
+    {
+      "designId": "both-days-yes",
+      "productType": "folded-card",
+      "mockupReference": "both-days-mascot.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514395774,
+      "syncVariantIds": [
+        5753101524
+      ],
+      "listingKey": "both-days-yes",
+      "name": "Valentine's Day? Anniversary? Yes. — Valenversary Greeting Card",
+      "front": "VALENTINE'S DAY?\nANNIVERSARY?\nYES.",
+      "inside": "Happy Valenversary. February 14 belongs to us.",
+      "baseCostUsd": 2.55,
+      "printFiles": {
+        "front": {
+          "name": "Both Days Yes - Front.png",
+          "libraryId": "libfile_d4bfd62186fc8191a544dd7fe41bfff1"
+        },
+        "insideRight": {
+          "name": "Both Days Yes - Inside Right.png",
+          "libraryId": "libfile_a27047c72db48191b40929541acb362b"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "liveUrl": "https://ourvalenversary.com/product/514395774",
+      "qa": {
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
+    },
+    {
+      "designId": "the-knot",
+      "productType": "unisex-tee",
+      "mockupReference": "the-knot-illustrated.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514651138,
+      "syncVariantIds": [
+        5754906086,
+        5754906087,
+        5754906088,
+        5754906089,
+        5754906090,
+        5754906091,
+        5754906092,
+        5754906093
+      ],
+      "listingKey": "the-knot-a",
+      "name": "The Knot — BRAVE ENOUGH TO TIE THE KNOT",
+      "role": "A",
+      "printCopy": "BRAVE ENOUGH\nTO TIE\nTHE KNOT",
+      "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "the-knot-a.png",
+          "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+          "printfulFileId": 1164175379
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Black",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514651138"
+    },
+    {
+      "designId": "the-knot",
+      "productType": "unisex-tee",
+      "mockupReference": "the-knot-illustrated.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514651406,
+      "syncVariantIds": [
+        5754907761,
+        5754907762,
+        5754907763,
+        5754907764,
+        5754907765,
+        5754907766,
+        5754907767,
+        5754907768
+      ],
+      "listingKey": "the-knot-b",
+      "name": "The Knot — THE KNOT",
+      "role": "B",
+      "printCopy": "THE KNOT",
+      "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "the-knot-b.png",
+          "sourceArtworkLibraryId": "libfile_b4976cf6d3a48191abd4e564b0ce57cc",
+          "printfulFileId": 1164175388
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514651406"
+    },
+    {
+      "designId": "valenversary-original",
+      "productType": "unisex-tee",
+      "mockupReference": "signature-cupid.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514647081,
+      "syncVariantIds": [
+        5754886143,
+        5754886144,
+        5754886145,
+        5754886146,
+        5754886147,
+        5754886148,
+        5754886149,
+        5754886150
+      ],
+      "listingKey": "valenversary-original",
+      "name": "Our Valenversary — Signature Cupid",
+      "printCopy": "OUR VALENVERSARY\nFEBRUARY 14",
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-original.png",
+          "sourceArtworkLibraryId": "libfile_6628485bb4208191a4bc35e51a45dc4f",
+          "printfulFileId": 1163865242
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514647081",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
+    },
+    {
+      "designId": "valenversary-heart-couple",
+      "productType": "unisex-tee",
+      "mockupReference": "signature-hearts.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514647715,
+      "syncVariantIds": [
+        5754888528,
+        5754888529,
+        5754888530,
+        5754888531,
+        5754888532,
+        5754888533,
+        5754888534,
+        5754888535
+      ],
+      "listingKey": "valenversary-heart-couple",
+      "name": "Our Valenversary — Heart Couple",
+      "printCopy": "OUR VALENVERSARY\n14",
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-heart-couple.png",
+          "sourceArtworkLibraryId": "libfile_edd247de0d548191b959567e45ea4a5d",
+          "printfulFileId": 1163865263
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514647715",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
+    },
+    {
+      "designId": "valenversary-rings-arrow",
+      "productType": "unisex-tee",
+      "mockupReference": "signature-arrow.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514648909,
+      "syncVariantIds": [
+        5754894141,
+        5754894142,
+        5754894143,
+        5754894144,
+        5754894145,
+        5754894146,
+        5754894147,
+        5754894148
+      ],
+      "listingKey": "valenversary-rings-arrow",
+      "name": "Our Valenversary — Rings & Arrow",
+      "printCopy": "OUR VALENVERSARY\nFEBRUARY 14",
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printFiles": {
+        "front": {
+          "name": "valenversary-rings-arrow.png",
+          "sourceArtworkLibraryId": "libfile_c7ca2ece1b98819181c034e119ba0d11",
+          "printfulFileId": 1163865235
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG at 300 dpi metadata; recreated from approved artwork, upsampled; visual proof checked",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514648909",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      }
+    },
+    {
+      "designId": "snacks",
+      "productType": "unisex-tee",
+      "mockupReference": "planner-passenger-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514659800,
+      "syncVariantIds": [
+        5754970355,
+        5754970356,
+        5754970357,
+        5754970358,
+        5754970359,
+        5754970360,
+        5754970361,
+        5754970362
+      ],
+      "listingKey": "snacks-a",
+      "name": "Planner & Professional Passenger — I PLAN THE TRIP. I PACK THE SNACKS.",
+      "role": "A",
+      "printCopy": "I PLAN THE TRIP.\nI PACK THE SNACKS.",
+      "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "snacks-a.png",
+          "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+          "printfulFileId": 1164175423
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Forest",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514659800"
+    },
+    {
+      "designId": "snacks",
+      "productType": "unisex-tee",
+      "mockupReference": "planner-passenger-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514660178,
+      "syncVariantIds": [
+        5754974677,
+        5754974678,
+        5754974679,
+        5754974680,
+        5754974681,
+        5754974682,
+        5754974683,
+        5754974684
+      ],
+      "listingKey": "snacks-b",
+      "name": "Planner & Professional Passenger — I JUST SHOW UP.",
+      "role": "B",
+      "printCopy": "I JUST SHOW UP.",
+      "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "snacks-b.png",
+          "sourceArtworkLibraryId": "libfile_cf915ab9afb08191accfa0ae2fb38ade",
+          "printfulFileId": 1164175402
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514660178"
+    },
+    {
+      "designId": "fishing",
+      "productType": "unisex-tee",
+      "mockupReference": "catch-minimal-tees.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514547401,
+      "syncVariantIds": [
+        5754368212,
+        5754368213,
+        5754368214,
+        5754368215,
+        5754368216,
+        5754368217,
+        5754368218,
+        5754368219
+      ],
+      "listingKey": "fishing-a",
+      "name": "Quite a Catch — I'M THE CATCH",
+      "role": "A",
+      "printCopy": "I'M THE\nCATCH",
+      "printFiles": {
+        "front": {
+          "name": "Quite a Catch - Im the Catch.png",
+          "libraryId": "libfile_42382dc04ddc81919afe2e05fa330dde",
+          "printfulFileId": 1163844914
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent RGBA PNG at 300 dpi metadata, recreated from approved artwork as single-ink separation and upsampled; visual proof checked",
+      "ink": "warm ivory #EFDFC1 for navy/dark tees",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "printfulTemplateId": 113083155,
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514547401"
+    },
+    {
+      "designId": "fishing",
+      "productType": "unisex-tee",
+      "mockupReference": "catch-minimal-tees.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514547244,
+      "syncVariantIds": [
+        5754365897,
+        5754365898,
+        5754365899,
+        5754365900,
+        5754365901,
+        5754365902,
+        5754365903,
+        5754365904
+      ],
+      "listingKey": "fishing-b",
+      "name": "Quite a Catch — I HAVE QUESTIONABLE FISHING SKILLS",
+      "role": "B",
+      "printCopy": "I HAVE QUESTIONABLE\nFISHING SKILLS",
+      "printFiles": {
+        "front": {
+          "name": "Quite a Catch - Questionable Fishing Skills.png",
+          "libraryId": "libfile_8c81684ee4048191bdd719931cf36e50",
+          "printfulFileId": 1163844925
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent RGBA PNG at 300 dpi metadata, recreated from approved artwork as single-ink separation and upsampled; visual proof checked",
+      "ink": "dark ink #242730 for natural/light tees",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "printfulTemplateId": 113083170,
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "baseCostUsdRange": [
+        11.92,
+        17.92
+      ],
+      "liveUrl": "https://ourvalenversary.com/product/514547244"
+    },
+    {
+      "designId": "favorite",
+      "productType": "unisex-tee",
+      "mockupReference": "adventure-middle-name-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514660704,
+      "syncVariantIds": [
+        5754978119,
+        5754978120,
+        5754978121,
+        5754978122,
+        5754978123,
+        5754978124,
+        5754978125,
+        5754978126
+      ],
+      "listingKey": "favorite-a",
+      "name": "Adventure Is My Middle Name — I LOVE ADVENTURE.",
+      "role": "A",
+      "printCopy": "I LOVE ADVENTURE.",
+      "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "favorite-a.png",
+          "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+          "printfulFileId": 1164175412
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Autumn",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514660704"
+    },
+    {
+      "designId": "favorite",
+      "productType": "unisex-tee",
+      "mockupReference": "adventure-middle-name-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514661543,
+      "syncVariantIds": [
+        5754981418,
+        5754981419,
+        5754981420,
+        5754981421,
+        5754981422,
+        5754981423,
+        5754981424,
+        5754981425
+      ],
+      "listingKey": "favorite-b",
+      "name": "Adventure Is My Middle Name — ADVENTURE IS MY MIDDLE NAME.",
+      "role": "B",
+      "printCopy": "ADVENTURE IS MY\nMIDDLE NAME.",
+      "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "favorite-b.png",
+          "sourceArtworkLibraryId": "libfile_1b577572924c819199309c32e8e864cb",
+          "printfulFileId": 1164175448
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Heather Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514661543"
+    },
+    {
+      "designId": "alibi",
+      "productType": "unisex-tee",
+      "mockupReference": "idea-alibi-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514662340,
+      "syncVariantIds": [
+        5754986191,
+        5754986192,
+        5754986193,
+        5754986194,
+        5754986195,
+        5754986196,
+        5754986197,
+        5754986198
+      ],
+      "listingKey": "alibi-a",
+      "name": "The Idea & The Alibi — I HAVE A GREAT IDEA.",
+      "role": "A",
+      "printCopy": "I HAVE A GREAT IDEA.",
+      "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "alibi-a.png",
+          "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+          "printfulFileId": 1164175488
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Dark Grey Heather",
+      "colorNotes": "Substituted Dark Grey Heather for Dark Grey to retain XS–4XL; solid Dark Grey only offered XS–2XL.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514662340"
+    },
+    {
+      "designId": "alibi",
+      "productType": "unisex-tee",
+      "mockupReference": "idea-alibi-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514663010,
+      "syncVariantIds": [
+        5754989078,
+        5754989079,
+        5754989080,
+        5754989081,
+        5754989082,
+        5754989083,
+        5754989084,
+        5754989085
+      ],
+      "listingKey": "alibi-b",
+      "name": "The Idea & The Alibi — I HAVE AN ALIBI.",
+      "role": "B",
+      "printCopy": "I HAVE AN ALIBI.",
+      "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "alibi-b.png",
+          "sourceArtworkLibraryId": "libfile_53452a2e830481919bae9e8e2f7942be",
+          "printfulFileId": 1164175459
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Maroon",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514663010"
+    },
+    {
+      "designId": "happy-renewal",
+      "productType": "folded-card",
+      "mockupReference": "renewal-cupid.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514375940,
+      "syncVariantIds": [
+        5752962554
+      ],
+      "listingKey": "happy-renewal",
+      "name": "Automatic Renewal — Happy Valenversary Greeting Card",
+      "front": "HAPPY VALENVERSARY!",
+      "inside": "Your subscription to me has been automatically renewed.",
+      "templateId": 113044368,
+      "baseCostUsd": 2.55,
+      "printFiles": {
+        "front": {
+          "name": "Automatic Renewal - Front.png",
+          "libraryId": "libfile_be65c021abc081918cdf65c9bcbb5bd6"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "insideRight": {
+          "name": "Automatic Renewal - Inside Right.png",
+          "libraryId": "libfile_58da343dc5888191ba0f504b61b849c2"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "liveUrl": "https://ourvalenversary.com/product/514375940",
+      "qa": {
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": true,
+        "shippingQuoteVerified": {
+          "usd": 4.49,
+          "destination": "New York NY 10118 (public test address)",
+          "cartTotalBeforeTax": 11.44
+        },
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
+    },
+    {
+      "designId": "calendar",
+      "productType": "folded-card",
+      "mockupReference": "our-favorite-holiday-cupid.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514653181,
+      "syncVariantIds": [
+        5754918361
+      ],
+      "listingKey": "calendar",
+      "name": "Our Holiday — Valenversary Greeting Card",
+      "front": "FEBRUARY 14:\nOUR FAVORITE HOLIDAY.",
+      "inside": "It’s Valentine’s Day and our wedding anniversary. So much love, one perfect date. Happy Valenversary!",
+      "sourceArtworkLibraryId": "libfile_584c3f31524081919034f5029dbd4322",
+      "printFiles": {
+        "front": {
+          "name": "calendar-front.png",
+          "sourceArtworkLibraryId": "libfile_584c3f31524081919034f5029dbd4322",
+          "printfulFileId": 1164176033
+        },
+        "insideRight": {
+          "name": "calendar-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_584c3f31524081919034f5029dbd4322",
+          "printfulFileId": 1164176080
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked and within safe area",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514653181"
+    },
+    {
+      "designId": "witness",
+      "productType": "folded-card",
+      "mockupReference": "witness-aging-hearts.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514656271,
+      "syncVariantIds": [
+        5754948052
+      ],
+      "listingKey": "witness",
+      "name": "Witness — Valenversary Greeting Card",
+      "front": "THANKS FOR\nGROWING OLD WITH ME.",
+      "inside": "It’s nice having a witness to my decline. Happy Valenversary!",
+      "sourceArtworkLibraryId": "libfile_e6d5f368b9c08191a0e3f7d767c16ab6",
+      "printFiles": {
+        "front": {
+          "name": "witness-front.png",
+          "sourceArtworkLibraryId": "libfile_e6d5f368b9c08191a0e3f7d767c16ab6",
+          "printfulFileId": 1164176040
+        },
+        "insideRight": {
+          "name": "witness-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_e6d5f368b9c08191a0e3f7d767c16ab6",
+          "printfulFileId": 1164176055
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked, important text within safe area",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514656271"
+    },
+    {
+      "designId": "ordinary",
+      "productType": "folded-card",
+      "mockupReference": "ordinary-days-heart-couple.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514657194,
+      "syncVariantIds": [
+        5754954164
+      ],
+      "listingKey": "ordinary",
+      "name": "The Ordinary Days — Valenversary Greeting Card",
+      "front": "I LOVE OUR\nORDINARY DAYS.",
+      "inside": "The coffee, the car rides, the quiet evenings. All of it. Especially you.",
+      "sourceArtworkLibraryId": "libfile_1a976d706b5081919398012fab44aac6",
+      "printFiles": {
+        "front": {
+          "name": "ordinary-front.png",
+          "sourceArtworkLibraryId": "libfile_1a976d706b5081919398012fab44aac6",
+          "printfulFileId": 1164176035
+        },
+        "insideRight": {
+          "name": "ordinary-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_1a976d706b5081919398012fab44aac6",
+          "printfulFileId": 1164176049
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514657194"
+    },
+    {
+      "designId": "second-date",
+      "productType": "folded-card",
+      "mockupReference": "first-date-again-hearts.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514657887,
+      "syncVariantIds": [
+        5754958548
+      ],
+      "listingKey": "second-date",
+      "name": "First Date Again — Valenversary Greeting Card",
+      "front": "IF I COULD GO BACK…",
+      "inside": "I’d go on that first date with you all over again. Happy Valenversary.",
+      "sourceArtworkLibraryId": "libfile_0f63b2cb493c8191948c536c66452989",
+      "printFiles": {
+        "front": {
+          "name": "second-date-front.png",
+          "sourceArtworkLibraryId": "libfile_0f63b2cb493c8191948c536c66452989",
+          "printfulFileId": 1164176075
+        },
+        "insideRight": {
+          "name": "second-date-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_0f63b2cb493c8191948c536c66452989",
+          "printfulFileId": 1164176150
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514657887"
+    },
+    {
+      "designId": "dogs",
+      "productType": "folded-card",
+      "mockupReference": "favorite-human-dogs.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514658340,
+      "syncVariantIds": [
+        5754961691
+      ],
+      "listingKey": "dogs",
+      "name": "Favorite Human — Valenversary Greeting Card",
+      "front": "YOU'RE MY\nFAVORITE HUMAN.",
+      "inside": "The dogs made it a close race.",
+      "sourceArtworkLibraryId": "libfile_1f3dd738302881919f55ed02675a3eed",
+      "printFiles": {
+        "front": {
+          "name": "dogs-front.png",
+          "sourceArtworkLibraryId": "libfile_1f3dd738302881919f55ed02675a3eed",
+          "printfulFileId": 1164176092
+        },
+        "insideRight": {
+          "name": "dogs-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_1f3dd738302881919f55ed02675a3eed",
+          "printfulFileId": 1164176136
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514658340"
+    },
+    {
+      "designId": "dishwasher",
+      "productType": "folded-card",
+      "mockupReference": "love-is-patient-dishwasher.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514658863,
+      "syncVariantIds": [
+        5754964155
+      ],
+      "listingKey": "dishwasher",
+      "name": "Dishwasher — Valenversary Greeting Card",
+      "front": "LOVE IS PATIENT.",
+      "inside": "Especially when you load the dishwasher like that.",
+      "sourceArtworkLibraryId": "libfile_39a36722389c8191868e513cf9877b78",
+      "printFiles": {
+        "front": {
+          "name": "dishwasher-front.png",
+          "sourceArtworkLibraryId": "libfile_39a36722389c8191868e513cf9877b78",
+          "printfulFileId": 1164176128
+        },
+        "insideRight": {
+          "name": "dishwasher-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_39a36722389c8191868e513cf9877b78",
+          "printfulFileId": 1164176141
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514658863"
+    },
+    {
+      "designId": "annoy",
+      "productType": "folded-card",
+      "mockupReference": "favorite-person-to-annoy-cupid.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514659209,
+      "syncVariantIds": [
+        5754966794
+      ],
+      "listingKey": "annoy",
+      "name": "Favorite Person to Annoy — Valenversary Greeting Card",
+      "front": "OF ALL THE PEOPLE\nI COULD ANNOY…",
+      "inside": "I’m so glad I chose you.",
+      "sourceArtworkLibraryId": "libfile_56ec47680580819194ccb7b6ebe626cf",
+      "printFiles": {
+        "front": {
+          "name": "annoy-front.png",
+          "sourceArtworkLibraryId": "libfile_56ec47680580819194ccb7b6ebe626cf",
+          "printfulFileId": 1164176109
+        },
+        "insideRight": {
+          "name": "annoy-inside-right.png",
+          "sourceArtworkLibraryId": "libfile_56ec47680580819194ccb7b6ebe626cf",
+          "printfulFileId": 1164176121
+        },
+        "insideLeft": {
+          "name": "Automatic-Renewal---Inside-Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b",
+          "printfulFileId": 1163168547
+        },
+        "back": {
+          "name": "Automatic-Renewal---Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a",
+          "printfulFileId": 1163168531
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement / 300 dpi metadata; separate panels recreated from approved art, text proofread; fitted to vendor template",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on front and inside-right; both layouts visually checked",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514659209"
+    },
+    {
+      "designId": "remarry",
+      "productType": "folded-card",
+      "mockupReference": "marry-again-fun-parts.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514542199,
+      "syncVariantIds": [
+        5754339822
+      ],
+      "listingKey": "remarry",
+      "name": "I'd Marry You Again — Valenversary Greeting Card",
+      "front": "I'D MARRY YOU AGAIN.",
+      "inside": "Let’s skip the wedding and get right to the fun parts.",
+      "printFiles": {
+        "front": {
+          "name": "Id Marry You Again - Front.png",
+          "libraryId": "libfile_70755757c6f0819186195b64e6fd48c5"
+        },
+        "insideRight": {
+          "name": "Id Marry You Again - Inside Right.png",
+          "libraryId": "libfile_efd68fee99d48191b795fb857c6194e5"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements; generated front/inside mockups verified",
+        "cartVerified": false,
+        "paidOrderPlaced": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514542199"
+    },
+    {
+      "designId": "butterflies",
+      "productType": "folded-card",
+      "mockupReference": "butterflies-driving-card.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514543235,
+      "syncVariantIds": [
+        5754344031
+      ],
+      "listingKey": "butterflies",
+      "name": "Butterflies — Valenversary Greeting Card",
+      "front": "I STILL GET\nBUTTERFLIES.",
+      "inside": "Although sometimes it’s just your driving. Happy Valenversary.",
+      "printFiles": {
+        "front": {
+          "name": "Butterflies - Front.png",
+          "libraryId": "libfile_131df980ec448191a649d15e9ed70573"
+        },
+        "insideRight": {
+          "name": "Butterflies - Inside Right.png",
+          "libraryId": "libfile_aaa6482e80e48191b69315edc454c9b8"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "physicalProofOrdered": false,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements; generated front/inside mockups verified",
+        "cartVerified": false,
+        "paidOrderPlaced": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514543235"
+    },
+    {
+      "designId": "more-than-yesterday",
+      "productType": "folded-card",
+      "mockupReference": "more-than-yesterday-card.png",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 6.95,
+      "syncProductId": 514438157,
+      "syncVariantIds": [
+        5753477746
+      ],
+      "listingKey": "more-than-yesterday",
+      "name": "More Than Yesterday — Valenversary Greeting Card",
+      "front": "I LOVE YOU MORE\nTHAN YESTERDAY.",
+      "inside": "Yesterday you were getting on my nerves. Happy Valenversary.",
+      "printFiles": {
+        "front": {
+          "name": "More Than Yesterday - Front.png",
+          "libraryId": "libfile_065e4aebf5488191a397614e64d88b7e"
+        },
+        "insideRight": {
+          "name": "More Than Yesterday - Inside Right.png",
+          "libraryId": "libfile_bff5a81c21308191bf01b92e407493f2"
+        },
+        "insideLeft": {
+          "name": "Automatic Renewal - Inside Left.png",
+          "libraryId": "libfile_82085eeda8948191827ba1024ed5ab0b"
+        },
+        "back": {
+          "name": "Automatic Renewal - Back.png",
+          "libraryId": "libfile_8e916e80cabc819186886c503999cc4a"
+        }
+      },
+      "printFormat": "4 x 6 in folded vertical, 1245 x 1845 px each placement; 300 dpi metadata; artwork recreated from approved mockup and visually proofread",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulQualityCheck": "Good / 300 DPI on both illustrated placements",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "baseCostUsd": 2.55,
+      "liveUrl": "https://ourvalenversary.com/product/514438157"
+    },
+    {
+      "designId": "rules",
+      "productType": "unisex-tee",
+      "mockupReference": "rules-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514663577,
+      "syncVariantIds": [
+        5754994333,
+        5754994334,
+        5754994335,
+        5754994336,
+        5754994337,
+        5754994338,
+        5754994339,
+        5754994340
+      ],
+      "listingKey": "rules-a",
+      "name": "The Rules — I MAKE THE RULES.",
+      "role": "A",
+      "printCopy": "I MAKE THE RULES.",
+      "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "rules-a.png",
+          "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+          "printfulFileId": 1164175506
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "printfulQualityCheck": "Good / 300 DPI at 12 x 12 in; front mockup visually verified",
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websiteSizeOptionsVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false,
+        "customSleeveOrCollarBrandingApplied": false
+      },
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "variants": "Single coordinated colorway, XS–4XL",
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514663577"
+    },
+    {
+      "designId": "rules",
+      "productType": "unisex-tee",
+      "mockupReference": "rules-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514762380,
+      "syncVariantIds": [
+        5755632798,
+        5755632799,
+        5755632800,
+        5755632801,
+        5755632802,
+        5755632803,
+        5755632804,
+        5755632805
+      ],
+      "listingKey": "rules-b",
+      "name": "The Rules — I APPROVE THE RULES.",
+      "role": "B",
+      "printCopy": "I APPROVE THE RULES.",
+      "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "rules-b.png",
+          "sourceArtworkLibraryId": "libfile_b564c8d17e088191aae1e378c666243e",
+          "printfulFileId": 1164175518
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "The Rules — I APPROVE THE RULES.",
+      "liveUrl": "https://ourvalenversary.com/product/514762380",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "designId": "found-person",
+      "productType": "unisex-tee",
+      "mockupReference": "found-my-person-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514763084,
+      "syncVariantIds": [
+        5755638031,
+        5755638032,
+        5755638033,
+        5755638034,
+        5755638035,
+        5755638036,
+        5755638037,
+        5755638038
+      ],
+      "listingKey": "found-person-a",
+      "name": "I Found My Person — I FOUND MY PERSON.",
+      "role": "A",
+      "printCopy": "I FOUND MY PERSON.",
+      "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "found-person-a.png",
+          "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+          "printfulFileId": 1164175484
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Found My Person — I FOUND MY PERSON",
+      "liveUrl": "https://ourvalenversary.com/product/514763084",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "designId": "found-person",
+      "productType": "unisex-tee",
+      "mockupReference": "found-my-person-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514763681,
+      "syncVariantIds": [
+        5755641680,
+        5755641682,
+        5755641683,
+        5755641685,
+        5755641686,
+        5755641687,
+        5755641688,
+        5755641689
+      ],
+      "listingKey": "found-person-b",
+      "name": "I Found My Person — I’M JUST GLAD SOMEONE WAS LOOKING FOR ME.",
+      "role": "B",
+      "printCopy": "I’M JUST GLAD SOMEONE\nWAS LOOKING FOR ME.",
+      "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "found-person-b.png",
+          "sourceArtworkLibraryId": "libfile_c369fe62f9f08191bd541aa076f7893b",
+          "printfulFileId": 1164175557
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Found My Person — GLAD SOMEONE WAS LOOKING FOR ME",
+      "liveUrl": "https://ourvalenversary.com/product/514763681",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "designId": "married-coffee",
+      "productType": "unisex-tee",
+      "mockupReference": "married-caffeinated-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514764115,
+      "syncVariantIds": [
+        5755645522,
+        5755645523,
+        5755645524,
+        5755645525,
+        5755645526,
+        5755645527,
+        5755645528,
+        5755645529
+      ],
+      "listingKey": "married-coffee-a",
+      "name": "Happily Married, Happily Caffeinated — HAPPILY MARRIED.",
+      "role": "A",
+      "printCopy": "HAPPILY MARRIED.",
+      "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "married-coffee-a.png",
+          "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+          "printfulFileId": 1164175577
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Married & Coffee — HAPPILY MARRIED",
+      "liveUrl": "https://ourvalenversary.com/product/514764115",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "designId": "married-coffee",
+      "productType": "unisex-tee",
+      "mockupReference": "married-caffeinated-heart-tees.jpg",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514764635,
+      "syncVariantIds": [
+        5755649684,
+        5755649685,
+        5755649686,
+        5755649687,
+        5755649688,
+        5755649689,
+        5755649691,
+        5755649692
+      ],
+      "listingKey": "married-coffee-b",
+      "name": "Happily Married, Happily Caffeinated — HAPPILY MEDICATED BY COFFEE.",
+      "role": "B",
+      "printCopy": "HAPPILY MEDICATED\nBY COFFEE.",
+      "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata; visual review of source art completed",
+      "printFiles": {
+        "front": {
+          "name": "married-coffee-b.png",
+          "sourceArtworkLibraryId": "libfile_9d2e80b7c1dc819180998377533a0a89",
+          "printfulFileId": 1164175537
+        }
+      },
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      },
+      "publishedTitle": "Married & Coffee — HAPPILY MEDICATED BY COFFEE",
+      "liveUrl": "https://ourvalenversary.com/product/514764635",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "designId": "my-everything",
+      "productType": "unisex-tee",
+      "listingKey": "my-everything-a",
+      "name": "My Everything — I HAVE EVERYTHING.",
+      "publishedTitle": "My Everything — I HAVE EVERYTHING.",
+      "role": "A",
+      "printCopy": "I HAVE EVERYTHING.",
+      "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514807949,
+      "sourceArtworkLibraryId": "libfile_054f45d39de88191be6b1f78ec321dd3",
+      "printFiles": {
+        "front": {
+          "name": "my-everything-a.png",
+          "sourceArtworkLibraryId": "libfile_054f45d39de88191be6b1f78ec321dd3",
+          "printfulFileId": 1164650746
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Navy",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514807949",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "ownerProductionArtworkApproved": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
+    },
+    {
+      "designId": "my-everything",
+      "productType": "unisex-tee",
+      "listingKey": "my-everything-b",
+      "name": "My Everything — I’M EVERYTHING.",
+      "publishedTitle": "My Everything — I’M EVERYTHING.",
+      "role": "B",
+      "printCopy": "I’M EVERYTHING.",
+      "mockupLibraryId": "libfile_2a605ac042ec8191ad274226f8f4a8c1",
+      "stage": "published-live-verified",
+      "retailPriceUsd": 24.95,
+      "syncProductId": 514808446,
+      "sourceArtworkLibraryId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
+      "printFiles": {
+        "front": {
+          "name": "my-everything-b.png",
+          "sourceArtworkLibraryId": "libfile_f39f4d3989888191bd41f7fe76f8c5a4",
+          "printfulFileId": 1164650751
+        }
+      },
+      "printFormat": "3600 x 3600 px transparent PNG 300 dpi metadata",
+      "garment": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "color": "Soft Cream",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ],
+      "printTechnique": "DTG",
+      "placement": "Large front print",
+      "liveUrl": "https://ourvalenversary.com/product/514808446",
+      "qa": {
+        "artworkVisuallyChecked": true,
+        "ownerProductionArtworkApproved": true,
+        "printfulFileUploadVerified": true,
+        "storeProductVerified": true,
+        "websiteListingVerified": true,
+        "websitePriceVerified": true,
+        "websiteSizesVerified": true,
+        "cartVerified": false,
+        "paidOrderPlaced": false,
+        "physicalProofOrdered": false
+      }
+    }
+  ],
+  "digitalCardPricing": {
+    "printableUsd": 1.99,
+    "personalizedEmailUsd": 3.99,
+    "payment": "Stripe",
+    "fulfillment": "Direct website; never Printful",
+    "ownerApproved": true,
+    "stage": "draft PR #16; two cards' private test assets packaged; owner must configure test-only Stripe/webhook, restricted Firebase assets and Resend, then verify delivery before production rollout"
+  },
+  "latestRecovery": "Rings & Arrow was initially published to the wrong Wave Rider SD store by the UI; mistaken listing 514648006 was removed and absence verified on refresh. Correct Valenversary listing 514648909 verified live. No change to existing store products."
+}
