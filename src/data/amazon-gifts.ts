@@ -36,6 +36,20 @@ export const amazonGifts: AmazonGift[] = [
     "description": "A two-player game with conversation prompts and date ideas designed to help couples get to know each other better.",
     "affiliateUrl": "https://www.amazon.com/Languages%C2%AE-Discover-Meaningful-Conversations-Questions/dp/B0DBXM48QB?dib=eyJ2IjoiMSJ9.9eAxg33K8AfM3IpmOS41n3RqAf09KUaH08tmXGWorMQBy7VmHaH9ZsDUMX0DPvBEUuJb9veroUUWcWZQCPheXaodAB97lwtBaZ9BVSbEv9K76Z4WDYuWjWSMhN6dHjWpXTIHlnxN5HotRNkS9t2VnDX3vW3_d1RCCUeaCPPmkdZqhtjpTKBbplNP7HmL_c7Cix9zk65TGzuwxGUydaTPX2glFTM8nlD9rSPEEiB_vkEecP6FuLPxMzzzJFhTv18Y69oWfY3zNy-9qMMhhscfENXVDrbT7ATXDlZKHrWNf4g.bTLW2Cb6XyEOhqmD259ZZfdkCfrLCDe0M9Gcvcr77_s&dib_tag=se&keywords=couples+card+games&qid=1798758477&sr=8-25&linkCode=ll2&tag=valenversary-20&linkId=0f7214608e22b8ccb90de11c5fb07f4c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
     "verified": true
+  },
+  {
+    "id": "B0CCGV1GCR",
+    "title": "Funny Sandalwood Soy Candle",
+    "description": "A sandalwood-scented candle with a cheeky romantic message for an anniversary or Valentine's Day.",
+    "affiliateUrl": "https://www.amazon.com/Valentines-Anniversary-Christmas-Boyfriend-Sandalwood/dp/B0CCGV1GCR?crid=3T5WFWSUB966D&dib=eyJ2IjoiMSJ9.to1pv7OVh2IwPCUv_OnUEhbdbqCOLpw4U9M9PApzK7BONWDbWrPIfPBPv_PrwbXHpyPmm_oONim9lin2tg6yUKtQsRGwzGaYPNFMH9XKzN01hN4XC4dzxADl2EMAiKwVBs8PqHEsrwugXGblKB3bqDHExcgVQHFevFKQkntHPG_nDoiOvBQT9f5TJMUKio5IY1enzrxduv3oJkjzERk5Vg43sJyZOez1VGfW0p7-5UYuYJBfqE60bz6P2JO2v48vBYaRsGDgxJL1t5bGtmWU7CrvFVyT6iUrJ5Ykp4DT_n4.7AXSoGTJ4OTnGfNq1iuMGVY79NQmtXp6LlMM1npSgnw&dib_tag=se&keywords=mens+valentines+gifts&qid=1798845525&sprefix=mens+valentines%2Caps%2C235&sr=8-10&linkCode=ll2&tag=valenversary-20&linkId=262064a7f854200800ba31a92e01bb48&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "verified": true
+  },
+  {
+    "id": "B0DP2D7343",
+    "title": "OOPERAY Everyday Keychain Tool",
+    "description": "A compact multifunction keychain tool for a practical anniversary or Valentine's Day gift.",
+    "affiliateUrl": "https://www.amazon.com/OOPERAY-Valentines-Anniversary-EDC-Keychain/dp/B0DP2D7343?crid=3T5WFWSUB966D&dib=eyJ2IjoiMSJ9.to1pv7OVh2IwPCUv_OnUEhbdbqCOLpw4U9M9PApzK7BONWDbWrPIfPBPv_PrwbXHpyPmm_oONim9lin2tg6yUKtQsRGwzGaYPNFMH9XKzN01hN4XC4dzxADl2EMAiKwVBs8PqHEsrwugXGblKB3bqDHExcgVQHFevFKQkntHPG_nDoiOvBQT9f5TJMUKio5IY1enzrxduv3oJkjzERk5Vg43sJyZOez1VGfW0p7-5UYuYJBfqE60bz6P2JO2v48vBYaRsGDgxJL1t5bGtmWU7CrvFVyT6iUrJ5Ykp4DT_n4.7AXSoGTJ4OTnGfNq1iuMGVY79NQmtXp6LlMM1npSgnw&dib_tag=se&keywords=mens%2Bvalentines%2Bgifts&qid=1798845525&sprefix=mens%2Bvalentines%2Caps%2C235&sr=8-34&th=1&linkCode=ll2&tag=valenversary-20&linkId=72931e9c342702ad2e52d3f712e5a968&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "verified": true
   }
 ];
 
